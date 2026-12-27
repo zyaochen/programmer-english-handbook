@@ -1,0 +1,34 @@
+{
+  "type": "evolution_chain",
+  "title": "开源社区贡献英文礼仪三步曲：从首次提 Issue 到优雅维护 PR",
+  "subtitle": "开源世界是免费且高回报的全球英语实战场，遵守社区礼仪能迅速赢得维护者尊重",
+  "badge": "开源礼仪",
+  "cols": 3,
+  "steps": [
+    {
+      "era": "第 1 步",
+      "title": "先搜后问，给最小复现",
+      "problem": "甩一句“It doesn't work, please fix”直接激怒维护者",
+      "breakthrough": "列明版本、预期行为、实际报错与可运行最小复现步骤",
+      "new_pain": "需读完 CONTRIBUTING.md 再动手写代码",
+      "tone": "blue"
+    },
+    {
+      "era": "第 2 步",
+      "title": "小步 PR + 主动回应评审",
+      "problem": "一次甩出 3000 行大 PR 无人敢审，催审语气像甲方",
+      "breakthrough": "拆小改动、附测试结果；维护者多为志愿投入，语气谦和致谢",
+      "new_pain": "若两周无回应，只发一句温和 ping 不刷屏",
+      "tone": "green"
+    },
+    {
+      "era": "第 3 步",
+      "title": "担任维护者时的边界沟通",
+      "problem": "面对不合路线图的 PR，直接关单容易伤社区热情",
+      "breakthrough": "先感谢投入，客观说明维护负担与定位边界，给出替代方案",
+      "new_pain": "坚持对事不对人，守住项目长期可维护性",
+      "tone": "amber"
+    }
+  ],
+  "note": "读 Linux、Kubernetes、Rust、Go 等顶级开源仓的 RFC 与 PR 讨论，本身就是最鲜活的工程英语教材。"
+}

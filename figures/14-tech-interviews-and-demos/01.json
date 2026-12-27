@@ -1,0 +1,90 @@
+{
+  "type": "spacetime",
+  "title": "英文 Coding 面试“边写边想”节拍：沉默敲代码是最容易丢分的黑盒",
+  "subtitle": "面试官评估的是合作排障过程，用简短英文实时暴露思路比埋头写出最优解更重要",
+  "badge": "Coding 节拍",
+  "width": 1080,
+  "lane_height": 94,
+  "nodes": [
+    {
+      "id": "clar",
+      "label": "1. 澄清边界",
+      "role": "前 3 分钟",
+      "tone": "blue",
+      "icon": "clock"
+    },
+    {
+      "id": "plan",
+      "label": "2. 暴力→优化",
+      "role": "5 分钟",
+      "tone": "amber",
+      "icon": "bolt"
+    },
+    {
+      "id": "code",
+      "label": "3. 边写边述",
+      "role": "15 分钟",
+      "tone": "teal",
+      "icon": "server"
+    },
+    {
+      "id": "test",
+      "label": "4. 手跑用例",
+      "role": "5 分钟",
+      "tone": "green",
+      "icon": "crown"
+    }
+  ],
+  "events": [
+    {
+      "node": "clar",
+      "t": 1.4,
+      "kind": "dot",
+      "label": "问清数据规模与空值",
+      "tone": "blue"
+    },
+    {
+      "node": "test",
+      "t": 8.6,
+      "kind": "commit",
+      "label": "口头 dry-run 揪出越界",
+      "tone": "green"
+    }
+  ],
+  "messages": [
+    {
+      "from": "clar",
+      "to": "plan",
+      "t1": 1.8,
+      "t2": 3.4,
+      "label": "A brute-force approach is O(n²); we can cut to O(n)...",
+      "tone": "amber"
+    },
+    {
+      "from": "plan",
+      "to": "code",
+      "t1": 4.0,
+      "t2": 5.8,
+      "label": "Does this look good before I start coding?",
+      "tone": "teal"
+    },
+    {
+      "from": "code",
+      "to": "test",
+      "t1": 6.4,
+      "t2": 8.0,
+      "label": "Let me walk through an edge case with empty input.",
+      "tone": "green"
+    }
+  ],
+  "callouts": [
+    {
+      "node": "code",
+      "t": 4.8,
+      "text": "思考超过 15 秒时必须打个招呼：“Give me a quick moment to trace the pointer invariant.” 避免陷入尴尬死寂。",
+      "side": "bottom",
+      "tone": "blue"
+    }
+  ],
+  "note": "面试前用英文自言自语刷 10 道经典题，把时间复杂度、数据结构与边界描述练成条件反射。"
+}

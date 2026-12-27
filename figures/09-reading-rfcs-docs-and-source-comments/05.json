@@ -1,0 +1,80 @@
+{
+  "type": "decision_tree",
+  "title": "日常英文阅读流怎么选料与查词？别让查词典毁掉阅读心流",
+  "subtitle": "把精读和泛读分开处理，既提升信息摄取速度又稳步扩容词汇",
+  "badge": "阅读决策",
+  "width": 1120,
+  "nodes": [
+    {
+      "id": "q1",
+      "kind": "question",
+      "label": "读技术文章遇到生词时，它是否挡住了当前段落的核心结论？"
+    },
+    {
+      "id": "o_skip",
+      "kind": "recommend",
+      "label": "直接跳过继续读，靠上下文意群往前推",
+      "detail": "整段读完后如果仍影响理解再回头补查，保住阅读流速度",
+      "tone": "green"
+    },
+    {
+      "id": "q2",
+      "kind": "question",
+      "label": "这个词在本文或近期文档里是否已出现两次以上？"
+    },
+    {
+      "id": "o_card",
+      "kind": "recommend",
+      "label": "查英英释义，并连同原句收进 Anki / LingQ / WordTower",
+      "detail": "用真实工作语料喂养个人词库，下次直接秒认",
+      "tone": "blue"
+    },
+    {
+      "id": "o_once",
+      "kind": "recommend",
+      "label": "划词看一眼英文解释即可，不必入库",
+      "detail": "避免词库混入低频噪声词",
+      "tone": "amber"
+    },
+    {
+      "id": "anti",
+      "kind": "antipattern",
+      "label": "反模式：逐句粘贴到翻译软件读全文中文译稿",
+      "detail": "既损失技术术语原意，又让英文阅读速度永远停在原地",
+      "tone": "red"
+    }
+  ],
+  "edges": [
+    {
+      "from": "q1",
+      "to": "o_skip",
+      "label": "不挡主线",
+      "tone": "green"
+    },
+    {
+      "from": "q1",
+      "to": "q2",
+      "label": "关键阻塞词",
+      "tone": "amber"
+    },
+    {
+      "from": "q2",
+      "to": "o_card",
+      "label": "高频复现",
+      "tone": "blue"
+    },
+    {
+      "from": "q2",
+      "to": "o_once",
+      "label": "偶现一次",
+      "tone": "amber"
+    },
+    {
+      "from": "o_once",
+      "to": "anti",
+      "label": "常见退路",
+      "tone": "red"
+    }
+  ],
+  "note": "保持每周 3 篇原版工程博客或行业短评，是 B1 稳步跨向 B2 的最低成本阅读习惯。"
+}

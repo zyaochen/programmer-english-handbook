@@ -1,0 +1,73 @@
+{
+  "type": "log_tape",
+  "title": "会前 90 秒 Small Talk 破冰安全区：聊天气、周末与小兴趣，不冷场不越界",
+  "subtitle": "英文会议正式开聊前的两分钟寒暄不是废话，而是建立信任的润滑剂",
+  "badge": "破冰安全带",
+  "panels": [
+    {
+      "label": "(a) 会前寒暄安全话题 vs 跨文化避雷红线",
+      "replicas": [
+        {
+          "label": "安全破冰",
+          "role": "轻松自然",
+          "icon": "crown",
+          "tone": "green",
+          "commit_idx": 4,
+          "entries": [
+            {
+              "idx": 1,
+              "cmd": "How's your week?",
+              "state": "committed"
+            },
+            {
+              "idx": 2,
+              "cmd": "周末/咖啡/天气",
+              "state": "committed"
+            },
+            {
+              "idx": 3,
+              "cmd": "刚试的新工具",
+              "state": "committed"
+            },
+            {
+              "idx": 4,
+              "cmd": "自然切入议程",
+              "state": "committed"
+            }
+          ]
+        },
+        {
+          "label": "跨文化雷区",
+          "role": "默认回避",
+          "icon": "crash",
+          "tone": "red",
+          "commit_idx": 1,
+          "entries": [
+            {
+              "idx": 1,
+              "cmd": "年龄/婚育/薪资",
+              "state": "conflict"
+            },
+            {
+              "idx": 2,
+              "cmd": "外貌身材评价",
+              "state": "conflict"
+            },
+            {
+              "idx": 3,
+              "cmd": "敏感政治宗教",
+              "state": "conflict"
+            },
+            {
+              "idx": 4,
+              "cmd": "单字句终结对话",
+              "state": "ghost"
+            }
+          ]
+        }
+      ],
+      "callout": "万能三拍接话公式：简短回应 + 补 1 个小细节 + 抛回对方（“Pretty busy, just hiked on Sunday — how about you?”）"
+    }
+  ],
+  "note": "不需要强装外向话痨，备好 3 句温暖自然的三拍寒暄，就能在两分钟内顺滑切入正题。"
+}

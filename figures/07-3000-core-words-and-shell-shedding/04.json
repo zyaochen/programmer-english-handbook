@@ -1,0 +1,90 @@
+{
+  "type": "spacetime",
+  "title": "会议现场脱壳演练：忘词 0.5 秒内触发降级，对话零中断",
+  "subtitle": "对比死磕精准词导致冷场，与用脱壳描述顺利把技术判断送达对方",
+  "badge": "现场演练",
+  "width": 1080,
+  "lane_height": 96,
+  "nodes": [
+    {
+      "id": "brain",
+      "label": "大脑检索",
+      "role": "词表查询",
+      "tone": "amber",
+      "icon": "clock"
+    },
+    {
+      "id": "you",
+      "label": "脱壳输出",
+      "role": "降级路由",
+      "tone": "green",
+      "icon": "bolt"
+    },
+    {
+      "id": "peer",
+      "label": "海外同事",
+      "role": "接收确认",
+      "tone": "blue",
+      "icon": "crown"
+    }
+  ],
+  "events": [
+    {
+      "node": "brain",
+      "t": 1.6,
+      "kind": "crash",
+      "label": "cache miss: 忘了 throttling",
+      "tone": "red"
+    },
+    {
+      "node": "you",
+      "t": 2.4,
+      "kind": "dot",
+      "label": "切换描述模式",
+      "tone": "green"
+    },
+    {
+      "node": "peer",
+      "t": 6.4,
+      "kind": "commit",
+      "label": "秒懂并主动补回术语",
+      "tone": "blue"
+    }
+  ],
+  "messages": [
+    {
+      "from": "brain",
+      "to": "you",
+      "t1": 1.8,
+      "t2": 2.6,
+      "label": "触发 Fallback 2：展开功能",
+      "tone": "amber"
+    },
+    {
+      "from": "you",
+      "to": "peer",
+      "t1": 3.0,
+      "t2": 5.2,
+      "label": "We should slow down incoming requests per user...",
+      "tone": "green"
+    },
+    {
+      "from": "peer",
+      "to": "you",
+      "t1": 6.6,
+      "t2": 8.4,
+      "label": "Right, rate limiting or throttling — good call.",
+      "tone": "blue"
+    }
+  ],
+  "callouts": [
+    {
+      "node": "peer",
+      "t": 4.4,
+      "text": "脱壳不仅救场，还会自然诱导对方帮你吐出最地道的精准术语，顺手完成一次习得。",
+      "side": "bottom",
+      "tone": "green"
+    }
+  ],
+  "note": "敢于脱壳还需要一点“信念感”：语速稳、神态自然，用简单词自信讲完就是好英语。"
+}

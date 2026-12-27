@@ -1,0 +1,81 @@
+{
+  "type": "state_machine",
+  "title": "中介语演化与化石化防线：缺反馈就会永久停在 B1 平台期",
+  "subtitle": "从母语迁移到流利目标语，必须引入外部纠偏信号才能打破化石化",
+  "badge": "演化状态机",
+  "row_height": 168,
+  "states": [
+    {
+      "id": "l1",
+      "label": "母语直译期",
+      "sub": "逐词中译英，中式语序明显",
+      "row": 0,
+      "col": 0,
+      "tone": "slate",
+      "icon": "server"
+    },
+    {
+      "id": "inter",
+      "label": "动态中介语",
+      "sub": "能沟通但含规则过度泛化",
+      "row": 0,
+      "col": 1,
+      "tone": "blue",
+      "icon": "bolt"
+    },
+    {
+      "id": "fossil",
+      "label": "化石化平台期",
+      "sub": "能凑合用但错误永久固化",
+      "row": 1,
+      "col": 1,
+      "tone": "red",
+      "icon": "zzz"
+    },
+    {
+      "id": "b2",
+      "label": "自然流利期",
+      "sub": "词块直出，自动纠错升级",
+      "row": 1,
+      "col": 0,
+      "tone": "green",
+      "icon": "crown"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "l1",
+      "to": "inter",
+      "label": "大量 i+1 输入",
+      "tone": "blue",
+      "curve": -18
+    },
+    {
+      "from": "inter",
+      "to": "fossil",
+      "label": "满足于凑合懂 + 无反馈",
+      "tone": "red",
+      "curve": 66
+    },
+    {
+      "from": "fossil",
+      "to": "inter",
+      "label": "录音回听 + 外教/AI 纠偏",
+      "tone": "amber",
+      "curve": 66
+    },
+    {
+      "from": "inter",
+      "to": "b2",
+      "label": "输出暴露缺口 + 定向修正",
+      "tone": "green",
+      "curve": 24
+    }
+  ],
+  "guards_title": "防化石化三项检查（Anti-Fossilization Guards）",
+  "guards": [
+    "每周至少回听 1 次自己的英文录音，把反复卡壳与中式直译改写成地道词块",
+    "对高频工作表达定期做“原版对照”（比对原生 RFC、优秀开源 PR 与母语者讲稿）"
+  ],
+  "note": "中介语（Interlanguage）是二语习得必经阶段，怕犯错不开口或只说不复盘都会锁死进步。"
+}

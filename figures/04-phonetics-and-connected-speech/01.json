@@ -1,0 +1,117 @@
+{
+  "type": "log_tape",
+  "title": "为什么看得懂字幕却听不见词：自然语流把五个词压缩成一个音团",
+  "subtitle": "书面词边界在真实口语中会通过连读、弱读与失去爆破重新切分",
+  "badge": "语流切片",
+  "panels": [
+    {
+      "label": "(a) 书面孤立读法 vs 真实工程会议常速连读解码",
+      "replicas": [
+        {
+          "label": "书本孤立音",
+          "role": "逐词重读",
+          "icon": "zzz",
+          "tone": "slate",
+          "commit_idx": 5,
+          "entries": [
+            {
+              "idx": 1,
+              "cmd": "check",
+              "state": "committed"
+            },
+            {
+              "idx": 2,
+              "cmd": "it",
+              "state": "committed"
+            },
+            {
+              "idx": 3,
+              "cmd": "out",
+              "state": "committed"
+            },
+            {
+              "idx": 4,
+              "cmd": "at",
+              "state": "committed"
+            },
+            {
+              "idx": 5,
+              "cmd": "all",
+              "state": "committed"
+            }
+          ]
+        },
+        {
+          "label": "真实声学流",
+          "role": "连读 + 闪音",
+          "icon": "bolt",
+          "tone": "blue",
+          "commit_idx": 5,
+          "entries": [
+            {
+              "idx": 1,
+              "cmd": "che-",
+              "state": "committed"
+            },
+            {
+              "idx": 2,
+              "cmd": "ki-",
+              "state": "uncommitted"
+            },
+            {
+              "idx": 3,
+              "cmd": "dout",
+              "state": "uncommitted"
+            },
+            {
+              "idx": 4,
+              "cmd": "ə-",
+              "state": "ghost"
+            },
+            {
+              "idx": 5,
+              "cmd": "tall",
+              "state": "uncommitted"
+            }
+          ]
+        },
+        {
+          "label": "语法虚词弱化",
+          "role": "Schwa /ə/",
+          "icon": "clock",
+          "tone": "amber",
+          "commit_idx": 4,
+          "entries": [
+            {
+              "idx": 1,
+              "cmd": "to -> tə",
+              "state": "ghost"
+            },
+            {
+              "idx": 2,
+              "cmd": "for -> fər",
+              "state": "ghost"
+            },
+            {
+              "idx": 3,
+              "cmd": "can -> kən",
+              "state": "ghost"
+            },
+            {
+              "idx": 4,
+              "cmd": "and -> ən",
+              "state": "ghost"
+            },
+            {
+              "idx": 5,
+              "cmd": "重读实词",
+              "state": "committed"
+            }
+          ]
+        }
+      ],
+      "callout": "听力卡壳不是词不认识，而是大脑里只存了“重读字典音”，解不开“弱读连读流”"
+    }
+  ],
+  "note": "英语是重音计时语言（Stress-Timed）：实词拉长清晰，虚词极速压缩为 /ə/。"
+}

@@ -1,0 +1,97 @@
+{
+  "type": "spacetime",
+  "title": "午间 15 分钟三遍精听法：盲听抓主干、对稿抓盲区、脱稿复述闭环",
+  "subtitle": "泛听负责拓宽语音输入总量，精听负责像打断点一样精准修复解码 Bug",
+  "badge": "三遍精听",
+  "width": 1080,
+  "lane_height": 94,
+  "nodes": [
+    {
+      "id": "p1",
+      "label": "第一遍盲听",
+      "role": "3 分钟",
+      "tone": "blue",
+      "icon": "clock"
+    },
+    {
+      "id": "p2",
+      "label": "第二遍对稿",
+      "role": "5 分钟",
+      "tone": "amber",
+      "icon": "server"
+    },
+    {
+      "id": "p3",
+      "label": "第三遍跟读",
+      "role": "4 分钟",
+      "tone": "teal",
+      "icon": "bolt"
+    },
+    {
+      "id": "p4",
+      "label": "脱稿三句复述",
+      "role": "3 分钟",
+      "tone": "green",
+      "icon": "crown"
+    }
+  ],
+  "events": [
+    {
+      "node": "p1",
+      "t": 1.4,
+      "kind": "dot",
+      "label": "记 5 个关键词",
+      "tone": "blue"
+    },
+    {
+      "node": "p2",
+      "t": 4.2,
+      "kind": "dot",
+      "label": "标连读与生词",
+      "tone": "red"
+    },
+    {
+      "node": "p4",
+      "t": 8.6,
+      "kind": "commit",
+      "label": "输入转为输出",
+      "tone": "green"
+    }
+  ],
+  "messages": [
+    {
+      "from": "p1",
+      "to": "p2",
+      "t1": 1.8,
+      "t2": 3.4,
+      "label": "定位没听出的 3 处断层",
+      "tone": "amber"
+    },
+    {
+      "from": "p2",
+      "to": "p3",
+      "t1": 4.6,
+      "t2": 6.0,
+      "label": "重放盲区并同步模仿",
+      "tone": "teal"
+    },
+    {
+      "from": "p3",
+      "to": "p4",
+      "t1": 6.6,
+      "t2": 8.0,
+      "label": "合上稿件口头总结结论",
+      "tone": "green"
+    }
+  ],
+  "callouts": [
+    {
+      "node": "p2",
+      "t": 6.8,
+      "text": "只挑 2–3 分钟高密度片段精听，千万别拿一小时长播客逐句听写把自己耗干。",
+      "side": "bottom",
+      "tone": "amber"
+    }
+  ],
+  "note": "精听与泛听是双引擎关系：每天通勤无脑泛听 30 分钟 + 午休精听 15 分钟是最稳配置。"
+}

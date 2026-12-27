@@ -1,0 +1,66 @@
+{
+  "type": "matrix_diff",
+  "title": "高情商 Code Review 改写对照：对代码不留情，对作者不攻击",
+  "subtitle": "一句生硬的英文评论在跨时区纯文本环境里，敌意会被放大三倍",
+  "badge": "评审改写",
+  "width": 1140,
+  "name_col_width": 164,
+  "name_col_title": "评审意图",
+  "columns": [
+    "生硬命令式（易起冲突）",
+    "专业协作式（推荐写法）",
+    "为什么更有效",
+    "严重度前缀"
+  ],
+  "rows": [
+    {
+      "name": "命名与风格小建议",
+      "subtitle": "Non-blocking",
+      "badge": "明确不阻塞",
+      "tone": "green",
+      "cells": [
+        "Rename this variable, it's bad.",
+        "Nit: consider renaming `x` to `retryCount` for clarity.",
+        "标明 Nit 让作者知道不卡合入，减少防御心理",
+        "Nit: / Optional:"
+      ]
+    },
+    {
+      "name": "指出潜在 Bug",
+      "subtitle": "Correctness",
+      "badge": "直指代码",
+      "tone": "red",
+      "cells": [
+        "You forgot to handle nil here.",
+        "What happens if `resp` is nil here? It might panic.",
+        "把主语从 You 换成代码行为，客观聚焦后果",
+        "Blocking: / Bug:"
+      ]
+    },
+    {
+      "name": "建议换更优实现",
+      "subtitle": "Alternative",
+      "badge": "给出理由",
+      "tone": "blue",
+      "cells": [
+        "Why didn't you use a map?",
+        "Would a map simplify lookup here and avoid O(n) scans?",
+        "以问句呈现收益，给作者补充上下文的空间",
+        "Suggestion:"
+      ]
+    },
+    {
+      "name": "没看懂某段意图",
+      "subtitle": "Clarification",
+      "badge": "先问后判",
+      "tone": "amber",
+      "cells": [
+        "This makes no sense.",
+        "Could you help clarify why we skip validation in this branch?",
+        "假设对方有隐藏上下文，避免盲目误判打脸",
+        "Question:"
+      ]
+    }
+  ],
+  "note": "遵循 Google Engineering Practices 的评审原则：始终评论代码而非个人，并显式区分阻塞项与可选建议。"
+}

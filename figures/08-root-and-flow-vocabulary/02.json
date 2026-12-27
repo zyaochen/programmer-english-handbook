@@ -1,0 +1,78 @@
+{
+  "type": "matrix_diff",
+  "title": "只背中文必踩的近义词陷阱：从生活微差到程序员高频辨析",
+  "subtitle": "中文翻译经常把两个边界清晰的英文词压成同一个词，唯有看英文释义与画面才能分辨",
+  "badge": "微差辨析",
+  "width": 1140,
+  "name_col_width": 176,
+  "name_col_title": "易混词对",
+  "columns": [
+    "中文粗译坑",
+    "左侧核心画面",
+    "右侧核心画面",
+    "工程/生活造句辨析"
+  ],
+  "rows": [
+    {
+      "name": "crunchy vs crispy",
+      "subtitle": "生活感官对照",
+      "badge": "质感声音",
+      "tone": "amber",
+      "cells": [
+        "全译成“脆的”",
+        "厚硬耐嚼、低沉咔嚓声（坚果/胡萝卜）",
+        "轻薄易碎、清脆咔嚓声（薯片/炸洋葱）",
+        "crunchy nuts / crispy potato chips"
+      ]
+    },
+    {
+      "name": "mitigate vs resolve",
+      "subtitle": "故障响应必分",
+      "badge": "SRE 红线",
+      "tone": "red",
+      "cells": [
+        "常混译成“解决”",
+        "先止血降影响，根因未必已彻底修完",
+        "彻底根除故障源，系统恢复正常基线",
+        "We mitigated impact via rollback; still investigating to resolve."
+      ]
+    },
+    {
+      "name": "stale vs expired",
+      "subtitle": "缓存与一致性",
+      "badge": "架构精度",
+      "tone": "blue",
+      "cells": [
+        "常混译成“过期的”",
+        "内容已落后于最新状态，类似不新鲜面包",
+        "显式跨过 TTL 或有效期截止点而失效",
+        "Serving stale cache beats failing when TTL expired."
+      ]
+    },
+    {
+      "name": "deprecate vs remove",
+      "subtitle": "API 生命周期",
+      "badge": "版本契约",
+      "tone": "purple",
+      "cells": [
+        "常混译成“废弃删除”",
+        "标明不推荐再使用，但短期仍兼容保留",
+        "从代码库彻底删掉，调用方直接报错",
+        "Deprecated in v2.1; will be removed in v3.0."
+      ]
+    },
+    {
+      "name": "authN vs authZ",
+      "subtitle": "authenticate/authorize",
+      "badge": "安全基础",
+      "tone": "green",
+      "cells": [
+        "常统称“鉴权”",
+        "authenticate：验明你是谁（身份认证）",
+        "authorize：验明你能干啥（权限授权）",
+        "401 means unauthenticated; 403 means unauthorized."
+      ]
+    }
+  ],
+  "note": "同原理也适用于 lamb/mutton（羔羊 vs 成年羊）与 jacket/coat（短薄 vs 长厚）等日常微差。"
+}

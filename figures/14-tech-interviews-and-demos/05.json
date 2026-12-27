@@ -1,0 +1,80 @@
+{
+  "type": "decision_tree",
+  "title": "技术面试与 Q&A 被问住怎么办？四条体面加分应答路径",
+  "subtitle": "暴露边界同时展示推理过程，往往比硬编答案赢得更高评价",
+  "badge": "Q&A 应对",
+  "width": 1120,
+  "nodes": [
+    {
+      "id": "q1",
+      "kind": "question",
+      "label": "面对评委的尖锐追问，你脑中是否有现成答案？"
+    },
+    {
+      "id": "o_direct",
+      "kind": "recommend",
+      "label": "先给 1 句直接结论，再补 2 条证据支撑",
+      "detail": "遵循 Answer-First，避免绕 1 分钟铺垫让对方失去耐心",
+      "tone": "green"
+    },
+    {
+      "id": "q2",
+      "kind": "question",
+      "label": "是完全没接触过的领域，还是需要现场推导？"
+    },
+    {
+      "id": "o_think",
+      "kind": "recommend",
+      "label": "透明讲出推理假设并现场推演",
+      "detail": "“I haven't benchmarked that directly, but from first principles I'd expect...”",
+      "tone": "blue"
+    },
+    {
+      "id": "o_honest",
+      "kind": "recommend",
+      "label": "坦诚说明未知，并给出会后验证方式",
+      "detail": "“Great question — I don't know the exact number offhand; I'd check X and follow up.”",
+      "tone": "amber"
+    },
+    {
+      "id": "anti",
+      "kind": "antipattern",
+      "label": "反模式：不懂装懂胡编数据，或陷入防御式顶嘴",
+      "detail": "资深面试官一追问细节立刻穿帮，诚信与协作感直接归零",
+      "tone": "red"
+    }
+  ],
+  "edges": [
+    {
+      "from": "q1",
+      "to": "o_direct",
+      "label": "有确切答案",
+      "tone": "green"
+    },
+    {
+      "from": "q1",
+      "to": "q2",
+      "label": "一时答不上",
+      "tone": "amber"
+    },
+    {
+      "from": "q2",
+      "to": "o_think",
+      "label": "可逻辑推导",
+      "tone": "blue"
+    },
+    {
+      "from": "q2",
+      "to": "o_honest",
+      "label": "纯未知盲区",
+      "tone": "amber"
+    },
+    {
+      "from": "o_honest",
+      "to": "anti",
+      "label": "绝对红线",
+      "tone": "red"
+    }
+  ],
+  "note": "配合 AI 模拟面试官（每次只问一题 + 逐轮给表达反馈），两周就能把临场紧张感压到极低。"
+}

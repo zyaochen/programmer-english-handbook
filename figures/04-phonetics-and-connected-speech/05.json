@@ -1,0 +1,69 @@
+{
+  "type": "decision_tree",
+  "title": "易混淆高频技术词发音排雷：先修影响语义的音，不扣花哨腔调",
+  "subtitle": "重音错位或元音混淆会让同事听成另一个词，优先消除这三类误解源",
+  "badge": "排雷树",
+  "width": 1120,
+  "nodes": [
+    {
+      "id": "q1",
+      "kind": "question",
+      "label": "同事听不懂你的英文时，卡在哪一层？"
+    },
+    {
+      "id": "o_stress",
+      "kind": "recommend",
+      "label": "先修多音节重音位置",
+      "detail": "如 de-VEL-op、ar-CHI-tec-ture、de-TER-mi-nis-tic，重音错整个词就认不出",
+      "tone": "red"
+    },
+    {
+      "id": "o_pair",
+      "kind": "recommend",
+      "label": "再修极易撞车的最小对立对",
+      "detail": "如 live/leave、full/fool、cache/catch、sheet/shit、route/root",
+      "tone": "amber"
+    },
+    {
+      "id": "o_rhythm",
+      "kind": "recommend",
+      "label": "最后练意群停顿与语调",
+      "detail": "在主语/从句边界留半拍气口，避免机关枪式平调连读",
+      "tone": "green"
+    },
+    {
+      "id": "anti",
+      "kind": "antipattern",
+      "label": "反模式：花三个月死磕英音还是美音哪派更高级",
+      "detail": "工程协作里清晰、稳定、有节奏的中式英语完全胜任高阶沟通",
+      "tone": "red"
+    }
+  ],
+  "edges": [
+    {
+      "from": "q1",
+      "to": "o_stress",
+      "label": "词全认错",
+      "tone": "red"
+    },
+    {
+      "from": "q1",
+      "to": "o_pair",
+      "label": "个别词歧义",
+      "tone": "amber"
+    },
+    {
+      "from": "q1",
+      "to": "o_rhythm",
+      "label": "长句费力",
+      "tone": "green"
+    },
+    {
+      "from": "o_rhythm",
+      "to": "anti",
+      "label": "常见跑偏",
+      "tone": "red"
+    }
+  ],
+  "note": "可懂度优先级永远是：单词重音 > 意群停顿 > 关键元辅音区分 > 地区口音模仿。"
+}

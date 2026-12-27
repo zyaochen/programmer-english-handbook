@@ -1,0 +1,83 @@
+{
+  "type": "spacetime",
+  "title": "跨时区 PR 评审异步收敛：把上下文写进描述，省掉三轮来回问询",
+  "subtitle": "12 小时时差下，每少写一条背景说明，合并周期就平白多拖两天",
+  "badge": "异步收敛",
+  "width": 1080,
+  "lane_height": 96,
+  "nodes": [
+    {
+      "id": "auth",
+      "label": "PR 作者（东八区）",
+      "role": "发起变更",
+      "tone": "blue",
+      "icon": "server"
+    },
+    {
+      "id": "pr",
+      "label": "PR 描述四段",
+      "role": "上下文容器",
+      "tone": "green",
+      "icon": "crown"
+    },
+    {
+      "id": "rev",
+      "label": "评审者（美西）",
+      "role": "隔夜审批",
+      "tone": "purple",
+      "icon": "bolt"
+    }
+  ],
+  "events": [
+    {
+      "node": "pr",
+      "t": 2.4,
+      "kind": "commit",
+      "label": "写清 Why/What/Test/Risk",
+      "tone": "green"
+    },
+    {
+      "node": "rev",
+      "t": 6.4,
+      "kind": "commit",
+      "label": "一轮看懂直接 Approve",
+      "tone": "purple"
+    }
+  ],
+  "messages": [
+    {
+      "from": "auth",
+      "to": "pr",
+      "t1": 0.8,
+      "t2": 2.2,
+      "label": "附自测命令、截图与取舍",
+      "tone": "blue"
+    },
+    {
+      "from": "pr",
+      "to": "rev",
+      "t1": 3.2,
+      "t2": 5.4,
+      "label": "跨夜自包含评审包",
+      "tone": "green"
+    },
+    {
+      "from": "rev",
+      "to": "auth",
+      "t1": 6.8,
+      "t2": 8.6,
+      "label": "LGTM + 1 条非阻塞 Nit",
+      "tone": "purple"
+    }
+  ],
+  "callouts": [
+    {
+      "node": "pr",
+      "t": 5.0,
+      "text": "优秀 PR 描述自问四句：Why this change? What changed? How was it tested? What is the rollback plan?",
+      "side": "bottom",
+      "tone": "blue"
+    }
+  ],
+  "note": "写好英文 PR 描述不是写给机器看的官样文章，而是帮隔海评审者省下 20 分钟猜意图的工程礼仪。"
+}

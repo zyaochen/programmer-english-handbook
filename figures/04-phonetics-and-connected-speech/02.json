@@ -1,0 +1,78 @@
+{
+  "type": "matrix_diff",
+  "title": "五大语音压缩现象速查表：听懂自然语速的解码密码",
+  "subtitle": "掌握这五种高频音变后，常速技术会议的辨音清晰度会立刻跃升",
+  "badge": "音变规则",
+  "width": 1140,
+  "name_col_width": 168,
+  "name_col_title": "语音现象",
+  "columns": [
+    "触发条件",
+    "工程例句",
+    "真实听感",
+    "训练抓手"
+  ],
+  "rows": [
+    {
+      "name": "辅元连读",
+      "subtitle": "C + V Linking",
+      "badge": "最高频",
+      "tone": "blue",
+      "cells": [
+        "前词辅音尾接后词元音头",
+        "roll out an update",
+        "ro-lou-tə-nupdate",
+        "按音节重切分，不按空格停顿"
+      ]
+    },
+    {
+      "name": "失去爆破",
+      "subtitle": "Unreleased Stop",
+      "badge": "防听漏",
+      "tone": "amber",
+      "cells": [
+        "p/b/t/d/k/g 后紧接另一辅音",
+        "next deploy / log file",
+        "nex(t) deploy / lo(g) file",
+        "只做口型不送气，留微停顿"
+      ]
+    },
+    {
+      "name": "美式闪音",
+      "subtitle": "Flap T",
+      "badge": "美音特征",
+      "tone": "teal",
+      "cells": [
+        "非重读元音间的 t/d",
+        "data / latency / better",
+        "听感接近轻弹的 d",
+        "YouGlish 连续听 10 条真例"
+      ]
+    },
+    {
+      "name": "虚词弱读",
+      "subtitle": "Weak Forms",
+      "badge": "节奏关键",
+      "tone": "purple",
+      "cells": [
+        "介词/助动词/冠词非强调位",
+        "we need to fix it for them",
+        "to/for 轻滑为 /tə/ /fər/",
+        "跟读时主动压低虚词音量"
+      ]
+    },
+    {
+      "name": "语调核重音",
+      "subtitle": "Sentence Stress",
+      "badge": "表意核心",
+      "tone": "green",
+      "cells": [
+        "新信息、转折对比与结论词",
+        "It is NOT a cache bug",
+        "NOT 与 cache 明显抬高拉长",
+        "听重音抓句意，说重音亮立场"
+      ]
+    }
+  ],
+  "note": "不需要背完国际音标学理论，重点辨认并模仿日常技术句中最常见的五类连读与重音。"
+}

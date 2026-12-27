@@ -1,0 +1,90 @@
+{
+  "type": "spacetime",
+  "title": "故障复盘时间线写作规范：统一 UTC、动词精准、事实与推论分离",
+  "subtitle": "清晰的时间线让跨时区审阅者五分钟还原全貌，无须反复追问细节",
+  "badge": "时间线规范",
+  "width": 1080,
+  "lane_height": 94,
+  "nodes": [
+    {
+      "id": "sys",
+      "label": "系统与监控",
+      "role": "客观遥测",
+      "tone": "blue",
+      "icon": "server"
+    },
+    {
+      "id": "ops",
+      "label": "值班工程师",
+      "role": "排障动作",
+      "tone": "amber",
+      "icon": "bolt"
+    },
+    {
+      "id": "doc",
+      "label": "复盘时间线",
+      "role": "英文记叙",
+      "tone": "green",
+      "icon": "crown"
+    }
+  ],
+  "events": [
+    {
+      "node": "sys",
+      "t": 1.2,
+      "kind": "crash",
+      "label": "04:12 UTC 5xx 告警",
+      "tone": "red"
+    },
+    {
+      "node": "ops",
+      "t": 4.2,
+      "kind": "dot",
+      "label": "04:20 UTC 触发回滚",
+      "tone": "amber"
+    },
+    {
+      "node": "sys",
+      "t": 7.6,
+      "kind": "commit",
+      "label": "04:30 UTC 指标恢复",
+      "tone": "green"
+    }
+  ],
+  "messages": [
+    {
+      "from": "sys",
+      "to": "doc",
+      "t1": 1.5,
+      "t2": 2.8,
+      "label": "Alert fired: error rate exceeded 2%",
+      "tone": "red"
+    },
+    {
+      "from": "ops",
+      "to": "doc",
+      "t1": 4.5,
+      "t2": 5.8,
+      "label": "On-call initiated rollback to v1.42",
+      "tone": "amber"
+    },
+    {
+      "from": "sys",
+      "to": "doc",
+      "t1": 7.8,
+      "t2": 9.0,
+      "label": "Impact mitigated; latency returned to baseline",
+      "tone": "green"
+    }
+  ],
+  "callouts": [
+    {
+      "node": "doc",
+      "t": 5.4,
+      "text": "全篇一律使用过去时（fired / initiated / mitigated）+ 统一 UTC 时间戳，拒绝模糊词 soon / later。",
+      "side": "bottom",
+      "tone": "blue"
+    }
+  ],
+  "note": "区分 Detected（发现）、Mitigated（止血）与 Resolved（根除）三个节点，是专业英文复盘的基本功。"
+}

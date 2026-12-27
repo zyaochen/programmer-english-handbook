@@ -1,0 +1,80 @@
+{
+  "type": "decision_tree",
+  "title": "环境浸润配置清单：零额外耗时把桌面变成英文输入源",
+  "subtitle": "先切低风险只读环境，再切高频工具，避免影响正常研发排障速度",
+  "badge": "环境切换",
+  "width": 1120,
+  "nodes": [
+    {
+      "id": "q1",
+      "kind": "question",
+      "label": "是否正在处理线上紧急故障或高压交付？"
+    },
+    {
+      "id": "o_safe",
+      "kind": "recommend",
+      "label": "先保持主生产力工具熟悉度，只改非关键入口",
+      "detail": "先切换手机系统、浏览器默认英文搜索与播客源",
+      "tone": "amber"
+    },
+    {
+      "id": "q2",
+      "kind": "question",
+      "label": "日常 IDE、终端与文档检索能否看懂英文菜单？"
+    },
+    {
+      "id": "o_full",
+      "kind": "recommend",
+      "label": "全量英文技术工作台",
+      "detail": "OS + IDE + Git + 官方英文文档 + 英文报错直搜",
+      "tone": "green"
+    },
+    {
+      "id": "o_step",
+      "kind": "recommend",
+      "label": "先切官方文档与报错检索，两周后再切 IDE",
+      "detail": "遇到陌生配置项随手看英文原释义，不点中文机翻",
+      "tone": "blue"
+    },
+    {
+      "id": "anti",
+      "kind": "antipattern",
+      "label": "反模式：装全页一键中文翻译插件并设为自动开启",
+      "detail": "彻底切断大脑接触英文句型的机会，浸润归零",
+      "tone": "red"
+    }
+  ],
+  "edges": [
+    {
+      "from": "q1",
+      "to": "o_safe",
+      "label": "是（先稳线上）",
+      "tone": "amber"
+    },
+    {
+      "from": "q1",
+      "to": "q2",
+      "label": "常规开发期",
+      "tone": "blue"
+    },
+    {
+      "from": "q2",
+      "to": "o_full",
+      "label": "已基本适应",
+      "tone": "green"
+    },
+    {
+      "from": "q2",
+      "to": "o_step",
+      "label": "尚需过渡",
+      "tone": "blue"
+    },
+    {
+      "from": "o_step",
+      "to": "anti",
+      "label": "最易回退",
+      "tone": "red"
+    }
+  ],
+  "note": "环境切换的核心价值在于消除“专门找时间学英语”的心理阻力，把接触变成默认态。"
+}

@@ -1,0 +1,80 @@
+{
+  "type": "decision_tree",
+  "title": "查词习惯重塑：用英英释义激活你的 3000 词武器库",
+  "subtitle": "每次查生词多扫一眼英文释义，等于每天免费练习用简单词解释复杂世界",
+  "badge": "查词路由",
+  "width": 1120,
+  "nodes": [
+    {
+      "id": "q1",
+      "kind": "question",
+      "label": "阅读或听播客遇到陌生词时，第一反应是什么？"
+    },
+    {
+      "id": "o_en",
+      "kind": "recommend",
+      "label": "先看牛津/朗文/剑桥学习词典的纯英文释义",
+      "detail": "观察母语编辑如何用 3000 核心词把它拆白，顺手偷师脱壳句型",
+      "tone": "green"
+    },
+    {
+      "id": "q2",
+      "kind": "question",
+      "label": "看纯英文释义后，能否形成清晰概念画面？"
+    },
+    {
+      "id": "o_done",
+      "kind": "recommend",
+      "label": "直接记录原句 + 英文释义，不再写中文翻译",
+      "detail": "打破“英文 → 中文 → 概念”的双跳路径",
+      "tone": "blue"
+    },
+    {
+      "id": "o_cn",
+      "kind": "recommend",
+      "label": "仅用中文释义做最后校验，立刻回到英文例句",
+      "detail": "确认没有理解偏差后，仍把英文描述留在记忆主位",
+      "tone": "amber"
+    },
+    {
+      "id": "anti",
+      "kind": "antipattern",
+      "label": "反模式：只看一眼双语弹窗第一个中文义就关掉",
+      "detail": "既丢掉了真实语境与微差，又错过了练习核心词描述的机会",
+      "tone": "red"
+    }
+  ],
+  "edges": [
+    {
+      "from": "q1",
+      "to": "o_en",
+      "label": "推荐默认动作",
+      "tone": "green"
+    },
+    {
+      "from": "o_en",
+      "to": "q2",
+      "label": "读完释义",
+      "tone": "blue"
+    },
+    {
+      "from": "q2",
+      "to": "o_done",
+      "label": "画面已清晰",
+      "tone": "blue"
+    },
+    {
+      "from": "q2",
+      "to": "o_cn",
+      "label": "仍有疑虑",
+      "tone": "amber"
+    },
+    {
+      "from": "q1",
+      "to": "anti",
+      "label": "最常见坏习惯",
+      "tone": "red"
+    }
+  ],
+  "note": "坚持用英英学习词典一个月，你会发现自己用简单英文解释复杂需求的能力突飞猛进。"
+}

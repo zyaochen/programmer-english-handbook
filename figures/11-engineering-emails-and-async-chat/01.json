@@ -1,0 +1,83 @@
+{
+  "type": "log_tape",
+  "title": "一封高回复率工程邮件的五段骨架：主题带动作、首句亮结论",
+  "subtitle": "跨时区邮件不是铺陈心路历程的散文，收件人扫一眼前两行就该知道要干什么",
+  "badge": "邮件骨架",
+  "panels": [
+    {
+      "label": "(a) BLUF（Bottom Line Up Front）五段式工程邮件结构",
+      "replicas": [
+        {
+          "label": "低效写法",
+          "role": "石沉大海",
+          "icon": "zzz",
+          "tone": "red",
+          "commit_idx": 1,
+          "entries": [
+            {
+              "idx": 1,
+              "cmd": "Subj: Question",
+              "state": "conflict"
+            },
+            {
+              "idx": 2,
+              "cmd": "Hey,",
+              "state": "conflict"
+            },
+            {
+              "idx": 3,
+              "cmd": "铺垫3段背景",
+              "state": "ghost"
+            },
+            {
+              "idx": 4,
+              "cmd": "I want you to",
+              "state": "conflict"
+            },
+            {
+              "idx": 5,
+              "cmd": "无截止日期",
+              "state": "empty"
+            }
+          ]
+        },
+        {
+          "label": "BLUF 范式",
+          "role": "一读即复",
+          "icon": "crown",
+          "tone": "green",
+          "commit_idx": 5,
+          "entries": [
+            {
+              "idx": 1,
+              "cmd": "[Action] 主题",
+              "state": "committed"
+            },
+            {
+              "idx": 2,
+              "cmd": "Hi <Name>,",
+              "state": "committed"
+            },
+            {
+              "idx": 3,
+              "cmd": "首句明目的",
+              "state": "committed"
+            },
+            {
+              "idx": 4,
+              "cmd": "3 条要点+期限",
+              "state": "committed"
+            },
+            {
+              "idx": 5,
+              "cmd": "附资料+致谢",
+              "state": "committed"
+            }
+          ]
+        }
+      ],
+      "callout": "黄金规则：把 Action Required、Owner 与 Deadline 放在最显眼位置，并显式提醒附件 Please find attached..."
+    }
+  ],
+  "note": "主题行切忌只写 Hello / Update / Help，应写清项目、事项与期待动作，例如 [Action Required] API v2 Cutover Plan by Fri。"
+}

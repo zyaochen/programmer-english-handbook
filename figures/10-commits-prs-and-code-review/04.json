@@ -1,0 +1,34 @@
+{
+  "type": "evolution_chain",
+  "title": "英文技术写作瘦身术：砍掉冗余官腔，用主动语态短句直达语义",
+  "subtitle": "母语工程师同样厌恶冗长绕弯的学术从句，干净直接就是最高级的专业度",
+  "badge": "写作瘦身",
+  "cols": 3,
+  "steps": [
+    {
+      "era": "常见中式初稿",
+      "title": "冗长铺垫 + 被动堆砌",
+      "problem": "习惯先绕大圈客套，再把动词名物化成臃肿短语",
+      "breakthrough": "例：In order to make an improvement to the performance of the system...",
+      "new_pain": "13 个词才勉强说出三个词的信息量，评审者抓不住重点",
+      "tone": "red"
+    },
+    {
+      "era": "第一步砍废词",
+      "title": "动词归位 + 删虚词外壳",
+      "problem": "make an improvement to / conduct an investigation into 全是注水",
+      "breakthrough": "直接还原为强动词：To improve system latency...",
+      "new_pain": "仍缺少可验证的量化范围与因果锚点",
+      "tone": "amber"
+    },
+    {
+      "era": "终稿工程句",
+      "title": "主谓宾 + 量化事实",
+      "problem": "形容词“更好/更快”在工程写作里没有信息熵",
+      "breakthrough": "Caches user profiles in Redis, cutting P99 lookup from 80ms to 6ms.",
+      "new_pain": "每句只表达一件事，超 25 词立刻拆成两句",
+      "tone": "green"
+    }
+  ],
+  "note": "检验英文工程句子好坏的黄金标尺：删掉任意一词后如果意思没丢，那个词就本不该留。"
+}

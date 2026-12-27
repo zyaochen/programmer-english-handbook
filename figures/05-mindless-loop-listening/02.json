@@ -1,0 +1,117 @@
+{
+  "type": "log_tape",
+  "title": "同一段音频循环 30 遍的理解率跃迁：从六成糊状到九成透明",
+  "subtitle": "不要因为第一遍听不懂就换材料，大脑需要多次扫频才能剥开连读外壳",
+  "badge": "循环演进带",
+  "panels": [
+    {
+      "label": "(a) 同一份 15 分钟技术访谈在第 1 / 10 / 30 遍时的大脑解码状态",
+      "replicas": [
+        {
+          "label": "第 1–3 遍",
+          "role": "理解 50%–65%",
+          "icon": "zzz",
+          "tone": "slate",
+          "commit_idx": 2,
+          "entries": [
+            {
+              "idx": 1,
+              "cmd": "抓主题",
+              "state": "committed"
+            },
+            {
+              "idx": 2,
+              "cmd": "听懂实词",
+              "state": "committed"
+            },
+            {
+              "idx": 3,
+              "cmd": "连读模糊",
+              "state": "ghost"
+            },
+            {
+              "idx": 4,
+              "cmd": "快语漏掉",
+              "state": "conflict"
+            },
+            {
+              "idx": 5,
+              "cmd": "保持佛系",
+              "state": "empty"
+            }
+          ]
+        },
+        {
+          "label": "第 10–15 遍",
+          "role": "理解 80%–90%",
+          "icon": "bolt",
+          "tone": "blue",
+          "commit_idx": 4,
+          "entries": [
+            {
+              "idx": 1,
+              "cmd": "结构全清",
+              "state": "committed"
+            },
+            {
+              "idx": 2,
+              "cmd": "抓过渡词",
+              "state": "committed"
+            },
+            {
+              "idx": 3,
+              "cmd": "听出弱读",
+              "state": "committed"
+            },
+            {
+              "idx": 4,
+              "cmd": "猜中生词",
+              "state": "committed"
+            },
+            {
+              "idx": 5,
+              "cmd": "剩少量盲区",
+              "state": "uncommitted"
+            }
+          ]
+        },
+        {
+          "label": "第 30+ 遍",
+          "role": "理解 95%+ 反射",
+          "icon": "crown",
+          "tone": "green",
+          "commit_idx": 5,
+          "entries": [
+            {
+              "idx": 1,
+              "cmd": "语调内化",
+              "state": "committed"
+            },
+            {
+              "idx": 2,
+              "cmd": "听上浮下",
+              "state": "committed"
+            },
+            {
+              "idx": 3,
+              "cmd": "词块直出",
+              "state": "committed"
+            },
+            {
+              "idx": 4,
+              "cmd": "可同步模仿",
+              "state": "committed"
+            },
+            {
+              "idx": 5,
+              "cmd": "晋级新料",
+              "state": "committed"
+            }
+          ]
+        }
+      ],
+      "callout": "绝大多数人泛听无效，是因为每天都在听“永远停在第 1 遍”的新内容"
+    }
+  ],
+  "note": "循环泛听的核心收益不仅是听懂，更是把语调、固定搭配与句型韵律无痛灌进语感。"
+}

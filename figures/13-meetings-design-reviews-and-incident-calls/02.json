@@ -1,0 +1,66 @@
+{
+  "type": "matrix_diff",
+  "title": "四大研发会议即用句块表：站会、设计评审、故障桥接与听不清救场",
+  "subtitle": "覆盖程序员九成同步语音场景，背熟这 16 句就能在跨国会议里稳健接招",
+  "badge": "会议句库",
+  "width": 1140,
+  "name_col_width": 164,
+  "name_col_title": "会议类型",
+  "columns": [
+    "开场/同步句",
+    "澄清/追问句",
+    "异议/兜底句",
+    "收口落责句"
+  ],
+  "rows": [
+    {
+      "name": "每日站会",
+      "subtitle": "Standup",
+      "badge": "30 秒极简",
+      "tone": "blue",
+      "cells": [
+        "Yesterday I wrapped up X; today I'm tackling Y.",
+        "Is anyone blocked on the staging env?",
+        "I hit a snag with Z — could use a 5-min pair.",
+        "That's it from me; passing to Alex."
+      ]
+    },
+    {
+      "name": "技术设计评审",
+      "subtitle": "Design Review",
+      "badge": "权衡对齐",
+      "tone": "purple",
+      "cells": [
+        "Let me walk you through the two options.",
+        "Could you clarify the failure mode here?",
+        "I see the benefit, though I'm concerned about latency.",
+        "Let's align on Option B and revisit metrics Friday."
+      ]
+    },
+    {
+      "name": "线上故障桥接",
+      "subtitle": "Incident Call",
+      "badge": "高压极短",
+      "tone": "red",
+      "cells": [
+        "Quick status check: 5xx is at 4% in US-East.",
+        "Have we confirmed whether rollback cleared the queue?",
+        "Hold off on config edits until we isolate the node.",
+        "I'm taking incident commander; Sam owns comms."
+      ]
+    },
+    {
+      "name": "听不懂救场",
+      "subtitle": "Audio / Accent",
+      "badge": "体面不慌",
+      "tone": "green",
+      "cells": [
+        "Sorry, you broke up for a second — could you repeat?",
+        "Just to make sure I caught that: you mean X, right?",
+        "Could you drop that term in the chat?",
+        "Got it, thanks for clarifying!"
+      ]
+    }
+  ],
+  "note": "听不清对方说话时大方复述确认（Paraphrase Check）不仅不丢人，反而显得极度严谨可靠。"
+}

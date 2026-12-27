@@ -1,0 +1,80 @@
+{
+  "type": "decision_tree",
+  "title": "写完英文 Issue 或 PR 评论前十秒自检：防歧义、防情绪升级",
+  "subtitle": "按下 Comment 前快速过一遍这三问，能避免九成跨文化误会",
+  "badge": "发送自检",
+  "width": 1120,
+  "nodes": [
+    {
+      "id": "q1",
+      "kind": "question",
+      "label": "评论里是否出现连续多个 You / Why didn't you / Obviously？"
+    },
+    {
+      "id": "o_soft",
+      "kind": "recommend",
+      "label": "改用代码主语或 We（如 Could we... / This function...）",
+      "detail": "去掉指责感与居高临下的评判词",
+      "tone": "amber"
+    },
+    {
+      "id": "q2",
+      "kind": "question",
+      "label": "你希望对方改完再合入，还是留作后续跟进？"
+    },
+    {
+      "id": "o_tag",
+      "kind": "recommend",
+      "label": "显式加前缀（Blocking / Nit / Follow-up）并给出具体改法",
+      "detail": "把“我觉得不好”变成可直接落地的 diff 建议",
+      "tone": "green"
+    },
+    {
+      "id": "o_ack",
+      "kind": "recommend",
+      "label": "如果是回应评审意见，逐条回复 Done / Good catch / Trade-off",
+      "detail": "给评审者明确闭环信号，礼貌不同意时附数据依据",
+      "tone": "blue"
+    },
+    {
+      "id": "anti",
+      "kind": "antipattern",
+      "label": "反模式：在 PR 评论区就架构路线连续争吵十楼不拉短会",
+      "detail": "纯文字来回超过 3 轮仍未收敛，立刻提议 10 分钟语音对齐并把结论写回 PR",
+      "tone": "red"
+    }
+  ],
+  "edges": [
+    {
+      "from": "q1",
+      "to": "o_soft",
+      "label": "有（需降噪）",
+      "tone": "amber"
+    },
+    {
+      "from": "q1",
+      "to": "q2",
+      "label": "语气客观",
+      "tone": "blue"
+    },
+    {
+      "from": "q2",
+      "to": "o_tag",
+      "label": "我是评审者",
+      "tone": "green"
+    },
+    {
+      "from": "q2",
+      "to": "o_ack",
+      "label": "我是作者",
+      "tone": "blue"
+    },
+    {
+      "from": "o_tag",
+      "to": "anti",
+      "label": "升级防线",
+      "tone": "red"
+    }
+  ],
+  "note": "对别人代码写一句简短真诚的赞美（如 Clean refactor / Nice test coverage），会让团队协作摩擦骤降。"
+}

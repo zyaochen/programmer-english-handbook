@@ -1,0 +1,92 @@
+{
+  "type": "spacetime",
+  "title": "互动假说如何修补语言盲区：一次意义协商顶十遍机械跟读",
+  "subtitle": "真实对话中的听不懂与请求澄清，会把模糊输入瞬间转化为精确习得",
+  "badge": "互动协商",
+  "width": 1080,
+  "lane_height": 96,
+  "nodes": [
+    {
+      "id": "dev",
+      "label": "学习者",
+      "role": "发起输出",
+      "tone": "blue",
+      "icon": "server"
+    },
+    {
+      "id": "partner",
+      "label": "语伴 / AI 教练",
+      "role": "实时反馈",
+      "tone": "green",
+      "icon": "crown"
+    },
+    {
+      "id": "mem",
+      "label": "个人语料库",
+      "role": "沉淀复用",
+      "tone": "purple",
+      "icon": "clock"
+    }
+  ],
+  "events": [
+    {
+      "node": "dev",
+      "t": 3.4,
+      "kind": "dot",
+      "label": "意识到表达盲区",
+      "tone": "amber"
+    },
+    {
+      "node": "dev",
+      "t": 7.6,
+      "kind": "commit",
+      "label": "立刻复用新表达",
+      "tone": "green"
+    }
+  ],
+  "messages": [
+    {
+      "from": "dev",
+      "to": "partner",
+      "t1": 0.8,
+      "t2": 2.2,
+      "label": "尝试描述“优雅降级”卡壳",
+      "tone": "amber"
+    },
+    {
+      "from": "partner",
+      "to": "dev",
+      "t1": 2.5,
+      "t2": 3.6,
+      "label": "澄清：Do you mean graceful degradation?",
+      "tone": "green"
+    },
+    {
+      "from": "dev",
+      "to": "partner",
+      "t1": 4.4,
+      "t2": 5.8,
+      "label": "确认并用新词继续解释方案",
+      "tone": "blue"
+    },
+    {
+      "from": "dev",
+      "to": "mem",
+      "t1": 6.4,
+      "t2": 8.0,
+      "label": "记录场景原句到闪卡",
+      "tone": "purple",
+      "dashed": true
+    }
+  ],
+  "callouts": [
+    {
+      "node": "partner",
+      "t": 5.2,
+      "text": "Long 的互动假说指出：带着真实表达意图去碰壁并拿到即时重述，留存率远超被动抄单词。",
+      "side": "bottom",
+      "tone": "green"
+    }
+  ],
+  "note": "输出不是检验结果的考试，而是主动触发“发现缺口 → 获取精准补丁”的驱动器。"
+}

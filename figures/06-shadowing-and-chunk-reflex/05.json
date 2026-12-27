@@ -1,0 +1,80 @@
+{
+  "type": "decision_tree",
+  "title": "影子跟读选材与节奏排错：跟不上就降速还是换稿？",
+  "subtitle": "出现舌头打结或气喘时，按这两层判断立刻调参，别硬扛挫败感",
+  "badge": "调参决策",
+  "width": 1120,
+  "nodes": [
+    {
+      "id": "q1",
+      "kind": "question",
+      "label": "看懂原稿文字的情况下，原速能否跟上七成？"
+    },
+    {
+      "id": "o_keep",
+      "kind": "recommend",
+      "label": "保持 1.0x 原速，重点模仿语调和意群停顿",
+      "detail": "每集选最精彩的 90 秒反复打磨，不求整集跟完",
+      "tone": "green"
+    },
+    {
+      "id": "q2",
+      "kind": "question",
+      "label": "调到 0.85x 后，嘴巴是否仍频繁卡壳？"
+    },
+    {
+      "id": "o_slow",
+      "kind": "recommend",
+      "label": "先 0.85x 跟顺 3 遍，再拉回 1.0x 冲刺",
+      "detail": "先让口腔记住连读动作，再提速到真实语流",
+      "tone": "blue"
+    },
+    {
+      "id": "o_swap",
+      "kind": "recommend",
+      "label": "换成更清晰的播客（如 BBC 6 Min / TED-Ed）",
+      "detail": "原素材生词或俚语密度超标，强行硬跟收益极低",
+      "tone": "amber"
+    },
+    {
+      "id": "anti",
+      "kind": "antipattern",
+      "label": "反模式：默读不出声或拿快嘴脱口秀当入门素材",
+      "detail": "不出声就练不到口腔肌肉，超速素材只会制造纯焦虑",
+      "tone": "red"
+    }
+  ],
+  "edges": [
+    {
+      "from": "q1",
+      "to": "o_keep",
+      "label": "能跟上七成",
+      "tone": "green"
+    },
+    {
+      "from": "q1",
+      "to": "q2",
+      "label": "跟不上",
+      "tone": "amber"
+    },
+    {
+      "from": "q2",
+      "to": "o_slow",
+      "label": "0.85x 能顺",
+      "tone": "blue"
+    },
+    {
+      "from": "q2",
+      "to": "o_swap",
+      "label": "依然大面积卡壳",
+      "tone": "amber"
+    },
+    {
+      "from": "o_swap",
+      "to": "anti",
+      "label": "避坑提示",
+      "tone": "red"
+    }
+  ],
+  "note": "配合每天 5 分钟即兴速答（不打草稿连续说），能把影子跟读攒下的流畅度立刻兑现到自由表达。"
+}

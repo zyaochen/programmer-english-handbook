@@ -1,0 +1,73 @@
+{
+  "type": "log_tape",
+  "title": "6 个月 B1.2 跃迁 B2.2 进阶路线：每周 10 小时强化口语输出",
+  "subtitle": "适合有明确国际岗位协作或海外面试目标的工程师，三个月摸到 B2.1，六个月稳站 B2.2",
+  "badge": "6 月跃迁带",
+  "panels": [
+    {
+      "label": "(a) Month 1–6 逐月能力跃迁与输出密度升级",
+      "replicas": [
+        {
+          "label": "前半程 M1–M3",
+          "role": "B1.2 → B2.1",
+          "icon": "bolt",
+          "tone": "blue",
+          "commit_idx": 3,
+          "entries": [
+            {
+              "idx": 1,
+              "cmd": "M1: 敢开口+跟读",
+              "state": "committed"
+            },
+            {
+              "idx": 2,
+              "cmd": "M2: 2min 延展",
+              "state": "committed"
+            },
+            {
+              "idx": 3,
+              "cmd": "M3: 3min 论点",
+              "state": "committed"
+            },
+            {
+              "idx": 4,
+              "cmd": "里程碑: 参会发言",
+              "state": "uncommitted"
+            }
+          ]
+        },
+        {
+          "label": "后半程 M4–M6",
+          "role": "B2.1 → B2.2",
+          "icon": "crown",
+          "tone": "green",
+          "commit_idx": 4,
+          "entries": [
+            {
+              "idx": 1,
+              "cmd": "M4: 5min 讨论",
+              "state": "committed"
+            },
+            {
+              "idx": 2,
+              "cmd": "M5: 主持+议论文",
+              "state": "committed"
+            },
+            {
+              "idx": 3,
+              "cmd": "M6: 10min 路演",
+              "state": "committed"
+            },
+            {
+              "idx": 4,
+              "cmd": "里程碑: 独立主导",
+              "state": "committed"
+            }
+          ]
+        }
+      ],
+      "callout": "时间配比铁律（每周 10–12h）：口语输出 4–5h + 听力输入 2–3h + 工程写作 2–3h + 词块复盘 1–2h"
+    }
+  ],
+  "note": "若当前尚在 A2/B1 起步，可先跑一轮 3 个月 B1 速成轨（高频 2000 词 + 生活场景 + 每日跟读）再切入本路线。"
+}

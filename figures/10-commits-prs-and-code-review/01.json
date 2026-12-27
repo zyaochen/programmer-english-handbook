@@ -1,0 +1,73 @@
+{
+  "type": "log_tape",
+  "title": "Commit Message 祈使句铁律：像给代码库下指令，而不是写过去时日记",
+  "subtitle": "对齐 Git 官方与 Conventional Commits 规范，一句话说清改动目的与边界",
+  "badge": "提交规范带",
+  "panels": [
+    {
+      "label": "(a) 低信息量提交 vs 清晰祈使句 Conventional Commit 对照",
+      "replicas": [
+        {
+          "label": "模糊反例",
+          "role": "难以回溯",
+          "icon": "crash",
+          "tone": "red",
+          "commit_idx": 1,
+          "entries": [
+            {
+              "idx": 1,
+              "cmd": "fixed bug",
+              "state": "conflict"
+            },
+            {
+              "idx": 2,
+              "cmd": "update code",
+              "state": "conflict"
+            },
+            {
+              "idx": 3,
+              "cmd": "modify logic",
+              "state": "conflict"
+            },
+            {
+              "idx": 4,
+              "cmd": "for review",
+              "state": "ghost"
+            }
+          ]
+        },
+        {
+          "label": "标准格式",
+          "role": "type(scope): verb",
+          "icon": "crown",
+          "tone": "green",
+          "commit_idx": 4,
+          "entries": [
+            {
+              "idx": 1,
+              "cmd": "fix(auth):",
+              "state": "committed"
+            },
+            {
+              "idx": 2,
+              "cmd": "prevent",
+              "state": "committed"
+            },
+            {
+              "idx": 3,
+              "cmd": "token replay",
+              "state": "committed"
+            },
+            {
+              "idx": 4,
+              "cmd": "on retry",
+              "state": "committed"
+            }
+          ]
+        }
+      ],
+      "callout": "检验口诀：把提交标题套进 “If applied, this commit will <你的标题>”，读得通就对了"
+    }
+  ],
+  "note": "标题写清改了什么（What，≤ 50–72 字符），正文重点解释为什么这样改（Why）而不是复述 diff。"
+}

@@ -1,0 +1,73 @@
+{
+  "type": "log_tape",
+  "title": "轻量 ADR（架构决策记录）四格模板：一页纸封存为什么这样选",
+  "subtitle": "当重大方案落地后，用不到 300 词的英文 ADR 防止一年后团队重复踩坑",
+  "badge": "ADR 模板",
+  "panels": [
+    {
+      "label": "(a) MADR / Nygard 标准四段结构：放进代码仓库 docs/adr/ 随源码演进",
+      "replicas": [
+        {
+          "label": "ADR-0012",
+          "role": "Status: Accepted",
+          "icon": "crown",
+          "tone": "green",
+          "commit_idx": 4,
+          "entries": [
+            {
+              "idx": 1,
+              "cmd": "1. Context",
+              "state": "committed"
+            },
+            {
+              "idx": 2,
+              "cmd": "2. Decision",
+              "state": "committed"
+            },
+            {
+              "idx": 3,
+              "cmd": "3. Consequences",
+              "state": "committed"
+            },
+            {
+              "idx": 4,
+              "cmd": "4. Rejected Alt",
+              "state": "uncommitted"
+            }
+          ]
+        },
+        {
+          "label": "英文高频开头",
+          "role": "直接套用",
+          "icon": "bolt",
+          "tone": "blue",
+          "commit_idx": 4,
+          "entries": [
+            {
+              "idx": 1,
+              "cmd": "We need to...",
+              "state": "committed"
+            },
+            {
+              "idx": 2,
+              "cmd": "We will adopt...",
+              "state": "committed"
+            },
+            {
+              "idx": 3,
+              "cmd": "This simplifies...",
+              "state": "committed"
+            },
+            {
+              "idx": 4,
+              "cmd": "We ruled out...",
+              "state": "committed"
+            }
+          ]
+        }
+      ],
+      "callout": "写 ADR 最关键的不是列优点，而是诚实写下负向后果（Negative Consequences）与放弃备选的约束条件"
+    }
+  ],
+  "note": "英文 ADR 句式高度固定，非常适合作每周 200 词工程写作的固定练手体裁。"
+}

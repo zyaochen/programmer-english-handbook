@@ -1,0 +1,80 @@
+{
+  "type": "decision_tree",
+  "title": "发群消息、发邮件还是拉短会？跨团队沟通介质选择树",
+  "subtitle": "选对英文通信渠道本身就是高效沟通的一半，避免把正式决策淹没在聊天流",
+  "badge": "介质选型",
+  "width": 1120,
+  "nodes": [
+    {
+      "id": "q1",
+      "kind": "question",
+      "label": "需要留存长期可审计决策、跨多团队正式对齐或发外部伙伴吗？"
+    },
+    {
+      "id": "o_mail",
+      "kind": "recommend",
+      "label": "发正式结构化邮件或写进文档并附链接",
+      "detail": "含清晰 Subject、CC 责任人、明确 Deadline 与决策记录",
+      "tone": "blue"
+    },
+    {
+      "id": "q2",
+      "kind": "question",
+      "label": "分歧是否已经来回文字拉扯超过 3 轮仍未收敛？"
+    },
+    {
+      "id": "o_call",
+      "kind": "recommend",
+      "label": "约 15 分钟短会同步，并由你发英文纪要（Recap）",
+      "detail": "语音解决情绪与歧义，文字纪要锁定最终结论",
+      "tone": "amber"
+    },
+    {
+      "id": "o_chat",
+      "kind": "recommend",
+      "label": "在公开频道发一条 BLUF 异步消息（少私聊）",
+      "detail": "公开频道便于其他人检索上下文，减少重复解答",
+      "tone": "green"
+    },
+    {
+      "id": "anti",
+      "kind": "antipattern",
+      "label": "反模式：在半夜连发十条散碎私聊并加 @here 催回复",
+      "detail": "既破坏跨时区异步边界，又让真正紧急的告警失敏",
+      "tone": "red"
+    }
+  ],
+  "edges": [
+    {
+      "from": "q1",
+      "to": "o_mail",
+      "label": "是（正式留痕）",
+      "tone": "blue"
+    },
+    {
+      "from": "q1",
+      "to": "q2",
+      "label": "日常协作",
+      "tone": "green"
+    },
+    {
+      "from": "q2",
+      "to": "o_call",
+      "label": "已陷入拉扯",
+      "tone": "amber"
+    },
+    {
+      "from": "q2",
+      "to": "o_chat",
+      "label": "简单同步",
+      "tone": "green"
+    },
+    {
+      "from": "o_chat",
+      "to": "anti",
+      "label": "常见踩雷",
+      "tone": "red"
+    }
+  ],
+  "note": "写好会后 5 行英文 Recap（Decisions + Action Items + Owners）是工程师最快建立专业影响力的动作。"
+}

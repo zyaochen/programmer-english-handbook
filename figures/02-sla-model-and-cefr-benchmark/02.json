@@ -1,0 +1,117 @@
+{
+  "type": "log_tape",
+  "title": "Krashen i+1 黄金带宽：听懂七八成才是最快习得区间",
+  "subtitle": "对比三种难度的输入纸带：太易无增量，太难全噪声，只有 i+1 能持续推进",
+  "badge": "难度纸带",
+  "panels": [
+    {
+      "label": "(a) 三档输入材料在大脑解码器中的命中率对照",
+      "replicas": [
+        {
+          "label": "过简材料",
+          "role": "i - 1 舒适区",
+          "icon": "zzz",
+          "tone": "slate",
+          "commit_idx": 5,
+          "entries": [
+            {
+              "idx": 1,
+              "cmd": "已会",
+              "state": "committed"
+            },
+            {
+              "idx": 2,
+              "cmd": "已会",
+              "state": "committed"
+            },
+            {
+              "idx": 3,
+              "cmd": "已会",
+              "state": "committed"
+            },
+            {
+              "idx": 4,
+              "cmd": "已会",
+              "state": "committed"
+            },
+            {
+              "idx": 5,
+              "cmd": "零增量",
+              "state": "empty"
+            }
+          ]
+        },
+        {
+          "label": "黄金材料",
+          "role": "i + 1 习得区",
+          "icon": "crown",
+          "tone": "green",
+          "commit_idx": 4,
+          "entries": [
+            {
+              "idx": 1,
+              "cmd": "秒懂",
+              "state": "committed"
+            },
+            {
+              "idx": 2,
+              "cmd": "秒懂",
+              "state": "committed"
+            },
+            {
+              "idx": 3,
+              "cmd": "秒懂",
+              "state": "committed"
+            },
+            {
+              "idx": 4,
+              "cmd": "秒懂",
+              "state": "committed"
+            },
+            {
+              "idx": 5,
+              "cmd": "上下文猜",
+              "state": "uncommitted"
+            }
+          ]
+        },
+        {
+          "label": "硬啃原版",
+          "role": "i + 5 过载区",
+          "icon": "crash",
+          "tone": "red",
+          "commit_idx": 1,
+          "entries": [
+            {
+              "idx": 1,
+              "cmd": "勉强懂",
+              "state": "committed"
+            },
+            {
+              "idx": 2,
+              "cmd": "生词",
+              "state": "conflict"
+            },
+            {
+              "idx": 3,
+              "cmd": "连读糊",
+              "state": "conflict"
+            },
+            {
+              "idx": 4,
+              "cmd": "断线",
+              "state": "conflict"
+            },
+            {
+              "idx": 5,
+              "cmd": "放弃",
+              "state": "ghost"
+            }
+          ]
+        }
+      ],
+      "callout": "选材铁律：首次接触能理解 70%–80%、剩余 20% 可靠上下文猜出，单位时间习得率最高"
+    }
+  ],
+  "note": "直接盲听超难播客或哲学原著属于高噪声输入，大脑无法建立音义映射。"
+}

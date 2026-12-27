@@ -1,0 +1,90 @@
+{
+  "type": "state_machine",
+  "title": "口音完美主义如何锁死开口循环：羞耻感才是最大延迟源",
+  "subtitle": "过度在意旁人对口音的挑剔，会让大脑在吐词前先自我拦截",
+  "badge": "心理状态机",
+  "row_height": 168,
+  "states": [
+    {
+      "id": "idea",
+      "label": "产生表达意图",
+      "sub": "脑中已有清晰技术判断",
+      "row": 0,
+      "col": 0,
+      "tone": "blue",
+      "icon": "bolt"
+    },
+    {
+      "id": "judge",
+      "label": "完美主义自检",
+      "sub": "害怕口音被嘲笑、担心时态错",
+      "row": 0,
+      "col": 1,
+      "tone": "red",
+      "icon": "crash"
+    },
+    {
+      "id": "mute",
+      "label": "自我沉默退避",
+      "sub": "错过发言窗口，负反馈加深",
+      "row": 1,
+      "col": 1,
+      "tone": "slate",
+      "icon": "zzz"
+    },
+    {
+      "id": "speak",
+      "label": "先说出来再修正",
+      "sub": "内容优先，靠对话协商补齐",
+      "row": 1,
+      "col": 0,
+      "tone": "green",
+      "icon": "crown"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idea",
+      "to": "judge",
+      "label": "触发口音焦虑",
+      "tone": "red",
+      "curve": -20
+    },
+    {
+      "from": "judge",
+      "to": "mute",
+      "label": "等待完美句子",
+      "tone": "red",
+      "curve": 60
+    },
+    {
+      "from": "mute",
+      "to": "judge",
+      "label": "下次更不敢说",
+      "tone": "amber",
+      "dashed": true,
+      "curve": 60
+    },
+    {
+      "from": "idea",
+      "to": "speak",
+      "label": "切换内容优先模式",
+      "tone": "green",
+      "curve": 24
+    },
+    {
+      "from": "speak",
+      "to": "idea",
+      "label": "收到有效回应正反馈",
+      "tone": "blue",
+      "curve": 70
+    }
+  ],
+  "guards_title": "破除开口障碍的三条护栏",
+  "guards": [
+    "全球工程现场本就充满印式、欧式、东亚口音，清晰度远比母语腔重要",
+    "先把核心结论说出口，哪怕用最简单的词汇，也胜过完美的零输出",
+    "刻意绕开爱挑剔口音的社交环境，优先与重内容的母语者或 AI 练口"
+  ],
+  "note": "口语卡顿很多时候不在词汇量，而在大脑输出前挂了一道过严的自我审查过滤器。"
+}

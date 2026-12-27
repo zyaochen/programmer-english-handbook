@@ -1,0 +1,41 @@
+{
+  "type": "evolution_chain",
+  "title": "词汇规模的甜蜜点：850 词太局促，2000 到 3000 词已覆盖九成表达",
+  "subtitle": "英英词典用 2000–3000 核心词就能解释全书几十万词条，高中毕业词汇量其实早够开口",
+  "badge": "词量边界",
+  "cols": 3,
+  "steps": [
+    {
+      "era": "850 词极简版",
+      "title": "Basic English 边界反例",
+      "problem": "试图用极少词表覆盖全部人类思想",
+      "breakthrough": "验证了用基础词组合描述复杂概念的可行性",
+      "new_pain": "tears 变 drops from eyes、sweat 变 body water，表达怪异费解",
+      "tone": "red"
+    },
+    {
+      "era": "2000–3000 词",
+      "title": "牛津/朗文释义甜点区",
+      "problem": "850 词太窄，而死背两万生僻词投入产出比极低",
+      "breakthrough": "覆盖约 90%–95% 日常语料，足够简洁清晰解释任何专有名词",
+      "new_pain": "多数人已认识这些词，却只会被动认、不会主动活用",
+      "tone": "green"
+    },
+    {
+      "era": "3000 + 领域词",
+      "title": "程序员工作词表增量",
+      "problem": "通用核心词不足以精确表述系统架构与业务指标",
+      "breakthrough": "叠加 500–800 个本领域高频术语，即可覆盖日常研发协作",
+      "new_pain": "需配合小词活用与脱壳技巧，而非盲目扩充 GRE 罕见词",
+      "tone": "blue"
+    }
+  ],
+  "sticky_notes": [
+    {
+      "title": "查英英词典的顿悟",
+      "text": "牛津词典解释 optimize 只用了七个基础词：to make something as good as possible。",
+      "tone": "amber"
+    }
+  ],
+  "note": "高考 3500 词与四六级词量早已跨过核心门槛，真正的短板不是词不够多，而是词没活起来。"
+}

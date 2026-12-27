@@ -1,0 +1,83 @@
+{
+  "type": "log_tape",
+  "title": "艾宾浩斯遗忘曲线与间隔复习调度：在即将遗忘前精准触发提取",
+  "subtitle": "无复习情况下 7 天内遗忘约 80%，用 1/3/7/14/30 天间隔把新词推入长期记忆",
+  "badge": "SRS 调度带",
+  "panels": [
+    {
+      "label": "(a) 同一组 30 个新词（L1）在无复习 vs 科学间隔复习下的留存轨迹",
+      "replicas": [
+        {
+          "label": "死背不复习",
+          "role": "7 天掉剩 20%",
+          "icon": "crash",
+          "tone": "red",
+          "commit_idx": 1,
+          "entries": [
+            {
+              "idx": 1,
+              "cmd": "D0: 100%",
+              "state": "committed"
+            },
+            {
+              "idx": 2,
+              "cmd": "D1: 45%",
+              "state": "conflict"
+            },
+            {
+              "idx": 3,
+              "cmd": "D3: 30%",
+              "state": "conflict"
+            },
+            {
+              "idx": 4,
+              "cmd": "D7: 20%",
+              "state": "ghost"
+            },
+            {
+              "idx": 5,
+              "cmd": "重头背",
+              "state": "empty"
+            }
+          ]
+        },
+        {
+          "label": "SRS 间隔复习",
+          "role": "稳定 > 85%",
+          "icon": "crown",
+          "tone": "green",
+          "commit_idx": 5,
+          "entries": [
+            {
+              "idx": 1,
+              "cmd": "D0 首学",
+              "state": "committed"
+            },
+            {
+              "idx": 2,
+              "cmd": "D1 复测",
+              "state": "committed"
+            },
+            {
+              "idx": 3,
+              "cmd": "D4 复测",
+              "state": "committed"
+            },
+            {
+              "idx": 4,
+              "cmd": "D10 复测",
+              "state": "committed"
+            },
+            {
+              "idx": 5,
+              "cmd": "D25 固化",
+              "state": "committed"
+            }
+          ]
+        }
+      ],
+      "callout": "用 Anki（开启 FSRS 算法）或 Quizlet 自动算复习时机，大脑只负责做主动回忆提取"
+    }
+  ],
+  "note": "每天新学严格封顶 15–30 个词块，避免一周后复习队列雪崩导致弃坑。"
+}

@@ -1,0 +1,80 @@
+{
+  "type": "decision_tree",
+  "title": "遇到生词到底收不收进闪卡？三问防词库膨胀垃圾化",
+  "subtitle": "不是每个不认识的词都值得背，只把高复用、能点亮表达的词放进 SRS 队列",
+  "badge": "收词漏斗",
+  "width": 1120,
+  "nodes": [
+    {
+      "id": "q1",
+      "kind": "question",
+      "label": "这个词在你的技术领域或日常沟通中，未来三个月会再见吗？"
+    },
+    {
+      "id": "o_skip",
+      "kind": "recommend",
+      "label": "查完顺手看懂即可，绝不加入复习卡组",
+      "detail": "罕见文学词、冷门专业名词留给上下文，省下每天珍贵提取预算",
+      "tone": "slate"
+    },
+    {
+      "id": "q2",
+      "kind": "question",
+      "label": "你是需要“看懂它”还是“自己说出/写出它”？"
+    },
+    {
+      "id": "o_pass",
+      "kind": "recommend",
+      "label": "放入阅读识别卡（仅保留英文句与核心画面）",
+      "detail": "降低回忆负担，保证阅读不卡顿即可",
+      "tone": "blue"
+    },
+    {
+      "id": "o_act",
+      "kind": "recommend",
+      "label": "做成完整词块产出卡（挖空回填 + 录音造句）",
+      "detail": "强制训练从“表达意图”到“英文词块”的主动提取路径",
+      "tone": "green"
+    },
+    {
+      "id": "anti",
+      "kind": "antipattern",
+      "label": "反模式：见生词就一键收藏，两周攒出 800 张待复习堆积",
+      "detail": "队列积压超过 150 张时焦虑感会直接摧毁整个复习习惯",
+      "tone": "red"
+    }
+  ],
+  "edges": [
+    {
+      "from": "q1",
+      "to": "o_skip",
+      "label": "极低频",
+      "tone": "slate"
+    },
+    {
+      "from": "q1",
+      "to": "q2",
+      "label": "会反复遇见",
+      "tone": "blue"
+    },
+    {
+      "from": "q2",
+      "to": "o_pass",
+      "label": "只需认得",
+      "tone": "blue"
+    },
+    {
+      "from": "q2",
+      "to": "o_act",
+      "label": "需要主动用",
+      "tone": "green"
+    },
+    {
+      "from": "o_act",
+      "to": "anti",
+      "label": "队列告警",
+      "tone": "red"
+    }
+  ],
+  "note": "控制新卡流入速度（每日 <= 15 张）与定期删掉“无感死卡”，是 SRS 能跑满一年的关键。"
+}

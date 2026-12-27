@@ -1,0 +1,66 @@
+{
+  "type": "matrix_diff",
+  "title": "英美职场“礼貌软拒绝”解码表：字面笑嘻嘻，实际亮黄灯",
+  "subtitle": "听不懂高礼貌包装下的真实立场，是跨文化工程协作中最隐蔽的踩坑点",
+  "badge": "语用解码",
+  "width": 1140,
+  "name_col_width": 184,
+  "name_col_title": "字面英文原话",
+  "columns": [
+    "容易误读的字面义",
+    "真实潜在含义",
+    "推荐追问探针",
+    "应对动作"
+  ],
+  "rows": [
+    {
+      "name": "That's an interesting approach.",
+      "subtitle": "常见于英式/美式评审",
+      "badge": "大概率有顾虑",
+      "tone": "amber",
+      "cells": [
+        "对方觉得我的方案很有创意",
+        "我对这个方案有保留意见，甚至觉得有风险",
+        "What concerns or trade-offs jump out to you?",
+        "主动请对方亮出反对理由，趁早对齐"
+      ]
+    },
+    {
+      "name": "Let's circle back later.",
+      "subtitle": "会议收尾高频",
+      "badge": "暂时搁置",
+      "tone": "blue",
+      "cells": [
+        "对方很快会主动再来找我推进",
+        "当前优先级不够或分歧太大，先往后放",
+        "Should we set a concrete date, or park it for next quarter?",
+        "明确是定时复议还是正式降级，不空等"
+      ]
+    },
+    {
+      "name": "With all due respect...",
+      "subtitle": "高张力辩论",
+      "badge": "强硬反对前奏",
+      "tone": "red",
+      "cells": [
+        "对方非常尊重并认同我的观点",
+        "接下来要直截了当反驳你的方案",
+        "放平心态，直接听清后面真正的技术分歧",
+        "用数据而非情绪回应，聚焦共同目标"
+      ]
+    },
+    {
+      "name": "I might suggest...",
+      "subtitle": "来自资深同事/主管",
+      "badge": "其实是强建议",
+      "tone": "purple",
+      "cells": [
+        "随便说说，听不听都无所谓",
+        "我强烈建议按这个方向修改，只是客气表达",
+        "Got it — I'll factor that in and share an updated draft.",
+        "认真评估采纳，若不采纳须给充分依据"
+      ]
+    }
+  ],
+  "note": "跨文化沟通要遵循双向适配：听英美同事时学会剥开礼貌糖衣，对欧洲直接文化同事则不必把直率当恶意。"
+}

@@ -1,0 +1,102 @@
+{
+  "type": "log_tape",
+  "title": "工作日碎片时间三段调度：用零整块时间攒出每日 45 分钟",
+  "subtitle": "认知研究显示多次短时分散练习的记忆保持率高于单次死磕两小时",
+  "badge": "时间调度带",
+  "panels": [
+    {
+      "label": "(a) 工作日低阻力碎片流水线（通勤 + 午休 + 晚间收尾）",
+      "replicas": [
+        {
+          "label": "晨间通勤",
+          "role": "低专注泛听",
+          "icon": "clock",
+          "tone": "blue",
+          "commit_idx": 3,
+          "entries": [
+            {
+              "idx": 1,
+              "cmd": "循环播客",
+              "state": "committed"
+            },
+            {
+              "idx": 2,
+              "cmd": "15min 无字幕",
+              "state": "committed"
+            },
+            {
+              "idx": 3,
+              "cmd": "唤醒语感",
+              "state": "committed"
+            },
+            {
+              "idx": 4,
+              "cmd": "不背笔记",
+              "state": "empty"
+            }
+          ]
+        },
+        {
+          "label": "午休窗口",
+          "role": "高专注精练",
+          "icon": "bolt",
+          "tone": "green",
+          "commit_idx": 3,
+          "entries": [
+            {
+              "idx": 1,
+              "cmd": "精听 3min",
+              "state": "committed"
+            },
+            {
+              "idx": 2,
+              "cmd": "跟读 5min",
+              "state": "committed"
+            },
+            {
+              "idx": 3,
+              "cmd": "闪卡 10 张",
+              "state": "committed"
+            },
+            {
+              "idx": 4,
+              "cmd": "立刻收工",
+              "state": "empty"
+            }
+          ]
+        },
+        {
+          "label": "晚间/排队",
+          "role": "轻量输出",
+          "icon": "crown",
+          "tone": "purple",
+          "commit_idx": 3,
+          "entries": [
+            {
+              "idx": 1,
+              "cmd": "3min 独白",
+              "state": "committed"
+            },
+            {
+              "idx": 2,
+              "cmd": "AI 5 轮对话",
+              "state": "committed"
+            },
+            {
+              "idx": 3,
+              "cmd": "记 1 个词块",
+              "state": "committed"
+            },
+            {
+              "idx": 4,
+              "cmd": "通关打卡",
+              "state": "uncommitted"
+            }
+          ]
+        }
+      ],
+      "callout": "每段严格控制在 10–15 分钟内，既贴合注意力峰值，又不会挤占写代码与休息时间"
+    }
+  ],
+  "note": "把手机与 IDE 界面语言切为英文，可以把零碎等待时间全部转为免费微浸润。"
+}

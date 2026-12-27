@@ -1,0 +1,80 @@
+{
+  "type": "decision_tree",
+  "title": "跨国团队出现书面火药味？三步降温把对抗拉回技术事实",
+  "subtitle": "纯文本缺少微笑与语调缓冲，一点误会很容易迅速演变成邮件拉锯战",
+  "badge": "冲突降温",
+  "width": 1120,
+  "nodes": [
+    {
+      "id": "q1",
+      "kind": "question",
+      "label": "读到对方一封语气很冲的英文邮件，当下很想立刻反击？"
+    },
+    {
+      "id": "o_cool",
+      "kind": "recommend",
+      "label": "强制冷却 30 分钟，先写草稿绝不立刻点发送",
+      "detail": "先按“文化直率或对方正赶死线”做善意假设，而非恶意揣测",
+      "tone": "amber"
+    },
+    {
+      "id": "q2",
+      "kind": "question",
+      "label": "核心分歧是事实误解，还是真实优先级冲突？"
+    },
+    {
+      "id": "o_fact",
+      "kind": "recommend",
+      "label": "先肯定共同目标，再用客观数据与文档链接对齐事实",
+      "detail": "“We're both aiming for a smooth release — here's what the metrics show...”",
+      "tone": "green"
+    },
+    {
+      "id": "o_sync",
+      "kind": "recommend",
+      "label": "提议 10 分钟视频快聊，用人脸与温和语调消融敌意",
+      "detail": "“Feels like we might be talking past each other — quick 10-min sync?”",
+      "tone": "blue"
+    },
+    {
+      "id": "anti",
+      "kind": "antipattern",
+      "label": "反模式：抄送双方老板写千字长文逐句反驳并加红字感叹号",
+      "detail": "把技术问题彻底推成政治对抗，彻底摧毁后续协作基础",
+      "tone": "red"
+    }
+  ],
+  "edges": [
+    {
+      "from": "q1",
+      "to": "o_cool",
+      "label": "先稳情绪",
+      "tone": "amber"
+    },
+    {
+      "from": "o_cool",
+      "to": "q2",
+      "label": "冷静后拆解",
+      "tone": "blue"
+    },
+    {
+      "from": "q2",
+      "to": "o_fact",
+      "label": "信息不对称",
+      "tone": "green"
+    },
+    {
+      "from": "q2",
+      "to": "o_sync",
+      "label": "立场已僵持",
+      "tone": "blue"
+    },
+    {
+      "from": "o_sync",
+      "to": "anti",
+      "label": "大忌升级",
+      "tone": "red"
+    }
+  ],
+  "note": "一句 “I think we might be talking past each other（我们可能各说各的了）” 是英文协作里极好用的降压阀。"
+}

@@ -1,0 +1,66 @@
+{
+  "type": "matrix_diff",
+  "title": "3 分钟 Elevator Pitch 与 5 分钟技术 Demo 英文脚本骨架",
+  "subtitle": "向上汇报、项目路演与开源分享共享同一套钩子 → 方案 → 演示 → 收益结构",
+  "badge": "演示脚本",
+  "width": 1140,
+  "name_col_width": 164,
+  "name_col_title": "演示段落",
+  "columns": [
+    "时长分配",
+    "目标任务",
+    "即用英文转场句",
+    "常见失误"
+  ],
+  "rows": [
+    {
+      "name": "开场抛钩子",
+      "subtitle": "The Hook",
+      "badge": "抓注意力",
+      "tone": "blue",
+      "cells": [
+        "30 秒",
+        "一句话说清帮谁解决了什么痛点",
+        "Every week, engineers lose 4 hours debugging X. Here is how we cut it to 5 minutes.",
+        "一上来念目录或背团队组织架构"
+      ]
+    },
+    {
+      "name": "核心机制",
+      "subtitle": "How It Works",
+      "badge": "一张图讲透",
+      "tone": "teal",
+      "cells": [
+        "60 秒",
+        "只讲最关键的一层抽象与取舍",
+        "Under the hood, we replaced polling with an event-driven pipeline.",
+        "把十个辅助模块全塞进一页幻灯片"
+      ]
+    },
+    {
+      "name": "现场演示",
+      "subtitle": "Live Demo",
+      "badge": "眼见为实",
+      "tone": "green",
+      "cells": [
+        "120 秒",
+        "边点边讲每一步的输入与变化",
+        "Watch what happens when I inject a 30% packet drop right here.",
+        "全程低头默默敲命令不解说，或无备录视频"
+      ]
+    },
+    {
+      "name": "收益与 Q&A",
+      "subtitle": "Impact & Ask",
+      "badge": "明确召唤",
+      "tone": "amber",
+      "cells": [
+        "60 秒",
+        "给出实测结果与希望听众做的下一步",
+        "In staging we saw a 3x speedup. Happy to take any questions or feedback!",
+        "以“That's all, thank you”草草冷场"
+      ]
+    }
+  ],
+  "note": "重要演示前务必录一次 5 分钟自拍视频回看：检查语速、填充词（um / actually）和眼神停顿。"
+}

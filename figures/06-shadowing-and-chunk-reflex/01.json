@@ -1,0 +1,100 @@
+{
+  "type": "spacetime",
+  "title": "影子跟读 0.5 秒延迟机制：绕开中文翻译器直连口腔肌肉",
+  "subtitle": "在原声刚落半秒时同步跟出，逼迫大脑把听觉流直接编译为发音动作",
+  "badge": "跟读时序",
+  "width": 1080,
+  "lane_height": 94,
+  "nodes": [
+    {
+      "id": "src",
+      "label": "原声流",
+      "role": "常速播放",
+      "tone": "blue",
+      "icon": "server"
+    },
+    {
+      "id": "ear",
+      "label": "听觉工作记忆",
+      "role": "0.5s 缓冲",
+      "tone": "amber",
+      "icon": "clock"
+    },
+    {
+      "id": "mouth",
+      "label": "口腔发声肌肉",
+      "role": "同步复现",
+      "tone": "green",
+      "icon": "bolt"
+    },
+    {
+      "id": "cn",
+      "label": "中文翻译模块",
+      "role": "被高并发旁路",
+      "tone": "slate",
+      "icon": "zzz"
+    }
+  ],
+  "events": [
+    {
+      "node": "cn",
+      "t": 3.5,
+      "t2": 7.5,
+      "kind": "gc_pause",
+      "label": "无暇介入中译英",
+      "pos": "above",
+      "tone": "slate"
+    },
+    {
+      "node": "mouth",
+      "t": 8.4,
+      "kind": "commit",
+      "label": "形成语调与词块反射",
+      "tone": "green"
+    }
+  ],
+  "messages": [
+    {
+      "from": "src",
+      "to": "ear",
+      "t1": 0.6,
+      "t2": 1.6,
+      "label": "Let's align on the...",
+      "tone": "blue"
+    },
+    {
+      "from": "ear",
+      "to": "mouth",
+      "t1": 1.8,
+      "t2": 2.9,
+      "label": "延迟 0.5s 同步出声",
+      "tone": "green"
+    },
+    {
+      "from": "src",
+      "to": "ear",
+      "t1": 3.6,
+      "t2": 4.8,
+      "label": "trade-offs before we ship.",
+      "tone": "blue"
+    },
+    {
+      "from": "ear",
+      "to": "mouth",
+      "t1": 5.0,
+      "t2": 6.4,
+      "label": "同步复刻重音与停顿",
+      "tone": "green"
+    }
+  ],
+  "callouts": [
+    {
+      "node": "mouth",
+      "t": 4.2,
+      "text": "不要听完一整句按暂停再背诵，不停机同步跟出才能打断逐词翻译习惯。",
+      "side": "bottom",
+      "tone": "green"
+    }
+  ],
+  "note": "影子跟读（Shadowing）原本是同声传译核心训练法，每天 10 分钟就能显著改善语速与停顿。"
+}

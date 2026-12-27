@@ -1,0 +1,66 @@
+{
+  "type": "matrix_diff",
+  "title": "程序员英文听力分级素材库：从慢速清晰到真实技术峰会",
+  "subtitle": "按当前听力理解率对号入座，确保永远处于 50%–80% 可理解带宽",
+  "badge": "素材地图",
+  "width": 1140,
+  "name_col_width": 168,
+  "name_col_title": "水平阶段",
+  "columns": [
+    "泛听循环推荐",
+    "精听拆解推荐",
+    "单集时长",
+    "阶段验收标准"
+  ],
+  "rows": [
+    {
+      "name": "B1 起步期",
+      "subtitle": "重建清晰语流",
+      "badge": "语速适中",
+      "tone": "amber",
+      "cells": [
+        "BBC 6 Minute English / VOA 科技与商业报道",
+        "ESLPod / 经典情景剧（Friends / Modern Family）",
+        "6–20 分钟",
+        "盲听能抓出人物、事件、结果三要素"
+      ]
+    },
+    {
+      "name": "B1.2 → B2.1",
+      "subtitle": "过渡真实常速",
+      "badge": "职场与商业",
+      "tone": "blue",
+      "cells": [
+        "NPR The Indicator / All Ears English / TED-Ed",
+        "Business English Pod 会议与沟通专题",
+        "10–25 分钟",
+        "常速播客盲听懂 65%+ 并能写三句摘要"
+      ]
+    },
+    {
+      "name": "B2.2 工程主力",
+      "subtitle": "直连一手技术",
+      "badge": "程序员专享",
+      "tone": "green",
+      "cells": [
+        "Software Engineering Daily / Changelog / Syntax",
+        "KubeCon / GopherCon / RustConf / PyCon 演讲",
+        "25–50 分钟",
+        "不看字幕听懂架构权衡与性能瓶颈讨论"
+      ]
+    },
+    {
+      "name": "定制合成流",
+      "subtitle": "AI 个性化播客",
+      "badge": "按需生成",
+      "tone": "purple",
+      "cells": [
+        "用 NotebookLM 把 RFC、论文或源码文档转双人播客",
+        "用 TTS 将当日必读技术长文转音频通勤预听",
+        "10–20 分钟",
+        "工作必读材料直接复用为高相关听力素材"
+      ]
+    }
+  ],
+  "note": "挑你本来就想看的技术话题或感兴趣的剧集，兴趣是支撑循环 30 遍不腻的唯一燃料。"
+}

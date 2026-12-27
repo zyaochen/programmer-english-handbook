@@ -1,0 +1,104 @@
+{
+  "type": "quorum_ring",
+  "mode": "gossip",
+  "title": "高频“小词”的一词多用辐射网：一个通用动词顶十个生僻词",
+  "subtitle": "母语者口语最爱用 place、thing、bit、get、run、handle 等万能小词组合出地道表达",
+  "badge": "小词放射网",
+  "body_height": 460,
+  "nodes": [
+    {
+      "id": "hub",
+      "label": "万能小词核心",
+      "tag": "低负荷高地道",
+      "angle": 0,
+      "r_scale": 0.0,
+      "tone": "purple",
+      "icon": "crown"
+    },
+    {
+      "id": "place",
+      "label": "place",
+      "tag": "家 / 餐馆 / 位置",
+      "angle": -90,
+      "tone": "blue",
+      "icon": "server"
+    },
+    {
+      "id": "thing",
+      "label": "thing",
+      "tag": "爱好 / 物件 / 要点",
+      "angle": -18,
+      "tone": "green",
+      "icon": "bolt"
+    },
+    {
+      "id": "bit",
+      "label": "bit",
+      "tag": "一点 / 片段 / 片刻",
+      "angle": 54,
+      "tone": "amber",
+      "icon": "clock"
+    },
+    {
+      "id": "run",
+      "label": "run / handle",
+      "tag": "运行 / 负责 / 应对",
+      "angle": 126,
+      "tone": "teal",
+      "icon": "server"
+    },
+    {
+      "id": "get",
+      "label": "get / break",
+      "tag": "理解 / 拿到 / 故障",
+      "angle": 198,
+      "tone": "red",
+      "icon": "bolt"
+    }
+  ],
+  "edges": [
+    {
+      "from": "hub",
+      "to": "place",
+      "label": "come to my place",
+      "tone": "blue",
+      "curve": 12
+    },
+    {
+      "from": "hub",
+      "to": "thing",
+      "label": "one more thing",
+      "tone": "green",
+      "curve": 12
+    },
+    {
+      "from": "hub",
+      "to": "bit",
+      "label": "in a bit",
+      "tone": "amber",
+      "curve": 12
+    },
+    {
+      "from": "hub",
+      "to": "run",
+      "label": "run into an issue",
+      "tone": "teal",
+      "curve": 12
+    },
+    {
+      "from": "hub",
+      "to": "get",
+      "label": "did you get that?",
+      "tone": "red",
+      "curve": 12
+    }
+  ],
+  "side_notes": [
+    {
+      "title": "为什么更地道",
+      "text": "会议里说 We ran into a weird edge case 比强行检索 We encountered an anomalous boundary condition 更自然、更省脑力。",
+      "tone": "green"
+    }
+  ],
+  "note": "看美剧、播客与英文会议时，专门留意母语者如何用最简单的动词小词替代书面长词。"
+}

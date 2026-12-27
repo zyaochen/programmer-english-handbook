@@ -1,0 +1,117 @@
+{
+  "type": "log_tape",
+  "title": "长难句主干剥离法：先抓主谓宾骨架，再按层挂载修饰从句",
+  "subtitle": "不需要逐词往返翻译，像语法解析器一样先拆 AST 主干就能秒懂八成语义",
+  "badge": "句法切片",
+  "panels": [
+    {
+      "label": "(a) 解析 RFC 典型长句：剥离括号、介词短语与定语从句，三秒抓核心约束",
+      "replicas": [
+        {
+          "label": "原句流",
+          "role": "35 词嵌套",
+          "icon": "zzz",
+          "tone": "slate",
+          "commit_idx": 5,
+          "entries": [
+            {
+              "idx": 1,
+              "cmd": "A client",
+              "state": "committed"
+            },
+            {
+              "idx": 2,
+              "cmd": "that receives...",
+              "state": "ghost"
+            },
+            {
+              "idx": 3,
+              "cmd": "MUST retry",
+              "state": "committed"
+            },
+            {
+              "idx": 4,
+              "cmd": "with backoff",
+              "state": "uncommitted"
+            },
+            {
+              "idx": 5,
+              "cmd": "unless aborted",
+              "state": "conflict"
+            }
+          ]
+        },
+        {
+          "label": "第 1 遍主干",
+          "role": "S + V + O",
+          "icon": "bolt",
+          "tone": "green",
+          "commit_idx": 3,
+          "entries": [
+            {
+              "idx": 1,
+              "cmd": "A client",
+              "state": "committed"
+            },
+            {
+              "idx": 2,
+              "cmd": "MUST retry",
+              "state": "committed"
+            },
+            {
+              "idx": 3,
+              "cmd": "(核心动作)",
+              "state": "committed"
+            },
+            {
+              "idx": 4,
+              "cmd": "先跳过定语",
+              "state": "empty"
+            },
+            {
+              "idx": 5,
+              "cmd": "不回读中文",
+              "state": "empty"
+            }
+          ]
+        },
+        {
+          "label": "第 2 遍条件",
+          "role": "挂载边界",
+          "icon": "crown",
+          "tone": "blue",
+          "commit_idx": 3,
+          "entries": [
+            {
+              "idx": 1,
+              "cmd": "触发: 收 503",
+              "state": "committed"
+            },
+            {
+              "idx": 2,
+              "cmd": "方式: 退避",
+              "state": "committed"
+            },
+            {
+              "idx": 3,
+              "cmd": "例外: 已取消",
+              "state": "conflict"
+            },
+            {
+              "idx": 4,
+              "cmd": "语义闭合",
+              "state": "empty"
+            },
+            {
+              "idx": 5,
+              "cmd": "写进代码",
+              "state": "empty"
+            }
+          ]
+        }
+      ],
+      "callout": "遇到逗号、which/that、in order to 或破折号时先在脑中折叠，优先把主语和核心动词接通"
+    }
+  ],
+  "note": "英文习惯重心前置（先给主句判断，后接层层限定），顺着语序分层读比倒着翻译成中文快三倍。"
+}

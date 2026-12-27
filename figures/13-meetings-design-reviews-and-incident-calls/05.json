@@ -1,0 +1,80 @@
+{
+  "type": "decision_tree",
+  "title": "跨国会议总插不上话？三步找回技术发言权",
+  "subtitle": "在快节奏全英文会议中，提前卡位比临场硬抢更省力",
+  "badge": "发言策略",
+  "width": 1120,
+  "nodes": [
+    {
+      "id": "q1",
+      "kind": "question",
+      "label": "会议议程里是否有你核心负责的模块？"
+    },
+    {
+      "id": "o_pre",
+      "kind": "recommend",
+      "label": "会前在议程文档写下 2 条英文要点并认领主讲槽位",
+      "detail": "抢先定锚结构，轮到你时只需照提纲展开，心理压力减半",
+      "tone": "green"
+    },
+    {
+      "id": "q2",
+      "kind": "question",
+      "label": "现场讨论太快，连续三轮都没找到气口插话？"
+    },
+    {
+      "id": "o_hand",
+      "kind": "recommend",
+      "label": "点亮举手按钮 + 在聊天框发一句简短预告",
+      "detail": "例如 “+1, want to flag one migration edge case after Alex”，主持人会自动把麦交给你",
+      "tone": "blue"
+    },
+    {
+      "id": "o_recap",
+      "kind": "recommend",
+      "label": "会末主动用 20 秒做结论复述，会后发书面 Recap",
+      "detail": "稳定刷出专业存在感，同时顺带校验自己是否听全了细节",
+      "tone": "amber"
+    },
+    {
+      "id": "anti",
+      "kind": "antipattern",
+      "label": "反模式：全程静音潜水，会后才在私聊发长文推翻会议结论",
+      "detail": "既耗费大家重开决策的成本，也错失了宝贵的实时口语训练场",
+      "tone": "red"
+    }
+  ],
+  "edges": [
+    {
+      "from": "q1",
+      "to": "o_pre",
+      "label": "是（主场议题）",
+      "tone": "green"
+    },
+    {
+      "from": "q1",
+      "to": "q2",
+      "label": "旁听或协作方",
+      "tone": "blue"
+    },
+    {
+      "from": "q2",
+      "to": "o_hand",
+      "label": "需现场补充",
+      "tone": "blue"
+    },
+    {
+      "from": "q2",
+      "to": "o_recap",
+      "label": "偏同步对齐",
+      "tone": "amber"
+    },
+    {
+      "from": "o_recap",
+      "to": "anti",
+      "label": "避坑提醒",
+      "tone": "red"
+    }
+  ],
+  "note": "每次跨国会议给自己定一个微小目标：哪怕只开口问一个澄清问题或补充一条数据，就是一次有效训练。"
+}

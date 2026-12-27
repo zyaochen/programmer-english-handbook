@@ -1,0 +1,69 @@
+{
+  "type": "decision_tree",
+  "title": "写长篇英文技术文档卡在起笔？按受众决定开篇第一段写什么",
+  "subtitle": "不同读者关心的问题不同，切忌千篇一律从历史盘古开天辟地讲起",
+  "badge": "开篇决策",
+  "width": 1120,
+  "nodes": [
+    {
+      "id": "q1",
+      "kind": "question",
+      "label": "这份英文文档的核心目标是什么？"
+    },
+    {
+      "id": "o_rfc",
+      "kind": "recommend",
+      "label": "技术提案（RFC）：首段给 Executive Summary + 待拍板问题",
+      "detail": "用 3 句话说明痛点、建议方案与需要评审者确认的核心决策",
+      "tone": "blue"
+    },
+    {
+      "id": "o_pm",
+      "kind": "recommend",
+      "label": "故障复盘（Postmortem）：首段给影响范围、时长与止血结论",
+      "detail": "让管理层与关联方 30 秒掌握业务影响与防复发抓手",
+      "tone": "red"
+    },
+    {
+      "id": "o_doc",
+      "kind": "recommend",
+      "label": "使用文档（Guide/README）：首段给能做什么 + 最快跑通示例",
+      "detail": "先给可复制运行的最小例子，再讲底层原理与限制",
+      "tone": "green"
+    },
+    {
+      "id": "anti",
+      "kind": "antipattern",
+      "label": "反模式：用两整页铺垫行业宏大趋势，第三页才见正文主题",
+      "detail": "忙于评审的工程师会在第一屏就关掉标签页",
+      "tone": "red"
+    }
+  ],
+  "edges": [
+    {
+      "from": "q1",
+      "to": "o_rfc",
+      "label": "方案评审",
+      "tone": "blue"
+    },
+    {
+      "from": "q1",
+      "to": "o_pm",
+      "label": "事故复盘",
+      "tone": "red"
+    },
+    {
+      "from": "q1",
+      "to": "o_doc",
+      "label": "工具手册",
+      "tone": "green"
+    },
+    {
+      "from": "o_rfc",
+      "to": "anti",
+      "label": "常见拖沓",
+      "tone": "red"
+    }
+  ],
+  "note": "英文技术写作的核心美德叫 Scannability（可扫读性）：标题讲判断、段落不超过 4 行、多用对照表。"
+}

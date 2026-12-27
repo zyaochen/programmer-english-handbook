@@ -1,0 +1,82 @@
+{
+  "type": "state_machine",
+  "title": "垃圾时间无脑循环泛听：靠 20 到 50 遍重复把语流刻进潜意识",
+  "subtitle": "零额外专注力成本，在通勤、洗漱、做家务时把同一段音频听到自然浮现下一句",
+  "badge": "循环引擎",
+  "row_height": 168,
+  "states": [
+    {
+      "id": "pick",
+      "label": "选 10–15min+ 素材",
+      "sub": "首听懂 50%–70%，题材真喜欢",
+      "row": 0,
+      "col": 0,
+      "tone": "blue",
+      "icon": "server"
+    },
+    {
+      "id": "loop",
+      "label": "垃圾时间循环播",
+      "sub": "当背景音放，不看字幕不焦虑",
+      "row": 0,
+      "col": 1,
+      "tone": "amber",
+      "icon": "clock"
+    },
+    {
+      "id": "click",
+      "label": "第 10–20 遍开窍",
+      "sub": "模糊音团自动裂解为清晰词块",
+      "row": 1,
+      "col": 1,
+      "tone": "teal",
+      "icon": "bolt"
+    },
+    {
+      "id": "master",
+      "label": "第 30–50 遍吃透",
+      "sub": "听上句浮现下句，换下一份",
+      "row": 1,
+      "col": 0,
+      "tone": "green",
+      "icon": "crown"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "pick",
+      "to": "loop",
+      "label": "启动每日 20–30min",
+      "tone": "blue",
+      "curve": -18
+    },
+    {
+      "from": "loop",
+      "to": "click",
+      "label": "大脑自动对齐音义",
+      "tone": "teal",
+      "curve": 24
+    },
+    {
+      "from": "click",
+      "to": "master",
+      "label": "持续盲听不切新料",
+      "tone": "green",
+      "curve": 20
+    },
+    {
+      "from": "master",
+      "to": "pick",
+      "label": "完成一轮沉淀换新料",
+      "tone": "blue",
+      "curve": 70
+    }
+  ],
+  "guards_title": "无脑泛听的三条铁律",
+  "guards": [
+    "吃透之前绝不看字幕与文字稿，避免大脑偷懒切回阅读视觉通道",
+    "绝不每天换全新音频当“新闻听过就忘”，单段循环 20–50 遍才是 ROI 来源",
+    "单段时长至少 10–15 分钟，太短循环五遍就会烦躁腻味"
+  ],
+  "note": "这种方法对意志力要求极低，本质是在后台线程低成本训练听觉模式识别与高频词块。"
+}

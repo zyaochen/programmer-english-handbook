@@ -1,0 +1,97 @@
+{
+  "type": "spacetime",
+  "title": "两周语音校准闭环：用基准录音、音素测评与真实语例定向纠偏",
+  "subtitle": "每周只攻 2–3 个得分最低的易错音素，避免平均用力无体感",
+  "badge": "校准流程",
+  "width": 1080,
+  "lane_height": 94,
+  "nodes": [
+    {
+      "id": "base",
+      "label": "基准短文录音",
+      "role": "周一基线",
+      "tone": "slate",
+      "icon": "clock"
+    },
+    {
+      "id": "elsa",
+      "label": "AI 音素诊断",
+      "role": "定位短板",
+      "tone": "blue",
+      "icon": "server"
+    },
+    {
+      "id": "yg",
+      "label": "YouGlish 真人库",
+      "role": "语境模仿",
+      "tone": "amber",
+      "icon": "bolt"
+    },
+    {
+      "id": "rec",
+      "label": "周末对比复录",
+      "role": "验收趋势",
+      "tone": "green",
+      "icon": "crown"
+    }
+  ],
+  "events": [
+    {
+      "node": "base",
+      "t": 1.2,
+      "kind": "dot",
+      "label": "录 90 秒技术段",
+      "tone": "slate"
+    },
+    {
+      "node": "elsa",
+      "t": 3.5,
+      "kind": "dot",
+      "label": "锁定最弱 2 音素",
+      "tone": "red"
+    },
+    {
+      "node": "rec",
+      "t": 8.6,
+      "kind": "commit",
+      "label": "回听清晰度跃升",
+      "tone": "green"
+    }
+  ],
+  "messages": [
+    {
+      "from": "base",
+      "to": "elsa",
+      "t1": 1.5,
+      "t2": 3.0,
+      "label": "识别 /θ/ /v/ /ɪ-iː/ 混淆",
+      "tone": "blue"
+    },
+    {
+      "from": "elsa",
+      "to": "yg",
+      "t1": 4.0,
+      "t2": 5.6,
+      "label": "查高频词真人语境连读",
+      "tone": "amber"
+    },
+    {
+      "from": "yg",
+      "to": "rec",
+      "t1": 6.2,
+      "t2": 8.0,
+      "label": "每日 5min 定向跟读",
+      "tone": "green"
+    }
+  ],
+  "callouts": [
+    {
+      "node": "rec",
+      "t": 5.0,
+      "text": "中文母语者最影响可懂度的前五组：长短元音（ship/sheep）、/θ-ð/、/v-w/、词尾辅音吞音、单词重音错位。",
+      "side": "bottom",
+      "tone": "blue"
+    }
+  ],
+  "note": "看周度趋势曲线而非单次波动，14 天对比第 1 天与第 14 天录音会有强烈正反馈。"
+}

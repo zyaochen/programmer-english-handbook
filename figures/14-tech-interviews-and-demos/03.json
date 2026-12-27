@@ -1,0 +1,73 @@
+{
+  "type": "log_tape",
+  "title": "Behavioral 面试英文 STAR 结构：九十秒讲出一个有数据、有冲突的好故事",
+  "subtitle": "提前打磨 5 个核心英文故事卡，几乎可复用回答八成行为面试追问",
+  "badge": "STAR 叙事带",
+  "panels": [
+    {
+      "label": "(a) 一个标准 90 秒英文 STAR 回答的篇幅配比（重点在 Action 与 Result）",
+      "replicas": [
+        {
+          "label": "跑偏配比",
+          "role": "背景冗长",
+          "icon": "zzz",
+          "tone": "red",
+          "commit_idx": 1,
+          "entries": [
+            {
+              "idx": 1,
+              "cmd": "S: 背景 60s",
+              "state": "conflict"
+            },
+            {
+              "idx": 2,
+              "cmd": "T: 目标 15s",
+              "state": "ghost"
+            },
+            {
+              "idx": 3,
+              "cmd": "A: We did...",
+              "state": "conflict"
+            },
+            {
+              "idx": 4,
+              "cmd": "R: 很好",
+              "state": "empty"
+            }
+          ]
+        },
+        {
+          "label": "黄金配比",
+          "role": "个人主导+量化",
+          "icon": "crown",
+          "tone": "green",
+          "commit_idx": 4,
+          "entries": [
+            {
+              "idx": 1,
+              "cmd": "S: 15s 痛点",
+              "state": "committed"
+            },
+            {
+              "idx": 2,
+              "cmd": "T: 10s 约束",
+              "state": "committed"
+            },
+            {
+              "idx": 3,
+              "cmd": "A: 45s I led...",
+              "state": "committed"
+            },
+            {
+              "idx": 4,
+              "cmd": "R: 20s 降 60%",
+              "state": "committed"
+            }
+          ]
+        }
+      ],
+      "callout": "英文行为面试关键雷区：全程只说 “We” 会让面试官分不清你个人贡献，描述自己动作时大胆用 “I designed / I drove”"
+    }
+  ],
+  "note": "准备五个万能主题：一次棘手故障、一次技术分歧妥协、一次延期救火、一次跨团队推动、一次最深刻失误。"
+}

@@ -1,0 +1,73 @@
+{
+  "type": "log_tape",
+  "title": "高压故障桥接会指令流：短句、明确主语、闭环复读（Read-back）",
+  "subtitle": "故障语音会禁用寒暄与模糊代词，像航空管制一样每条动作带人名和状态",
+  "badge": "故障通信带",
+  "panels": [
+    {
+      "label": "(a) 线上故障 Call 的标准四步闭环播报",
+      "replicas": [
+        {
+          "label": "模糊杂音",
+          "role": "容易误操作",
+          "icon": "crash",
+          "tone": "red",
+          "commit_idx": 1,
+          "entries": [
+            {
+              "idx": 1,
+              "cmd": "Someone check it",
+              "state": "conflict"
+            },
+            {
+              "idx": 2,
+              "cmd": "Maybe rollback?",
+              "state": "conflict"
+            },
+            {
+              "idx": 3,
+              "cmd": "Looks okay now",
+              "state": "ghost"
+            },
+            {
+              "idx": 4,
+              "cmd": "谁在执行不明",
+              "state": "empty"
+            }
+          ]
+        },
+        {
+          "label": "闭环播报",
+          "role": "零歧义协作",
+          "icon": "crown",
+          "tone": "green",
+          "commit_idx": 4,
+          "entries": [
+            {
+              "idx": 1,
+              "cmd": "Blast: 5% 503",
+              "state": "committed"
+            },
+            {
+              "idx": 2,
+              "cmd": "Owner: I'll rollback",
+              "state": "committed"
+            },
+            {
+              "idx": 3,
+              "cmd": "ETA: 3 mins",
+              "state": "committed"
+            },
+            {
+              "idx": 4,
+              "cmd": "Verified: 0.01%",
+              "state": "committed"
+            }
+          ]
+        }
+      ],
+      "callout": "关键动作必带人名与复读：”Copy, I'm draining Region B now and will report back in 2 minutes.”"
+    }
+  ],
+  "note": "危机时刻语法越简单越好，主语 + 动词 + 数字 + 截止时间就是最顶级的工程英语。"
+}

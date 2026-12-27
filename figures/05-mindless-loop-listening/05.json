@@ -1,0 +1,80 @@
+{
+  "type": "decision_tree",
+  "title": "字幕戒断阶梯：从双语拐杖平滑升级到纯盲听的三步决策",
+  "subtitle": "盯着中文字幕看一百部美剧，训练的其实是中文阅读速度而不是英文听力",
+  "badge": "字幕戒断",
+  "width": 1120,
+  "nodes": [
+    {
+      "id": "q1",
+      "kind": "question",
+      "label": "关掉所有字幕后，能否听懂当前素材 60% 以上？"
+    },
+    {
+      "id": "o_blind",
+      "kind": "recommend",
+      "label": "全程盲听循环，仅在最后核对 3 处关键盲区",
+      "detail": "迫使听觉通道独立工作，不让视觉文字抢占带宽",
+      "tone": "green"
+    },
+    {
+      "id": "q2",
+      "kind": "question",
+      "label": "开纯英文字幕时，能否轻松跟上 85% 以上内容？"
+    },
+    {
+      "id": "o_en",
+      "kind": "recommend",
+      "label": "第一遍盲听 → 第二遍纯英文字幕 → 第三遍关字幕复听",
+      "detail": "用英文字幕打通“已知拼写”和“陌生连读声音”的映射",
+      "tone": "blue"
+    },
+    {
+      "id": "o_down",
+      "kind": "recommend",
+      "label": "立刻降一档素材难度，不要硬开中文字幕硬撑",
+      "detail": "换回更清晰的语料，守住 i+1 黄金理解区",
+      "tone": "amber"
+    },
+    {
+      "id": "anti",
+      "kind": "antipattern",
+      "label": "反模式：全程开中英双语字幕刷完十季剧集",
+      "detail": "眼睛本能锁定底行中文，耳朵沦为纯背景噪声",
+      "tone": "red"
+    }
+  ],
+  "edges": [
+    {
+      "from": "q1",
+      "to": "o_blind",
+      "label": "能懂 60%+",
+      "tone": "green"
+    },
+    {
+      "from": "q1",
+      "to": "q2",
+      "label": "低于 60%",
+      "tone": "amber"
+    },
+    {
+      "from": "q2",
+      "to": "o_en",
+      "label": "开英字能懂",
+      "tone": "blue"
+    },
+    {
+      "from": "q2",
+      "to": "o_down",
+      "label": "开英字仍吃力",
+      "tone": "amber"
+    },
+    {
+      "from": "o_down",
+      "to": "anti",
+      "label": "最常见陷阱",
+      "tone": "red"
+    }
+  ],
+  "note": "字幕是调试符号表（Debug Symbols），只在定位听觉断点时短暂打开，日常运行必须剥离。"
+}

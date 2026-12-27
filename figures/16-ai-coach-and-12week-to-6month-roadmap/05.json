@@ -1,0 +1,81 @@
+{
+  "type": "state_machine",
+  "title": "月度可观测性仪表盘：用四条客观趋势线验收进步，拒绝盲目焦虑",
+  "subtitle": "语言习得是非线性平台跃迁，盯月度基准曲线而不是单日手感波动",
+  "badge": "量化复盘",
+  "row_height": 168,
+  "states": [
+    {
+      "id": "m1",
+      "label": "听力盲听理解率",
+      "sub": "月初月末听同难度新闻对比",
+      "row": 0,
+      "col": 0,
+      "tone": "blue",
+      "icon": "server"
+    },
+    {
+      "id": "m2",
+      "label": "口语基线录音",
+      "sub": "回听 30 天前独白看停顿变化",
+      "row": 0,
+      "col": 1,
+      "tone": "green",
+      "icon": "bolt"
+    },
+    {
+      "id": "m3",
+      "label": "主动产出词块数",
+      "sub": "统计本月真用进会议/PR 的新表达",
+      "row": 1,
+      "col": 1,
+      "tone": "purple",
+      "icon": "crown"
+    },
+    {
+      "id": "m4",
+      "label": "下月计划微调",
+      "sub": "按最弱一维动态重配下月时长",
+      "row": 1,
+      "col": 0,
+      "tone": "amber",
+      "icon": "clock"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "m1",
+      "to": "m2",
+      "label": "月末基准测试",
+      "tone": "blue",
+      "curve": -18
+    },
+    {
+      "from": "m2",
+      "to": "m3",
+      "label": "抽检输出质量",
+      "tone": "green",
+      "curve": 24
+    },
+    {
+      "from": "m3",
+      "to": "m4",
+      "label": "识别当前短板",
+      "tone": "purple",
+      "curve": 20
+    },
+    {
+      "from": "m4",
+      "to": "m1",
+      "label": "开启下一月迭代",
+      "tone": "amber",
+      "curve": 70
+    }
+  ],
+  "guards_title": "长期复盘防焦虑守则",
+  "guards": [
+    "禁止按天评判自己“今天怎么又卡壳了”，只做 30 天同尺度纵向对比",
+    "只要本月真实场景英语使用时长大于上月，系统就在稳定产生复利"
+  ],
+  "note": "语言学习像文火慢炖，把过程变成每天 15 分钟无痛运转的个人基础设施，时间自然会给你复利。"
+}

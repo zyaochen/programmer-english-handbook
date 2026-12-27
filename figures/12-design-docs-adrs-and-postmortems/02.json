@@ -1,0 +1,66 @@
+{
+  "type": "matrix_diff",
+  "title": "无指责故障复盘（Blameless Postmortem）英文措辞改写表",
+  "subtitle": "把“追责个人失误”改写成“定位系统护栏缺失”，是国际 SRE 团队的核心语言契约",
+  "badge": "无指责写作",
+  "width": 1140,
+  "name_col_width": 168,
+  "name_col_title": "复盘模块",
+  "columns": [
+    "指责式/情绪化（禁止）",
+    "无指责客观英文（推荐）",
+    "为什么更专业",
+    "常用精准动词"
+  ],
+  "rows": [
+    {
+      "name": "触发事件",
+      "subtitle": "Trigger",
+      "badge": "陈述事实",
+      "tone": "blue",
+      "cells": [
+        "Bob carelessly pushed a bad config.",
+        "A malformed config change was deployed without schema validation.",
+        "指出校验缺失，而非攻击执行变更的工程师",
+        "triggered / surfaced / exposed"
+      ]
+    },
+    {
+      "name": "根因分析",
+      "subtitle": "Contributing Factors",
+      "badge": "多因视角",
+      "tone": "amber",
+      "cells": [
+        "Human error caused the outage.",
+        "Two contributing factors: missing dry-run gate and silent fallback.",
+        "系统事故极少源于单一“人错”，用复数因素更严谨",
+        "compounded / allowed / lacked"
+      ]
+    },
+    {
+      "name": "影响评估",
+      "subtitle": "User Impact",
+      "badge": "量化客观",
+      "tone": "red",
+      "cells": [
+        "The service broke terribly for a long time.",
+        "3.4% of checkout requests returned 503 for 18 minutes (UTC 04:12–04:30).",
+        "用精确比例、状态码与 UTC 时间窗替代情绪形容词",
+        "experienced / degraded / elevated"
+      ]
+    },
+    {
+      "name": "整改项",
+      "subtitle": "Action Items",
+      "badge": "可验收",
+      "tone": "green",
+      "cells": [
+        "Be more careful next time during deploys.",
+        "Add CI schema check blocking invalid config merges (Owner: @team, Due: May 15).",
+        "“下次小心”不是工程护栏，必须落到自动化机制与期限",
+        "enforce / automate / alert on"
+      ]
+    }
+  ],
+  "note": "参考 Google SRE Book 的无指责复盘原则：假设参与者在当时信息条件下均出于善意做了合理判断。"
+}

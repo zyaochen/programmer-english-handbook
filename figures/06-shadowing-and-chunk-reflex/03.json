@@ -1,0 +1,83 @@
+{
+  "type": "log_tape",
+  "title": "词块预取 vs 逐词拼接：口语卡壳是因为实时 CPU 算力全耗在语法组装上",
+  "subtitle": "母语者说话不是逐字拼句子，而是把整块固定搭配当作缓存直接命中",
+  "badge": "缓存命中",
+  "panels": [
+    {
+      "label": "(a) 表达“先快速同步一下当前阻塞点”时的两种大脑执行路径",
+      "replicas": [
+        {
+          "label": "逐词编译",
+          "role": "高延迟易卡顿",
+          "icon": "zzz",
+          "tone": "red",
+          "commit_idx": 1,
+          "entries": [
+            {
+              "idx": 1,
+              "cmd": "中文构思",
+              "state": "committed"
+            },
+            {
+              "idx": 2,
+              "cmd": "查“同步”词",
+              "state": "conflict"
+            },
+            {
+              "idx": 3,
+              "cmd": "选介词",
+              "state": "conflict"
+            },
+            {
+              "idx": 4,
+              "cmd": "算时态",
+              "state": "conflict"
+            },
+            {
+              "idx": 5,
+              "cmd": "呃...停顿3s",
+              "state": "ghost"
+            }
+          ]
+        },
+        {
+          "label": "词块预取",
+          "role": "L1 缓存直出",
+          "icon": "bolt",
+          "tone": "green",
+          "commit_idx": 4,
+          "entries": [
+            {
+              "idx": 1,
+              "cmd": "Let me quickly",
+              "state": "committed"
+            },
+            {
+              "idx": 2,
+              "cmd": "walk you through",
+              "state": "committed"
+            },
+            {
+              "idx": 3,
+              "cmd": "the main blocker",
+              "state": "committed"
+            },
+            {
+              "idx": 4,
+              "cmd": "we're seeing.",
+              "state": "committed"
+            },
+            {
+              "idx": 5,
+              "cmd": "零语法犹豫",
+              "state": "uncommitted"
+            }
+          ]
+        }
+      ],
+      "callout": "大脑工作记忆槽位有限：把高频过渡短语打包成整块（Chunk），就能省下算力思考技术逻辑"
+    }
+  ],
+  "note": "词块记忆是解决“想得清楚、说得结巴”的最短路径，也是流利度从 B1 跃升到 B2 的分水岭。"
+}

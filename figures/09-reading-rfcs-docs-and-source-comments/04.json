@@ -1,0 +1,101 @@
+{
+  "type": "quorum_ring",
+  "mode": "quorum",
+  "title": "源码注释与报错信息高频信号词：一眼看穿作者的隐藏警告",
+  "subtitle": "资深维护者在注释里留下的微妙措辞，往往直接指向并发坑与历史包袱",
+  "badge": "信号词圈",
+  "body_height": 460,
+  "nodes": [
+    {
+      "id": "inv",
+      "label": "Invariant / Assumes",
+      "tag": "前置不变量",
+      "angle": -90,
+      "tone": "red",
+      "icon": "crash"
+    },
+    {
+      "id": "caveat",
+      "label": "Caveat / Gotcha",
+      "tag": "反直觉暗坑",
+      "angle": -18,
+      "tone": "amber",
+      "icon": "bolt"
+    },
+    {
+      "id": "core",
+      "label": "精准排障决策",
+      "tag": "读懂潜台词",
+      "angle": 54,
+      "tone": "purple",
+      "icon": "crown"
+    },
+    {
+      "id": "hack",
+      "label": "Workaround / Kludge",
+      "tag": "临时补丁",
+      "angle": 126,
+      "tone": "teal",
+      "icon": "clock"
+    },
+    {
+      "id": "idiom",
+      "label": "Idiomatic / Canonical",
+      "tag": "官方推荐写法",
+      "angle": 198,
+      "tone": "green",
+      "icon": "server"
+    }
+  ],
+  "groups": [
+    {
+      "label": "风险告警信号",
+      "members": [
+        "inv",
+        "caveat",
+        "core"
+      ],
+      "tone": "red"
+    },
+    {
+      "label": "演进背景信号",
+      "members": [
+        "hack",
+        "idiom",
+        "core"
+      ],
+      "tone": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "inv",
+      "to": "core",
+      "label": "不可破坏前提",
+      "tone": "red",
+      "curve": 14
+    },
+    {
+      "from": "caveat",
+      "to": "core",
+      "label": "防踩边界坑",
+      "tone": "amber",
+      "curve": -14
+    },
+    {
+      "from": "hack",
+      "to": "core",
+      "label": "勿盲删兼容代码",
+      "tone": "teal",
+      "curve": 14
+    }
+  ],
+  "side_notes": [
+    {
+      "title": "报错速读顺序",
+      "text": "读英文 Stack Trace 先看最外层 Error Type + 末尾 Cause，再看 caused by 链条底部，不要从中间框架堆栈硬啃。",
+      "tone": "blue"
+    }
+  ],
+  "note": "看懂注释里的 caveat、subtle、non-trivial、best-effort，能帮你少踩一半线上事故。"
+}

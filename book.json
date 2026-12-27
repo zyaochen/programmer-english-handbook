@@ -1,0 +1,21 @@
+{
+  "title": "程序员的英语实战手册",
+  "repo": "programmer-english-handbook",
+  "github_user": "zyaochen",
+  "author": "陈子瑶",
+  "description": "写给程序员的工程化、手绘风、可执行英语习得全书：从二语习得模型、3000 词脱壳与 Root & Flow，到 PR/RFC/会议实战与 12 周反内卷落地。",
+  "prefix": "ENG",
+  "stages": [
+    "底层认知与定位",
+    "输入引擎与词汇流动",
+    "程序员工程读写实战",
+    "口语输出与长效进化"
+  ],
+  "min_chars": 10000,
+  "max_chars": 32000,
+  "min_figs": 5,
+  "min_refs": 8,
+  "min_runbook_items": 6,
+  "max_inline_bold": 3,
+  "max_contrast": 2
+}

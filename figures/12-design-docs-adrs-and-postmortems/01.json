@@ -1,0 +1,41 @@
+{
+  "type": "evolution_chain",
+  "title": "英文技术方案（RFC/Design Doc）五段骨架：先对齐问题边界，再谈方案取舍",
+  "subtitle": "把英文议论文的清晰逻辑嫁接到工程设计，评委看三分钟就能做架构拍板",
+  "badge": "RFC 骨架",
+  "cols": 3,
+  "steps": [
+    {
+      "era": "第 1–2 节",
+      "title": "Context & Goals / Non-Goals",
+      "problem": "跳过问题定义直接贴类图，评审全场跑偏",
+      "breakthrough": "先写量化现状痛点，再显式划出 Non-Goals 挡住范围蔓延",
+      "new_pain": "需克制不在背景里提前剧透单一实现细节",
+      "tone": "blue"
+    },
+    {
+      "era": "第 3 节",
+      "title": "Proposed Design & Alternatives",
+      "problem": "只列一个方案像强行推销，评委难以评估机会成本",
+      "breakthrough": "并列 Option A/B 与 Trade-offs，明确写清为何放弃备选",
+      "new_pain": "备选方案必须真实公平，不能故意写草人靶子",
+      "tone": "green"
+    },
+    {
+      "era": "第 4–5 节",
+      "title": "Risks, Rollout & Rollback",
+      "problem": "纸面设计完美，一到灰度迁移与回滚就卡死",
+      "breakthrough": "写出失败模式、观测指标、分阶段灰度与一键回滚路径",
+      "new_pain": "发布后需把关键决策固化进简短 ADR 留给后来者",
+      "tone": "amber"
+    }
+  ],
+  "sticky_notes": [
+    {
+      "title": "Non-Goals 的魔力",
+      "text": "一句 Out of scope for this RFC: multi-region active-active writes 能直接帮你省下 40 分钟无效争论。",
+      "tone": "purple"
+    }
+  ],
+  "note": "英文架构文档贵在透明展示不确定性与取舍（Trade-offs），而非伪装方案零缺点。"
+}

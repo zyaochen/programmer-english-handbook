@@ -1,0 +1,80 @@
+{
+  "type": "decision_tree",
+  "title": "成年程序员重学英语的起点诊断：先找主瓶颈再开药方",
+  "subtitle": "别一上来就从头背单词书，按真实工作痛点决定前四周的主攻方向",
+  "badge": "诊断路由",
+  "width": 1120,
+  "nodes": [
+    {
+      "id": "q1",
+      "kind": "question",
+      "label": "读英文官方文档与 GitHub Issue 是否流畅？"
+    },
+    {
+      "id": "o_read",
+      "kind": "recommend",
+      "label": "先补 3000 核心词 + 长难句主干拆解",
+      "detail": "每天精读 1 篇技术博客，建立 Root & Flow 词卡",
+      "tone": "blue"
+    },
+    {
+      "id": "q2",
+      "kind": "question",
+      "label": "听技术分享或英文会议能否听懂六成大意？"
+    },
+    {
+      "id": "o_listen",
+      "kind": "recommend",
+      "label": "主攻语音连读解码 + 垃圾时间循环泛听",
+      "detail": "先打通声音到语义的直连，再叠加影子跟读",
+      "tone": "amber"
+    },
+    {
+      "id": "o_speak",
+      "kind": "recommend",
+      "label": "主攻脱壳四法 + 场景句块 + AI 对话沙盒",
+      "detail": "每天 15 分钟开口输出与录音回听，快速破冰",
+      "tone": "green"
+    },
+    {
+      "id": "anti",
+      "kind": "antipattern",
+      "label": "反模式：第一周就买厚语法书从第一页死磕",
+      "detail": "零输入零开口，两周内必然因无正反馈而放弃",
+      "tone": "red"
+    }
+  ],
+  "edges": [
+    {
+      "from": "q1",
+      "to": "o_read",
+      "label": "经常卡壳",
+      "tone": "blue"
+    },
+    {
+      "from": "q1",
+      "to": "q2",
+      "label": "基本无障碍",
+      "tone": "green"
+    },
+    {
+      "from": "q2",
+      "to": "o_listen",
+      "label": "听成一团糊",
+      "tone": "amber"
+    },
+    {
+      "from": "q2",
+      "to": "o_speak",
+      "label": "能听懂但说不出",
+      "tone": "green"
+    },
+    {
+      "from": "o_read",
+      "to": "anti",
+      "label": "常见踩坑",
+      "tone": "red"
+    }
+  ],
+  "note": "多数大学六级底子的开发者会直接落在“听不清”或“说不出”两个分支，不必重复刷基础阅读题。"
+}

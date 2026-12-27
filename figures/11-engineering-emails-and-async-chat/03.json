@@ -1,0 +1,93 @@
+{
+  "type": "spacetime",
+  "title": "异步协作“反 No-Hello”法则：一条完整消息胜过十条碎片寒暄",
+  "subtitle": "跨时区环境下发一句孤零零的 Hi，会把 5 分钟的问题拉成两天延迟",
+  "badge": "异步时序",
+  "width": 1080,
+  "lane_height": 94,
+  "nodes": [
+    {
+      "id": "bad",
+      "label": "碎片发问者",
+      "role": "发 Hi 等回复",
+      "tone": "red",
+      "icon": "zzz"
+    },
+    {
+      "id": "good",
+      "label": "BLUF 发问者",
+      "role": "一次给全上下文",
+      "tone": "green",
+      "icon": "bolt"
+    },
+    {
+      "id": "peer",
+      "label": "跨时区同事",
+      "role": "8 小时后上线",
+      "tone": "blue",
+      "icon": "crown"
+    }
+  ],
+  "events": [
+    {
+      "node": "bad",
+      "t": 7.6,
+      "kind": "crash",
+      "label": "32 小时后才刚问出问题",
+      "tone": "red"
+    },
+    {
+      "node": "good",
+      "t": 6.4,
+      "kind": "commit",
+      "label": "隔夜一轮直接拿到解",
+      "tone": "green"
+    }
+  ],
+  "messages": [
+    {
+      "from": "bad",
+      "to": "peer",
+      "t1": 0.6,
+      "t2": 2.0,
+      "label": "Hi, are you there?",
+      "tone": "red",
+      "dashed": true
+    },
+    {
+      "from": "good",
+      "to": "peer",
+      "t1": 1.2,
+      "t2": 2.8,
+      "label": "Hi Sam, hitting 502 on X; tried A/B; could you confirm Y?",
+      "tone": "green"
+    },
+    {
+      "from": "peer",
+      "to": "good",
+      "t1": 4.2,
+      "t2": 5.8,
+      "label": "Checked — flip flag Z, fixed.",
+      "tone": "blue"
+    },
+    {
+      "from": "peer",
+      "to": "bad",
+      "t1": 4.6,
+      "t2": 6.6,
+      "label": "Hey, what's up?",
+      "tone": "amber",
+      "dashed": true
+    }
+  ],
+  "callouts": [
+    {
+      "node": "good",
+      "t": 4.8,
+      "text": "高质量异步提问公式：问候 + 目标背景 + 已做排查 + 明确只需对方回答的一个问题。",
+      "side": "bottom",
+      "tone": "green"
+    }
+  ],
+  "note": "在跨时区远程协作里，尊重对方时间最直接的表现，就是让对方在醒来后一条消息内就能帮上忙。"
+}

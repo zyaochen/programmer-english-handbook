@@ -1,0 +1,104 @@
+{
+  "type": "quorum_ring",
+  "mode": "gossip",
+  "title": "Root & Flow 画面记忆法：抓一个物理意象，串起全部一词多义",
+  "subtitle": "告别孤立背 1/2/3/4 条中文释义，用一个核心根画面让单词在不同语境里自由流动",
+  "badge": "语义辐射",
+  "body_height": 460,
+  "nodes": [
+    {
+      "id": "root",
+      "label": "Root 根画面",
+      "tag": "物理/感官直觉",
+      "angle": 0,
+      "r_scale": 0.0,
+      "tone": "purple",
+      "icon": "crown"
+    },
+    {
+      "id": "bark",
+      "label": "bark",
+      "tag": "粗粝刺激：狗吠/树皮/厉声",
+      "angle": -90,
+      "tone": "amber",
+      "icon": "bolt"
+    },
+    {
+      "id": "spring",
+      "label": "spring",
+      "tag": "蓄力弹涌：弹簧/泉水/春天",
+      "angle": -18,
+      "tone": "green",
+      "icon": "bolt"
+    },
+    {
+      "id": "flush",
+      "label": "flush",
+      "tag": "猛冲清空：冲水/刷盘/脸红",
+      "angle": 54,
+      "tone": "blue",
+      "icon": "server"
+    },
+    {
+      "id": "yield",
+      "label": "yield",
+      "tag": "让渡产出：协程让权/收益",
+      "angle": 126,
+      "tone": "teal",
+      "icon": "server"
+    },
+    {
+      "id": "drain",
+      "label": "drain",
+      "tag": "排空引流：优雅摘流/耗尽",
+      "angle": 198,
+      "tone": "red",
+      "icon": "clock"
+    }
+  ],
+  "edges": [
+    {
+      "from": "root",
+      "to": "bark",
+      "label": "粗粝感",
+      "tone": "amber",
+      "curve": 12
+    },
+    {
+      "from": "root",
+      "to": "spring",
+      "label": "弹起感",
+      "tone": "green",
+      "curve": 12
+    },
+    {
+      "from": "root",
+      "to": "flush",
+      "label": "倾泻清空",
+      "tone": "blue",
+      "curve": 12
+    },
+    {
+      "from": "root",
+      "to": "yield",
+      "label": "让出交还",
+      "tone": "teal",
+      "curve": 12
+    },
+    {
+      "from": "root",
+      "to": "drain",
+      "label": "排干流量",
+      "tone": "red",
+      "curve": 12
+    }
+  ],
+  "side_notes": [
+    {
+      "title": "为什么不绑中文",
+      "text": "把 flush 记成“猛地一股水流冲干净”的画面，你就能瞬间同时理解 flush cache、flush disk buffer 和 flush with excitement。",
+      "tone": "blue"
+    }
+  ],
+  "note": "先扎根（Root）于一个生动画面，再向各领域语义流动（Flow），是摆脱死记硬背的根本方法。"
+}

@@ -1,0 +1,42 @@
+{
+  "type": "evolution_chain",
+  "title": "英文系统设计面试四段展开：自顶向下控制话语权，不陷入细节泥潭",
+  "subtitle": "45 分钟白板设计是一场结构化英文演讲 + 双向讨论，先搭骨架再按面试官信号深潜",
+  "badge": "系统设计流",
+  "cols": 2,
+  "steps": [
+    {
+      "era": "0–8 分钟",
+      "title": "Scope & Scale Estimation",
+      "problem": "没对齐功能边界就画数据库，十有八九画偏题",
+      "breakthrough": "先问清核心用例、QPS、读写比与一致性预期",
+      "new_pain": "别在估算上耗超 5 分钟，抓数量级即可",
+      "tone": "blue"
+    },
+    {
+      "era": "8–20 分钟",
+      "title": "High-Level API & Data Flow",
+      "problem": "一上来纠结索引字段，评委看不到全局链路",
+      "breakthrough": "先画清客户端 → 网关 → 服务 → 存储的端到端请求流",
+      "new_pain": "需主动询问面试官最想深挖哪一层瓶颈",
+      "tone": "teal"
+    },
+    {
+      "era": "20–38 分钟",
+      "title": "Deep Dive & Trade-offs",
+      "problem": "只背“加缓存、加消息队列”却讲不出失效代偿",
+      "breakthrough": "用英文对比两种分片/一致性路线并显式说明代价",
+      "new_pain": "避免单口相声，每讲 3 分钟停下对齐一次",
+      "tone": "amber"
+    },
+    {
+      "era": "38–45 分钟",
+      "title": "Bottlenecks, Monitoring & Wrap-up",
+      "problem": "时间到时仓促收尾，缺少生产可靠性意识",
+      "breakthrough": "补齐单点故障、降级策略与核心告警指标收官",
+      "new_pain": "提前留 3 分钟给面试官追问与反问环节",
+      "tone": "green"
+    }
+  ],
+  "note": "高频转场句：To keep us on time, let's zoom out... / Which component would you like me to dive deeper into?"
+}

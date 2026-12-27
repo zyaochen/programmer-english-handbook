@@ -1,0 +1,81 @@
+{
+  "type": "state_machine",
+  "title": "写完即升级：用 Grammarly 与 DeepL 回译搭建英文写作自检流水线",
+  "subtitle": "别只让工具替你改完就点发送，把每一处高亮修改拆成可复用的地道表达",
+  "badge": "写作闭环",
+  "row_height": 168,
+  "states": [
+    {
+      "id": "draft",
+      "label": "自己直写英文初稿",
+      "sub": "严禁先写中文整段机翻",
+      "row": 0,
+      "col": 0,
+      "tone": "blue",
+      "icon": "bolt"
+    },
+    {
+      "id": "lint",
+      "label": "Grammarly 语法语气检",
+      "sub": "修冠词、介词、冗余被动语态",
+      "row": 0,
+      "col": 1,
+      "tone": "amber",
+      "icon": "server"
+    },
+    {
+      "id": "diff",
+      "label": "对比地道改写版",
+      "sub": "与 LLM / DeepL 对照挑出 1 个好词块",
+      "row": 1,
+      "col": 1,
+      "tone": "purple",
+      "icon": "clock"
+    },
+    {
+      "id": "send",
+      "label": "发送并沉淀模板",
+      "sub": "同类高频邮件归档复用",
+      "row": 1,
+      "col": 0,
+      "tone": "green",
+      "icon": "crown"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "draft",
+      "to": "lint",
+      "label": "完成 5 句初稿",
+      "tone": "blue",
+      "curve": -18
+    },
+    {
+      "from": "lint",
+      "to": "diff",
+      "label": "消除硬错误",
+      "tone": "amber",
+      "curve": 24
+    },
+    {
+      "from": "diff",
+      "to": "send",
+      "label": "吸收 1 处自然句型",
+      "tone": "green",
+      "curve": 20
+    },
+    {
+      "from": "send",
+      "to": "draft",
+      "label": "下次写作直接调用",
+      "tone": "blue",
+      "curve": 70
+    }
+  ],
+  "guards_title": "防工具依赖两条护栏",
+  "guards": [
+    "先自己写英文再让 AI 润色并解释改动原因，绝不跳过自主造句直接中译英",
+    "对外部工具输入前务必脱敏，不粘贴密钥、客户信息与未公开业务数据"
+  ],
+  "note": "坚持“自己写初稿 → 对比润色差异 → 记 1 条改动”三个月，邮件写作速度与地道度会有质变。"
+}

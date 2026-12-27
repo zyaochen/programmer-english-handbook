@@ -1,0 +1,108 @@
+{
+  "type": "spacetime",
+  "title": "AI 翻译的边界：异步查资料能省力，实时排障会议必掉链",
+  "subtitle": "机器翻译适合静态读稿，但替代不了高压技术对话中的毫秒级理解与追问",
+  "badge": "带宽对比",
+  "width": 1080,
+  "lane_height": 94,
+  "nodes": [
+    {
+      "id": "peer",
+      "label": "海外工程师",
+      "role": "常速发言",
+      "tone": "blue",
+      "icon": "server"
+    },
+    {
+      "id": "tool",
+      "label": "实时字幕翻译",
+      "role": "二次转译层",
+      "tone": "amber",
+      "icon": "clock"
+    },
+    {
+      "id": "you_a",
+      "label": "依赖翻译的我",
+      "role": "延迟响应",
+      "tone": "red",
+      "icon": "zzz"
+    },
+    {
+      "id": "you_b",
+      "label": "直连英语的我",
+      "role": "同步对齐",
+      "tone": "green",
+      "icon": "bolt"
+    }
+  ],
+  "events": [
+    {
+      "node": "tool",
+      "t": 2.4,
+      "t2": 4.4,
+      "kind": "gc_pause",
+      "label": "术语误译 + 3秒滞后",
+      "pos": "above",
+      "tone": "amber"
+    },
+    {
+      "node": "you_a",
+      "t": 7.6,
+      "kind": "crash",
+      "label": "话题已切走，插不上话",
+      "tone": "red"
+    },
+    {
+      "node": "you_b",
+      "t": 4.8,
+      "kind": "commit",
+      "label": "当场追问并确认边界",
+      "tone": "green"
+    }
+  ],
+  "messages": [
+    {
+      "from": "peer",
+      "to": "tool",
+      "t1": 0.8,
+      "t2": 2.0,
+      "label": "提议切换熔断阈值",
+      "tone": "blue"
+    },
+    {
+      "from": "peer",
+      "to": "you_b",
+      "t1": 1.2,
+      "t2": 2.8,
+      "label": "直听主干 + 术语原意",
+      "tone": "green"
+    },
+    {
+      "from": "you_b",
+      "to": "peer",
+      "t1": 3.4,
+      "t2": 4.5,
+      "label": "追问回滚 SLA",
+      "tone": "green"
+    },
+    {
+      "from": "tool",
+      "to": "you_a",
+      "t1": 4.8,
+      "t2": 6.2,
+      "label": "滞后译文（术语失真）",
+      "tone": "red",
+      "dashed": true
+    }
+  ],
+  "callouts": [
+    {
+      "node": "you_b",
+      "t": 7.2,
+      "text": "直接用英文思考，省掉两次转译损耗，才能在技术决策现场掌握主动权。",
+      "side": "bottom",
+      "tone": "green"
+    }
+  ],
+  "note": "翻译工具是极好的辅助，但在一手技术演进与同步协作里无法代替大脑直连。"
+}

@@ -1,0 +1,66 @@
+{
+  "type": "matrix_diff",
+  "title": "口语卡壳急救“脱壳四法”：忘词不停机，四条降级路由照样讲清楚",
+  "subtitle": "把高阶口语降级策略当成容错 Fallback，绝不因为一个词想不起就整句死机",
+  "badge": "脱壳四法",
+  "width": 1140,
+  "name_col_width": 168,
+  "name_col_title": "脱壳策略",
+  "columns": [
+    "核心动作",
+    "卡壳目标词",
+    "脱壳改写示例",
+    "适用场景"
+  ],
+  "rows": [
+    {
+      "name": "1. 找替身词",
+      "subtitle": "近义/反义/上下位",
+      "badge": "最快救场",
+      "tone": "blue",
+      "cells": [
+        "立刻换同义词、反义否定或上义大类词",
+        "忘了 idempotent（幂等）",
+        "running it twice gives the same result",
+        "会议实时问答，需要零延迟接话"
+      ]
+    },
+    {
+      "name": "2. 拆解描述",
+      "subtitle": "定语从句展开",
+      "badge": "词典思维",
+      "tone": "green",
+      "cells": [
+        "像英英词典一样用简单词描述它的功能",
+        "忘了 circuit breaker（熔断器）",
+        "a safety switch that stops requests when errors spike",
+        "解释复杂系统概念或业务专有名词"
+      ]
+    },
+    {
+      "name": "3. 转换词性",
+      "subtitle": "名动形互换",
+      "badge": "语法解套",
+      "tone": "amber",
+      "cells": [
+        "想不起名词就换动词或形容词结构重起一句",
+        "忘了 observability（可观测性）",
+        "we need to see what's happening inside the service",
+        "中式名词堆砌卡壳时快速切换为动词句"
+      ]
+    },
+    {
+      "name": "4. 战略性模糊",
+      "subtitle": "先保流利后补细节",
+      "badge": "稳住节奏",
+      "tone": "purple",
+      "cells": [
+        "活用代词、roughly、sort of 先把主干说完",
+        "忘了某个具体组件全称",
+        "that upstream service that handles auth",
+        "细节非当前焦点，优先守住整体对话流"
+      ]
+    }
+  ],
+  "note": "脱壳依赖扎实的基础句型（尤其是简单定语从句 that / which / where），不需要华丽词藻。"
+}

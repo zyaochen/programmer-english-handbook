@@ -1,0 +1,89 @@
+{
+  "type": "state_machine",
+  "title": "反内卷微习惯闭环：每天 15 分钟加法定摆烂日，防断崖弃坑",
+  "subtitle": "把意志力消耗降到最低，用低门槛启动与合法休息换取半年连续运转",
+  "badge": "防弃坑架构",
+  "row_height": 168,
+  "states": [
+    {
+      "id": "micro",
+      "label": "15 分钟最小启动",
+      "sub": "完成即算今日通关",
+      "row": 0,
+      "col": 0,
+      "tone": "green",
+      "icon": "bolt"
+    },
+    {
+      "id": "flow",
+      "label": "顺手进入加练态",
+      "sub": "状态好时自然延展到 40 分钟",
+      "row": 0,
+      "col": 1,
+      "tone": "blue",
+      "icon": "crown"
+    },
+    {
+      "id": "rest",
+      "label": "法定摆烂日",
+      "sub": "每周预设 1–2 天完全免打卡",
+      "row": 1,
+      "col": 0,
+      "tone": "amber",
+      "icon": "zzz"
+    },
+    {
+      "id": "burn",
+      "label": "愧疚弃坑态",
+      "sub": "高目标断签一次就彻底摆烂",
+      "row": 1,
+      "col": 1,
+      "tone": "red",
+      "icon": "crash"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "micro",
+      "to": "flow",
+      "label": "精力充沛",
+      "tone": "blue",
+      "curve": -18
+    },
+    {
+      "from": "flow",
+      "to": "micro",
+      "label": "次日重置低门槛",
+      "tone": "green",
+      "curve": 64
+    },
+    {
+      "from": "micro",
+      "to": "rest",
+      "label": "触发预设休息日",
+      "tone": "amber",
+      "curve": 64
+    },
+    {
+      "from": "rest",
+      "to": "micro",
+      "label": "无负罪感平滑重启",
+      "tone": "green",
+      "curve": 64
+    },
+    {
+      "from": "flow",
+      "to": "burn",
+      "label": "误把峰值当日常硬指标",
+      "tone": "red",
+      "dashed": true,
+      "curve": 22
+    }
+  ],
+  "guards_title": "反内卷三条硬约束",
+  "guards": [
+    "禁止用单日 2 小时高强度立 Flag，只盯每周 5 天 × 15 分钟的下限 SLA",
+    "法定摆烂日提前写在周历上，休息是系统设计的一部分，绝非偷懒违约"
+  ],
+  "note": "语言学习比拼的不是单周爆发力，而是 90 天后系统是否依然在稳定运行。"
+}

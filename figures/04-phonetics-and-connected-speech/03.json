@@ -1,0 +1,89 @@
+{
+  "type": "quorum_ring",
+  "mode": "gossip",
+  "title": "跨国研发团队多口音鲁棒性：适应四种主流英语变体的锚点",
+  "subtitle": "真实工程协作不会只有标准播音美音，大脑解码器需要多口音泛化能力",
+  "badge": "口音泛化",
+  "body_height": 460,
+  "nodes": [
+    {
+      "id": "core",
+      "label": "核心词干与语境",
+      "tag": "通用锚点",
+      "angle": 0,
+      "r_scale": 0.0,
+      "tone": "purple",
+      "icon": "crown"
+    },
+    {
+      "id": "us",
+      "label": "美式英语",
+      "tag": "闪音 t + 卷舌 r",
+      "angle": -90,
+      "tone": "blue",
+      "icon": "server"
+    },
+    {
+      "id": "uk",
+      "label": "英式/澳式",
+      "tag": "非卷舌 + 清晰 t",
+      "angle": 0,
+      "tone": "teal",
+      "icon": "server"
+    },
+    {
+      "id": "in",
+      "label": "印式英语",
+      "tag": "卷舌 t/d + 等节拍",
+      "angle": 90,
+      "tone": "amber",
+      "icon": "bolt"
+    },
+    {
+      "id": "eu",
+      "label": "欧陆/东亚",
+      "tag": "清晰元音 + 直译腔",
+      "angle": 180,
+      "tone": "green",
+      "icon": "server"
+    }
+  ],
+  "edges": [
+    {
+      "from": "us",
+      "to": "core",
+      "label": "硅谷播客",
+      "tone": "blue",
+      "curve": 14
+    },
+    {
+      "from": "uk",
+      "to": "core",
+      "label": "BBC / 欧会",
+      "tone": "teal",
+      "curve": 14
+    },
+    {
+      "from": "in",
+      "to": "core",
+      "label": "技术讲座",
+      "tone": "amber",
+      "curve": 14
+    },
+    {
+      "from": "eu",
+      "to": "core",
+      "label": "开源大会",
+      "tone": "green",
+      "curve": 14
+    }
+  ],
+  "side_notes": [
+    {
+      "title": "解码技巧",
+      "text": "遇到陌生口音（如高速印式英语）时，先用 YouGlish 切口音标签精听 15 分钟，抓出 3 个固定音变规律，大脑很快就能完成自适应映射。",
+      "tone": "amber"
+    }
+  ],
+  "note": "发音训练的目标是“高可懂度（Intelligibility）”，而不是伪装成某个地区的母语者。"
+}

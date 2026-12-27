@@ -1,0 +1,78 @@
+{
+  "type": "matrix_diff",
+  "title": "程序员高频词块六大功能家族：记 60 个整块覆盖八成会议衔接",
+  "subtitle": "不要孤立背单个连接词，按沟通功能成块记忆并替换插槽内容",
+  "badge": "词块指令集",
+  "width": 1140,
+  "name_col_width": 164,
+  "name_col_title": "功能类别",
+  "columns": [
+    "即用词块模板",
+    "替换插槽示例",
+    "中式直译反例",
+    "典型使用场景"
+  ],
+  "rows": [
+    {
+      "name": "开场定向",
+      "subtitle": "Framing",
+      "badge": "抢占主线",
+      "tone": "blue",
+      "cells": [
+        "Let me quickly summarize...",
+        "...the root cause and next steps.",
+        "I want to say something about...",
+        "站会同步、会议开场定调"
+      ]
+    },
+    {
+      "name": "依据引用",
+      "subtitle": "Evidence",
+      "badge": "工程师必备",
+      "tone": "teal",
+      "cells": [
+        "Based on the metrics we're seeing...",
+        "...P99 latency spiked right after deploy.",
+        "According to my look at data...",
+        "性能分析、故障定位汇报"
+      ]
+    },
+    {
+      "name": "委婉反驳",
+      "subtitle": "Pushback",
+      "badge": "高情商",
+      "tone": "amber",
+      "cells": [
+        "That's a fair point, though...",
+        "...we might hit a bottleneck under load.",
+        "No, I think your design is wrong.",
+        "架构评审、需求范围博弈"
+      ]
+    },
+    {
+      "name": "争取思考",
+      "subtitle": "Buying Time",
+      "badge": "救场缓冲",
+      "tone": "purple",
+      "cells": [
+        "Let me double-check and get back to you.",
+        "Can I take that offline and follow up?",
+        "Wait a minute, I don't know now.",
+        "遇到超出准备范围的追问"
+      ]
+    },
+    {
+      "name": "收口落责",
+      "subtitle": "Action Items",
+      "badge": "闭环交付",
+      "tone": "green",
+      "cells": [
+        "To make sure we're aligned...",
+        "...I'll own A and you'll follow up on B.",
+        "So we finish here, thank you.",
+        "会议收尾确认责任人与截止时间"
+      ]
+    }
+  ],
+  "note": "记词块时必须带着具体场景大声读出声，只用眼睛看无法建立口腔运动轨迹。"
+}

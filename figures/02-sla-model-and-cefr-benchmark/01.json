@@ -1,0 +1,102 @@
+{
+  "type": "quorum_ring",
+  "mode": "quorum",
+  "title": "二语习得四大支柱交集：输入、互动、记忆与低焦虑缺一不可",
+  "subtitle": "把 Krashen、Long 与 Vygotsky 理论映射为可运行的个人语言流水线",
+  "badge": "理论拓扑",
+  "body_height": 460,
+  "nodes": [
+    {
+      "id": "inp",
+      "label": "可理解输入",
+      "tag": "i+1 语料",
+      "angle": -90,
+      "tone": "blue",
+      "icon": "server"
+    },
+    {
+      "id": "out",
+      "label": "高频互动输出",
+      "tag": "意义协商",
+      "angle": -18,
+      "tone": "green",
+      "icon": "bolt"
+    },
+    {
+      "id": "zpd",
+      "label": "真实习得区",
+      "tag": "核心交集",
+      "angle": 54,
+      "tone": "purple",
+      "icon": "crown"
+    },
+    {
+      "id": "srs",
+      "label": "间隔重复",
+      "tag": "巩固提取",
+      "angle": 126,
+      "tone": "teal",
+      "icon": "clock"
+    },
+    {
+      "id": "aff",
+      "label": "低情感过滤",
+      "tag": "容忍犯错",
+      "angle": 198,
+      "tone": "amber",
+      "icon": "server"
+    }
+  ],
+  "groups": [
+    {
+      "label": "输入与内化环",
+      "members": [
+        "inp",
+        "srs",
+        "zpd"
+      ],
+      "tone": "blue"
+    },
+    {
+      "label": "输出与反馈环",
+      "members": [
+        "out",
+        "aff",
+        "zpd"
+      ],
+      "tone": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "inp",
+      "to": "zpd",
+      "label": "70-80% 懂",
+      "tone": "blue",
+      "curve": 16
+    },
+    {
+      "from": "out",
+      "to": "zpd",
+      "label": "暴露缺口",
+      "tone": "green",
+      "curve": -16
+    },
+    {
+      "from": "aff",
+      "to": "out",
+      "label": "降低阻塞",
+      "tone": "amber",
+      "dashed": true,
+      "curve": 14
+    }
+  ],
+  "side_notes": [
+    {
+      "title": "为什么单靠背规则不行",
+      "text": "Krashen 区分了显性学习与隐性习得：死背语法规则只进慢速监控器，实时对话靠的是大量可理解输入与互动沉淀出的隐性反射。",
+      "tone": "purple"
+    }
+  ],
+  "note": "成年学习者的核心优势是元认知与自控规划，而非机械死记语法条目。"
+}

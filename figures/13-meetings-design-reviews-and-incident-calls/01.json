@@ -1,0 +1,90 @@
+{
+  "type": "spacetime",
+  "title": "跨时区技术会议完整节拍：开场定调、礼貌切入与收尾对齐",
+  "subtitle": "把一场 30 分钟英文会议拆成四个标准接口，每个接口备好两句肌肉记忆句块",
+  "badge": "会议节拍",
+  "width": 1080,
+  "lane_height": 94,
+  "nodes": [
+    {
+      "id": "open",
+      "label": "开场定议程",
+      "role": "0–3 分钟",
+      "tone": "blue",
+      "icon": "clock"
+    },
+    {
+      "id": "disc",
+      "label": "讨论与插话",
+      "role": "3–20 分钟",
+      "tone": "amber",
+      "icon": "bolt"
+    },
+    {
+      "id": "align",
+      "label": "澄清与反对",
+      "role": "20–26 分钟",
+      "tone": "purple",
+      "icon": "server"
+    },
+    {
+      "id": "close",
+      "label": "收口落责",
+      "role": "26–30 分钟",
+      "tone": "green",
+      "icon": "crown"
+    }
+  ],
+  "events": [
+    {
+      "node": "open",
+      "t": 1.4,
+      "kind": "dot",
+      "label": "Today we'll align on...",
+      "tone": "blue"
+    },
+    {
+      "node": "close",
+      "t": 8.6,
+      "kind": "commit",
+      "label": "So next steps are A & B",
+      "tone": "green"
+    }
+  ],
+  "messages": [
+    {
+      "from": "open",
+      "to": "disc",
+      "t1": 1.8,
+      "t2": 3.4,
+      "label": "Let's dive into option A.",
+      "tone": "blue"
+    },
+    {
+      "from": "disc",
+      "to": "align",
+      "t1": 4.0,
+      "t2": 5.8,
+      "label": "Sorry to jump in — quick question...",
+      "tone": "amber"
+    },
+    {
+      "from": "align",
+      "to": "close",
+      "t1": 6.4,
+      "t2": 8.0,
+      "label": "Let's take details offline.",
+      "tone": "purple"
+    }
+  ],
+  "callouts": [
+    {
+      "node": "disc",
+      "t": 6.0,
+      "text": "在快速英文讨论里别傻等彻底冷场才开口，抓住对方换气停顿用 “Sorry to jump in, can I add one point?” 稳稳切入。",
+      "side": "bottom",
+      "tone": "amber"
+    }
+  ],
+  "note": "会前把要说的 3 个核心要点写成英文短提纲放屏幕侧边，能把临场口语流利度直接拉高一个台阶。"
+}

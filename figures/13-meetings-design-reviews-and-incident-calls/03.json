@@ -1,0 +1,82 @@
+{
+  "type": "state_machine",
+  "title": "会议没听懂时的体面降级协议：别假装点头微笑，四步安全确认",
+  "subtitle": "假装听懂是跨国工程协作里最昂贵的 Bug，会后返工十倍成本",
+  "badge": "容错协议",
+  "row_height": 168,
+  "states": [
+    {
+      "id": "miss",
+      "label": "没听清/漏细节",
+      "sub": "口音重、语速快或网络抖动",
+      "row": 0,
+      "col": 0,
+      "tone": "amber",
+      "icon": "clock"
+    },
+    {
+      "id": "rep",
+      "label": "请求重述或打字",
+      "sub": "Could you repeat / drop in chat?",
+      "row": 0,
+      "col": 1,
+      "tone": "blue",
+      "icon": "bolt"
+    },
+    {
+      "id": "para",
+      "label": "用自己话复述确认",
+      "sub": "So to confirm, we're doing X?",
+      "row": 1,
+      "col": 1,
+      "tone": "green",
+      "icon": "crown"
+    },
+    {
+      "id": "nod",
+      "label": "假装听懂硬扛",
+      "sub": "埋下需求偏差与线上事故隐患",
+      "row": 1,
+      "col": 0,
+      "tone": "red",
+      "icon": "crash"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "miss",
+      "to": "rep",
+      "label": "听漏关键词",
+      "tone": "blue",
+      "curve": -18
+    },
+    {
+      "from": "rep",
+      "to": "para",
+      "label": "听清后对齐理解",
+      "tone": "green",
+      "curve": 24
+    },
+    {
+      "from": "miss",
+      "to": "para",
+      "label": "懂七成需核边界",
+      "tone": "green",
+      "curve": 22
+    },
+    {
+      "from": "miss",
+      "to": "nod",
+      "label": "面子心理作祟",
+      "tone": "red",
+      "dashed": true,
+      "curve": 22
+    }
+  ],
+  "guards_title": "会议听懂确认护栏",
+  "guards": [
+    "如果同一句重述两遍仍未听清，立刻请对方在会议聊天框敲出关键词或会后看纪要",
+    "对涉及上线时间、接口契约与责任归属的结论，务必当场用英文复述一遍做双方校验"
+  ],
+  "note": "母语者在跨团队讨论里也经常说 Sorry, I missed that last part，请求澄清是专业习惯而非水平差。"
+}

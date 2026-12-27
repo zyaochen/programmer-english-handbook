@@ -1,0 +1,66 @@
+{
+  "type": "matrix_diff",
+  "title": "礼貌梯度与场景句型对照：从同组闲聊到跨团队正式邮件",
+  "subtitle": "选错语气梯度会让请求显得冒犯或过于疏离，按熟络度与对方角色精准匹配",
+  "badge": "语气梯度",
+  "width": 1140,
+  "name_col_width": 168,
+  "name_col_title": "沟通场景",
+  "columns": [
+    "生硬/踩坑写法",
+    "同组 Slack 异步（轻量）",
+    "跨团队/对外邮件（正式）",
+    "关键语用差异"
+  ],
+  "rows": [
+    {
+      "name": "请求协助",
+      "subtitle": "Asking for help",
+      "badge": "高频刚需",
+      "tone": "blue",
+      "cells": [
+        "I want you to check this log.",
+        "Could you take a quick look at this log when you have a sec?",
+        "I would appreciate it if you could review the attached trace by Thu.",
+        "用 could / would appreciate 留出礼貌缓冲"
+      ]
+    },
+    {
+      "name": "礼貌催进度",
+      "subtitle": "Follow-up",
+      "badge": "不显催命",
+      "tone": "amber",
+      "cells": [
+        "Why haven't you replied yet?",
+        "Gentle bump on this — any updates on the deploy?",
+        "I'm writing to follow up on my previous note regarding...",
+        "给台阶下，聚焦阻塞点而非质问个人"
+      ]
+    },
+    {
+      "name": "风险与延期预警",
+      "subtitle": "Slip notice",
+      "badge": "早报保信任",
+      "tone": "red",
+      "cells": [
+        "Sorry we can't finish on time.",
+        "Heads up: migration is slipping by ~2 days due to X. New ETA: Fri.",
+        "To flag a schedule risk early: we expect a 2-day delay; mitigation below.",
+        "同步新 ETA 与缓解方案，不空口道歉"
+      ]
+    },
+    {
+      "name": "礼貌拒绝/排期",
+      "subtitle": "Saying no",
+      "badge": "守住边界",
+      "tone": "green",
+      "cells": [
+        "No, I don't have time for this.",
+        "At capacity this sprint — happy to slot this in next week or swap X.",
+        "Given current P0 commitments, we won't be able to absorb this before Q2.",
+        "给替代选项或优先级置换，不直接顶回"
+      ]
+    }
+  ],
+  "note": "不熟时称呼用 Dear Mr./Ms. Last Name，常规科技职场用 Hi First Name，正式邮件避免使用 Hey。"
+}

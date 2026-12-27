@@ -1,0 +1,101 @@
+{
+  "type": "quorum_ring",
+  "mode": "quorum",
+  "title": "零依赖开源/公开 AI 英语私教栈：听、说、读、写全链路 24 小时闭环",
+  "subtitle": "全部采用全球公开工具自由组合，不绑定任何单一平台即可搭建高性价比陪练系统",
+  "badge": "工具星图",
+  "body_height": 460,
+  "nodes": [
+    {
+      "id": "listen",
+      "label": "听力合成与语料",
+      "tag": "NotebookLM / BBC / 播客",
+      "angle": -90,
+      "tone": "blue",
+      "icon": "server"
+    },
+    {
+      "id": "speak",
+      "label": "语音与口语陪练",
+      "tag": "ELSA / YouGlish / 语音 AI",
+      "angle": -18,
+      "tone": "green",
+      "icon": "bolt"
+    },
+    {
+      "id": "llm",
+      "label": "通用 LLM 私教",
+      "tag": "角色扮演 + 精准纠偏",
+      "angle": 54,
+      "tone": "purple",
+      "icon": "crown"
+    },
+    {
+      "id": "write",
+      "label": "写作校验与润色",
+      "tag": "Grammarly / DeepL",
+      "angle": 126,
+      "tone": "amber",
+      "icon": "clock"
+    },
+    {
+      "id": "vocab",
+      "label": "阅读沉淀与 SRS",
+      "tag": "Anki / Quizlet / LingQ",
+      "angle": 198,
+      "tone": "teal",
+      "icon": "server"
+    }
+  ],
+  "groups": [
+    {
+      "label": "听口实时闭环",
+      "members": [
+        "listen",
+        "speak",
+        "llm"
+      ],
+      "tone": "green"
+    },
+    {
+      "label": "读写沉淀闭环",
+      "members": [
+        "write",
+        "vocab",
+        "llm"
+      ],
+      "tone": "blue"
+    }
+  ],
+  "edges": [
+    {
+      "from": "listen",
+      "to": "speak",
+      "label": "原音模仿",
+      "tone": "blue",
+      "curve": 14
+    },
+    {
+      "from": "llm",
+      "to": "vocab",
+      "label": "卡壳词转闪卡",
+      "tone": "purple",
+      "curve": 14
+    },
+    {
+      "from": "write",
+      "to": "llm",
+      "label": "解释改写规则",
+      "tone": "amber",
+      "curve": -14
+    }
+  ],
+  "side_notes": [
+    {
+      "title": "隐私与选型原则",
+      "text": "工具不在多，每一环只锁定 1 个顺手主力即可；所有贴给公网 AI 的工作语料必须先做项目名与数据脱敏。",
+      "tone": "amber"
+    }
+  ],
+  "note": "AI 工具是极佳的 0–80 分沙盒教练，最后 20 分真实临场感仍需靠真人语伴（如 italki/Tandem）与真实工作沟通补齐。"
+}
