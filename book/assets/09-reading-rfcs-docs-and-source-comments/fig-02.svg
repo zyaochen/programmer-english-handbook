@@ -25,7 +25,7 @@
 <rect x="32.0" y="146.0" width="6" height="74.0" rx="3" fill="#DC2626" opacity="0.82"/>
 <text x="46.0" y="165.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#991B1B">MUST / SHALL</text>
 <text x="46.0" y="184.0" font-size="11" fill="#5C6378">绝对强制</text>
-<rect x="46.0" y="189.0" width="64.3" height="18" rx="9" fill="#FEE2E2" stroke="#DC2626" stroke-width="1"/><text x="78.2" y="201.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991B1B">红线必守</text>
+<rect x="46.0" y="189.0" width="64.3" height="18" rx="9" fill="#FEE2E2" stroke="#DC2626" stroke-width="1"/><text x="78.2" y="201.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991B1B">硬性约束</text>
 <path d="M 206.3 150.3 C 206.7 171.8, 206.0 194.2, 205.7 216.4" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
 <text x="216.0" y="165.0" font-size="12.2" fill="#2B2D42">Required（不可违背）</text>
 <path d="M 432.3 149.6 C 432.2 171.8, 431.4 194.2, 431.7 215.8" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
@@ -38,9 +38,9 @@
 <rect x="32.0" y="232.0" width="6" height="74.0" rx="3" fill="#DC2626" opacity="0.82"/>
 <text x="46.0" y="251.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#991B1B">MUST NOT</text>
 <text x="46.0" y="270.0" font-size="11" fill="#5C6378">绝对禁止</text>
-<rect x="46.0" y="275.0" width="64.3" height="18" rx="9" fill="#FEE2E2" stroke="#DC2626" stroke-width="1"/><text x="78.2" y="287.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991B1B">严禁触碰</text>
+<rect x="46.0" y="275.0" width="64.3" height="18" rx="9" fill="#FEE2E2" stroke="#DC2626" stroke-width="1"/><text x="78.2" y="287.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991B1B">明确禁止</text>
 <path d="M 206.4 236.5 C 205.5 257.8, 205.6 280.2, 205.6 301.6" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
-<text x="216.0" y="251.0" font-size="12.2" fill="#2B2D42">Prohibited（严禁行为）</text>
+<text x="216.0" y="251.0" font-size="12.2" fill="#2B2D42">Prohibited（禁止行为）</text>
 <path d="M 432.1 236.4 C 433.0 257.8, 431.5 280.2, 432.1 301.7" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
 <text x="442.0" y="251.0" font-size="12.2" fill="#2B2D42">任何情况下都不得执行该操作</text>
 <path d="M 657.7 235.9 C 658.2 257.8, 658.7 280.2, 658.3 302.1" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>

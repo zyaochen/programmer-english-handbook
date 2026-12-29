@@ -2,14 +2,14 @@
   "type": "quorum_ring",
   "mode": "gossip",
   "title": "全球工程文化坐标图：直接度、语境厚度与反馈习惯差异",
-  "subtitle": "理解不同区域同事的默认沟通协议，避免拿一套标尺误判所有人的态度",
+  "subtitle": "理解欧美与亚太不同区域的默认沟通协议，避免拿一套标尺误判所有人的态度",
   "badge": "文化坐标",
-  "body_height": 460,
+  "body_height": 480,
   "nodes": [
     {
       "id": "hub",
       "label": "显式书面契约",
-      "tag": "跨文化公约数",
+      "tag": "跨区公约数",
       "angle": 0,
       "r_scale": 0.0,
       "tone": "purple",
@@ -17,7 +17,7 @@
     },
     {
       "id": "nl",
-      "label": "荷兰/德国/北欧",
+      "label": "荷兰 / 德国 / 北欧",
       "tag": "极低语境·直给批评",
       "angle": -90,
       "tone": "blue",
@@ -27,23 +27,31 @@
       "id": "us",
       "label": "北美科技职场",
       "tag": "先夸后指·结果导向",
-      "angle": 0,
+      "angle": -18,
       "tone": "green",
       "icon": "server"
     },
     {
       "id": "uk",
-      "label": "英国/澳新",
-      "tag": "委婉反讽·礼貌缓震",
-      "angle": 90,
+      "label": "英国 / 澳新",
+      "tag": "委婉降调·礼貌缓震",
+      "angle": 54,
       "tone": "amber",
       "icon": "clock"
     },
     {
+      "id": "sg",
+      "label": "新加坡 Hub",
+      "tag": "务实直给·高效率确认",
+      "angle": 126,
+      "tone": "purple",
+      "icon": "server"
+    },
+    {
       "id": "ea",
-      "label": "东亚/东南亚",
+      "label": "东亚 / 东南亚多站",
       "tag": "高语境·顾全颜面",
-      "angle": 180,
+      "angle": 198,
       "tone": "teal",
       "icon": "server"
     }
@@ -54,36 +62,43 @@
       "to": "hub",
       "label": "不绕弯子",
       "tone": "blue",
-      "curve": 14
+      "curve": 12
     },
     {
       "from": "us",
       "to": "hub",
       "label": "三明治反馈",
       "tone": "green",
-      "curve": 14
+      "curve": 12
     },
     {
       "from": "uk",
       "to": "hub",
       "label": "降调表达",
       "tone": "amber",
-      "curve": 14
+      "curve": 12
+    },
+    {
+      "from": "sg",
+      "to": "hub",
+      "label": "务实拍板",
+      "tone": "purple",
+      "curve": 12
     },
     {
       "from": "ea",
       "to": "hub",
       "label": "留白协商",
       "tone": "teal",
-      "curve": 14
+      "curve": 12
     }
   ],
   "side_notes": [
     {
-      "title": "破局之道",
-      "text": "当团队跨越 3 个以上文化圈时，最稳妥的办法是把关键决策、Owner 和期限显式落纸面，不依赖各自猜潜台词。",
+      "title": "对齐方法",
+      "text": "当团队跨越多个文化圈时，最稳妥的办法是把关键决策、Owner 和 UTC 期限落进文档，不靠各自猜潜台词。",
       "tone": "purple"
     }
   ],
-  "note": "参考 Erin Meyer《文化地图》框架，文化特征仅用于提醒观察视角，切忌对个体贴刻板标签。"
+  "note": "参考 Erin Meyer《文化地图》框架，文化特征仅用于提醒观察视角，不对具体个体贴刻板标签。"
 }

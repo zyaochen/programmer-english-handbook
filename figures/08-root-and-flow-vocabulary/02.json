@@ -28,7 +28,7 @@
     {
       "name": "mitigate vs resolve",
       "subtitle": "故障响应必分",
-      "badge": "SRE 红线",
+      "badge": "SRE 辨析",
       "tone": "red",
       "cells": [
         "常混译成“解决”",

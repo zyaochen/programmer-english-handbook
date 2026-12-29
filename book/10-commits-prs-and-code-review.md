@@ -544,6 +544,8 @@ Closes #608
 
 洗净后的 7 条提交每条均可独立编译与回滚，直接喂给 `git-cliff` 或 `release-please` 即可自动生成带破坏性预警、新特性与性能收益分组的正式 Changelog。
 
+配套练习：可以在 [在线练习台 · 工程表达与语气排雷](./playground/index.html?tab=clinic) 练 Code Review 语气改写，或在 [场景句型速查](./playground/index.html?tab=chunks) 复制评审常用句。
+
 ## 工程英语落地 Runbook
 
 下面几项适合结合最近要提的 PR 或 Issue 挑着试，边写边调就行：

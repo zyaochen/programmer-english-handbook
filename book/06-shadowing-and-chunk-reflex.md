@@ -469,6 +469,8 @@ Finally, before closing the loop, I verify flat heap usage in a staging soak tes
 
 每次复盘只修最刺耳的 2–3 处盲区并当场重录，就能把“痛点意图 → 整块英文”焊进反射弧，在真实会议里先于中文翻译脱口而出。
 
+配套练习：直接打开 [在线练习台 · 影子跟读与录音对比](./playground/index.html?tab=shadow) 听原声并做麦克风自录 A/B 对比，或切到 [单句点读 1.2× 跟读停顿](./playground/index.html?tab=reader)。
+
 ## 工程英语落地 Runbook
 
 - [ ] **备好单耳跟读环境与首段 90 秒靶材**：按 5.1 节选定 1 集匹配当前水平的公开播客或视频，裁出语速清晰的 90 秒片段并备好原文稿。

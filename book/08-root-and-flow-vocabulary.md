@@ -449,6 +449,8 @@ tail latency than baseline Raft-backed stores.
 
 把这两类词典按文本年代分工，查词就不再卡壳：日常看 API 文档、RFC 与近百年散文，开 OALD / LDOCE；翻经典文选遇到“每个词都认识、连起来却费解”的句子，立刻切到 COD9 或历史义项词典核对旧义。看清一个词如何跨越四个世纪演进，根画面会比孤立背词表牢固得多。
 
+配套练习：直接打开 [在线练习台 · 词义与画面闪卡](./playground/index.html?tab=flash) 刷 50 张高频多义词与易混词对卡片。
+
 ## 工程英语落地 Runbook
 
 下面几步可以按需挑着用，把“英英释义 + Root & Flow + 间隔复习”慢慢揉进日常查词里：

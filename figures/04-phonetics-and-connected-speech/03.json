@@ -1,10 +1,10 @@
 {
   "type": "quorum_ring",
   "mode": "gossip",
-  "title": "跨国研发团队多口音鲁棒性：适应四种主流英语变体的锚点",
-  "subtitle": "真实工程协作不会只有标准播音美音，大脑解码器需要多口音泛化能力",
-  "badge": "口音泛化",
-  "body_height": 460,
+  "title": "跨国研发团队多口音适配：五大高频英语变体的听觉锚点",
+  "subtitle": "真实工程协作不会只有标准播音美音，大脑解码器需要覆盖欧美与亚太主流口音",
+  "badge": "五口音适配",
+  "body_height": 480,
   "nodes": [
     {
       "id": "core",
@@ -25,25 +25,33 @@
     },
     {
       "id": "uk",
-      "label": "英式/澳式",
+      "label": "英式 / 澳式",
       "tag": "非卷舌 + 清晰 t",
-      "angle": 0,
+      "angle": -18,
       "tone": "teal",
+      "icon": "server"
+    },
+    {
+      "id": "sg",
+      "label": "新加坡 / 东南亚",
+      "tag": "等拍 + 短喉塞尾音",
+      "angle": 54,
+      "tone": "purple",
       "icon": "server"
     },
     {
       "id": "in",
       "label": "印式英语",
       "tag": "卷舌 t/d + 等节拍",
-      "angle": 90,
+      "angle": 126,
       "tone": "amber",
       "icon": "bolt"
     },
     {
       "id": "eu",
-      "label": "欧陆/东亚",
-      "tag": "清晰元音 + 直译腔",
-      "angle": 180,
+      "label": "欧陆 / 东亚",
+      "tag": "清晰元音 + 少弱读",
+      "angle": 198,
       "tone": "green",
       "icon": "server"
     }
@@ -54,34 +62,41 @@
       "to": "core",
       "label": "硅谷播客",
       "tone": "blue",
-      "curve": 14
+      "curve": 12
     },
     {
       "from": "uk",
       "to": "core",
-      "label": "BBC / 欧会",
+      "label": "欧洲站会",
       "tone": "teal",
-      "curve": 14
+      "curve": 12
+    },
+    {
+      "from": "sg",
+      "to": "core",
+      "label": "亚太枢纽",
+      "tone": "purple",
+      "curve": 12
     },
     {
       "from": "in",
       "to": "core",
       "label": "技术讲座",
       "tone": "amber",
-      "curve": 14
+      "curve": 12
     },
     {
       "from": "eu",
       "to": "core",
       "label": "开源大会",
       "tone": "green",
-      "curve": 14
+      "curve": 12
     }
   ],
   "side_notes": [
     {
       "title": "解码技巧",
-      "text": "遇到陌生口音（如高速印式英语）时，先用 YouGlish 切口音标签精听 15 分钟，抓出 3 个固定音变规律，大脑很快就能完成自适应映射。",
+      "text": "接手新区域联调前，先用练习台五口音盲听或 YouGlish 预热 15 分钟，抓出 3 条固定音变规律，大脑很快就能适应。",
       "tone": "amber"
     }
   ],

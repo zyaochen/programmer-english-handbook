@@ -3,7 +3,7 @@
   "repo": "programmer-english-handbook",
   "github_user": "zyaochen",
   "author": "陈子瑶",
-  "description": "写给程序员的工程化、手绘风、可执行英语习得全书：从二语习得模型、3000 词脱壳与 Root & Flow，到 PR/RFC/会议实战与 12 周反内卷落地。",
+  "description": "面向在职软件工程师的英文工作手册与听口练习台：写 PR、邮件、方案、开跨区会议时顺手查，碎片时间练听力和开口。",
   "prefix": "ENG",
   "stages": [
     "底层认知与定位",

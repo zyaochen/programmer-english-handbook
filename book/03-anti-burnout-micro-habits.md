@@ -510,6 +510,8 @@ fail with context canceled or deadline exceeded even if the DB is healthy."
 
 ---
 
+配套练习：可以在 [在线练习台 · 阶段进度记录](./playground/index.html?tab=roadmap) 勾选每周 15 分钟节奏与休息日（数据仅存本机浏览器）。
+
 ## 工程英语落地 Runbook
 
 - [ ] **定好 15 分钟保底下限与免打卡休息日**：可以在日历里先把未来 4 周的每周 1–2 天（如周三、周日）留作免打卡休息日；其余 5 天的每日下限定在 15 分钟左右，明确写下「超额不加码，次日照旧重置 15 分钟」。

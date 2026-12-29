@@ -16,7 +16,7 @@
     {
       "name": "MUST / SHALL",
       "subtitle": "绝对强制",
-      "badge": "红线必守",
+      "badge": "硬性约束",
       "tone": "red",
       "cells": [
         "Required（不可违背）",
@@ -28,10 +28,10 @@
     {
       "name": "MUST NOT",
       "subtitle": "绝对禁止",
-      "badge": "严禁触碰",
+      "badge": "明确禁止",
       "tone": "red",
       "cells": [
-        "Prohibited（严禁行为）",
+        "Prohibited（禁止行为）",
         "任何情况下都不得执行该操作",
         "误认为仅在特定条件下不推荐",
         "加静态检查或运行时拒绝护栏"

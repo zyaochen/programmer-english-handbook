@@ -396,6 +396,8 @@ Turn 12 [Coach] (延时复盘): Solid flow. Save 5 upgrades: stale read / read-y
 
 ---
 
+配套练习：直接打开 [在线练习台 · CEFR 四维水平自测](./playground/index.html?tab=cefr) 完成 16 题基线评估。
+
 ## 工程英语落地 Runbook
 
 - [ ] **完成首次 10 分钟四维基线自测**：在零字幕、零词典、零翻译插件条件下完成听、说、读、写四项实测，把形如 `听 B1 / 说 A2+ / 读 B2.1 / 写 B1+` 的基线结果与 90 秒原始录音一起归档。

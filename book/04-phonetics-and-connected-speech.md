@@ -105,7 +105,7 @@
 
 高效泛化的思路，是把主流口音当作确定性声学滤镜来建映射表，抓住每类变体 3–4 条最稳定的音变规律即可快速适应。
 
-![跨国研发团队多口音鲁棒性：适应四种主流英语变体的锚点](assets/04-phonetics-and-connected-speech/fig-03.svg)
+![跨国研发团队多口音适配：五大高频英语变体的听觉锚点](assets/04-phonetics-and-connected-speech/fig-03.svg)
 
 ### 3.1 五大高频工程口音的声学映射规律
 

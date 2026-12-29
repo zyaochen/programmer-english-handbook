@@ -2,7 +2,7 @@
 # Local preview: pip install -r docs-site/requirements.txt && mkdocs serve
 site_name: 程序员的英语实战手册
 site_url: https://zyaochen.github.io/programmer-english-handbook/
-site_description: 写给程序员的工程化、手绘风、可执行英语习得全书：从二语习得模型、3000 词脱壳与 Root & Flow，到 PR/RFC/会议实战与 12 周反内卷落地。
+site_description: 面向在职软件工程师的英文工作手册与听口练习台：写 PR、邮件、方案、开跨区会议时顺手查，碎片时间练听力和开口。
 repo_url: https://github.com/zyaochen/programmer-english-handbook
 repo_name: zyaochen/programmer-english-handbook
 edit_uri: blob/main/book/
@@ -76,10 +76,10 @@ extra:
   katex: true
   repo_prefix: "book"
   nav_stages:
-    底层认知与定位: 一、底层认知与定位 · 应试排障、SLA 模型、微习惯与语音编解码
-    输入引擎与词汇流动: 二、输入引擎与词汇流动 · 循环泛听、影子跟读、3000 词脱壳与 Root & Flow
-    程序员工程读写实战: 三、程序员工程读写实战 · RFC 快读、Code Review、邮件与故障复盘
-    口语输出与长效进化: 四、口语输出与长效进化 · 会议句块、面试演示、跨文化与 AI 路线图
+    程序员工程读写实战: 一、日常读写实战（文档、PR、邮件与方案）
+    口语输出与长效进化: 二、会议、面试与跨区协作
+    输入引擎与词汇流动: 三、听口与词汇日常训练
+    底层认知与定位: 四、起点自测、节奏与语音基础
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/zyaochen

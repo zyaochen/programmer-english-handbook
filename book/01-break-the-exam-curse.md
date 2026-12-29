@@ -338,6 +338,8 @@ Reviewer A 回复 `"Explicit failure mode, unique key, and rollback trigger. LGT
 
 把每天 25 到 30 分钟压在诊断树指出的单一瓶颈上，四周就能在真实工作流里拿到可回听、可核验的正反馈。
 
+配套练习：可以在 [在线练习台 · 水平自测](./playground/index.html?tab=cefr) 用 5 分钟摸清听、说、读、写四项当前落点。
+
 ## 工程英语落地 Runbook
 
 如果打算把这套思路放进日常，下面几件事不用一次全做，挑一两项顺手的，这周先试着跑一遍：

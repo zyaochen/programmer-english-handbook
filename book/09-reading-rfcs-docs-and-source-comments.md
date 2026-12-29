@@ -585,6 +585,8 @@ strictly on protecting fleet stability under sudden overload.
 
 实操时有个反直觉的经验：没必要为了“仪式感”买回一本千页厚砖头摆在桌上。厚书天然带有沉重的心理压力，大概率在翻到第 20 页后就落灰。更轻盈的读法是借阅馆藏或电子单篇，每周只往手机里放一篇短散文（也可直接打开配套手绘实验室的「点读精读馆」做单句点读与 1.2× 跟读停顿），通勤走路时随口诵读，睡前拆两句漂亮结构，一周消化完再换下一篇。
 
+配套练习：可以在 [在线练习台 · 经典散文与工程点读](./playground/index.html?tab=reader) 里对照精读技术写作与平实散文样本。
+
 ## 工程英语落地 Runbook
 
 - [ ] **关闭浏览器“全文双语翻译”插件**：改用英英划词工具（优先 Cambridge Dictionary[[6]](https://dictionary.cambridge.org/)），仅保留单句校验。

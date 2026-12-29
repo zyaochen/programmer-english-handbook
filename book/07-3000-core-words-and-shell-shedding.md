@@ -313,6 +313,8 @@ H10 Chen:   Monday morning. After 48 hours with zero reads, we know nothing touc
 
 每天查词多花 5 秒把英英释义念成一句 `something that ...` 或 `when X happens, Y ...`，既吃透高阶词本身，也不断往脱壳工具箱里补充永不冷场的 3000 词弹药。
 
+配套练习：直接打开 [在线练习台 · 开会忘词绕道演练](./playground/index.html?tab=shell) 练 20 道高频技术词脱壳四法。
+
 ## 工程英语落地 Runbook
 
 下面 8 个小练习可以按自己手头的工作节奏挑着做，不用一口气清完：

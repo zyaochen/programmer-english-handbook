@@ -477,6 +477,8 @@ Speaker:  "Honestly, I don't know offhand — our canary only verified glibc on
 
 提前录好同集群备录视频并停在触发帧，遇到超时用一句克制幽默无缝接管，反而让评委直观看到你处理生产突发状况的工程从容。
 
+配套练习：可以在 [在线练习台 · 系统设计白板点读课文](./playground/index.html?tab=reader&lesson=r10) 听完整白板推导节拍，或在 [场景句型速查](./playground/index.html?tab=chunks) 检索面试表达。
+
 ## 工程英语落地 Runbook
 
 准备面试或技术演示前，可以按下面这几步拆开演练：
