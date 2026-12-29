@@ -186,6 +186,297 @@ far faster than debating opinions."
 - **路径三：纯粹未知盲区——坦诚声明未知 + 给出会后核验路径**。不连声卑微道歉，干脆承认盲区并讲明验证手段与回复时间：`Great question — I don't know the exact eBPF overhead on that kernel version offhand. I'd run a quick microbenchmark against iptables and follow up in the thread by tomorrow afternoon.`
 - **绝对红线：绝不胡编数据，绝不防御顶嘴**。资深评委顺着瞎编的参数追问一层立刻露馅，诚信与协作评价直接归零；遇到尖锐质疑也切忌反呛 `You misunderstood my slide`，应改写成协作式接球：`Thanks for flagging that — I probably didn't make the fallback boundary clear enough. Let me zoom in on how partial failures behave here.`
 
+## 深度工程实战 Case Study
+
+前面的四段节拍、白板时间盒、STAR 配比与 Q&A 分流树给出了骨架，真正开麦仍需在完整的多轮拉锯里预演。以下四个脱敏案例覆盖并发编码、全球系统设计、高压行为题与现场翻车演示，可直接大声跟读演练。
+
+### Case 1：英文 Coding 面试完整 12 轮“边写边想”逐字稿——设计并实现带 TTL 的线程安全 LRU 缓存
+
+- **场景设定**：30 分钟编码轮，Lin 对阵 Sarah，实现带 TTL 的线程安全 LRU 缓存（`Get`/`Put`），覆盖澄清、锁语义、不变量口述与 dry-run 自抓空指针 Bug。
+
+```text
+[00:00-03:00 | Clarify]
+T1 Lin:   Before coding, could I clarify concurrency and expiry? Should `Get` lazily
+  delete expired keys, or do we need a background sweeper?
+T2 Sarah: Use one lock first; lazy expiry on `Get`/`Put` is enough, capacity > 0.
+T3 Lin:   Does updating a key refresh recency and TTL? May I inject `now()`?
+  Sarah:  Yes to both — good call on the mock clock.
+
+[03:00-08:00 | Complexity & Lock Trade-Off]
+T4 Lin:   Hash map (`key -> *node`) plus doubly linked list gives O(1) `Get`/`Put`
+  and O(capacity) space. Since `Get` promotes a hit to `head` and mutates pointers,
+  an `RWMutex` read lock isn't safe — I'll use an exclusive `sync.Mutex`.
+T5 Sarah: Good catch. When full, do you scan for expired keys first?
+  Lin:    Scanning degrades `Put` to O(n). To stay O(1), I'll evict `tail` directly
+  and reclaim other stale entries lazily.
+T6 Sarah: Solid trade-off. Go ahead.
+
+[08:00-22:00 | Code & Invariants]
+T7 Lin:   Each node holds `key`, `val`, `expiresAt`, `prev`, `next` so `evictTail`
+  deletes from the map in O(1). Give me ten seconds to check list invariants...
+  `head` is newest, `tail` is oldest, both nil iff the map is empty.
+T8 Lin:   In `Get`, lock with `defer Unlock`. On hit, if `now() > expiresAt`, call
+  `removeNode`, delete the key, and return miss; else promote to `head`.
+T9 Lin:   In `Put`, if `ttl <= 0`, purge any existing key and return. Existing keys
+  update `val`/`expiresAt` and promote; new keys at capacity evict `tail`, then
+  push to `head`. Let me dry-run edge cases now.
+
+[22:00-28:00 | Dry-Run & Self-Caught Bug]
+T10 Lin:  Tracing `capacity = 1`: `Put("a","1",10s)` sets `head = tail = a`. Next,
+  `Put("b","2",10s)` calls `removeNode(a)`. Line 34 does `n.prev.next = n.next`
+  without checking `n.prev != nil`. Here `a.prev` is nil — nil pointer panic!
+T11 Lin:  Let me guard both ends: if `n.prev != nil`, link `n.prev.next`, else set
+  `head = n.next`; mirror for `tail`, and nil `n.prev`/`n.next` for GC. Re-tracing
+  `Put("b")` and expired `Get("b")` at t+11s cleanly resets `head`, `tail`, size 0.
+T12 Sarah: Clean fix. How would you scale to 200k RPS?
+  Lin:    Shard into 32 FNV-1a buckets with per-shard mutex and list — trading
+  strict global LRU for near-linear multi-core throughput.
+```
+
+6 个关键得分表达解剖：
+
+| 轮次 | 原文高信号句块 | 口语与工程拆解 | 迁移骨架 |
+| --- | --- | --- | --- |
+| T1 | `Before coding, could I clarify concurrency and expiry?` | 动键盘前收敛封闭选择题 | `Before coding, could I clarify [A] and [B]?` |
+| T4 | `Get promotes a hit..., so an RWMutex read lock isn't safe.` | 点破锁语义陷阱，绑定变更与并发 | `[Op] mutates [State], so [Lock A] isn't safe.` |
+| T5 | `Scanning degrades Put to O(n). To stay O(1), I'll...` | 报退化复杂度并给恒定时间解法 | `[Work] degrades [Op] to O(n); to stay O(1)...` |
+| T7 | `Give me ten seconds to check list invariants...` | 10 秒缓冲防死寂，紧接报不变量 | `Give me ten seconds to check the [X] invariant.` |
+| T10 | `Line 34... Here a.prev is nil — nil pointer panic!` | 手跑 `capacity = 1` 自抓 Bug | `Tracing [Edge] hits line [N]: [Var] is nil.` |
+| T12 | `trading strict global LRU for near-linear throughput.` | 明示分片近似代价 | `Sharding trades [Strictness] for [Throughput].` |
+
+Lin 得分靠三点：先拦截 `RWMutex` 陷阱、停顿前预告不变量、用最小容量边界自抓空指针并置空旧引用防 GC 滞留。
+
+### Case 2：英文 System Design 白板面试 14 轮深度权衡逐字稿——设计全球多区域分布式限流器（Distributed Rate Limiter）
+
+- **场景设定**：45 分钟 Senior/Staff 白板面，Lin 对阵 David，设计三区 API 网关分布式限流器，按四段时间盒推进。
+
+```text
+[00:00-08:00 | Scope & Estimation]
+T1 Lin:   Before drawing boxes, let's lock scope: gateway limits by user ID, API key,
+  or IP, dynamic rules, and HTTP 429 with `Retry-After`. Billing out of scope?
+T2 David: Yes. Across US, EU, and APAC, keep added p99 < 5 ms and 99.99% availability.
+T3 Lin:   Quick math: 2M global peak RPS, 10M active keys/min. At ~64 bytes/key, hot
+  state is ~640 MB — fits in regional Redis RAM. Does that scale match?
+T4 David: Spot on. Design for 2M RPS and 10M keys.
+
+[08:00-20:00 | High-Level API & Data Flow]
+T5 Lin:   End-to-end flow: edge gateway middleware reads rules from a local cache
+  synced from a PostgreSQL Rule Service, and checks counters in regional Redis over
+  pooled connections; rejected traffic short-circuits with 429.
+T6 Lin:   That's the skeleton. Where should we dive deeper — algorithms, cross-region
+  sync, or Redis failure modes?
+T7 David: Algorithms first, then cross-region counters within 5 ms.
+
+[20:00-38:00 | Algorithm & Consistency/Latency Trade-Offs]
+T8 Lin:   Fixed windows risk 2x boundary spikes; sliding logs blow up RAM. Between
+  Token Bucket and Sliding-Window Counter, I pick Token Bucket in Redis via an atomic
+  Lua script: smooth burst handling with zero check-and-decrement races.
+T9 David: If one key hits US at 100 RPS and EU at 100 RPS under a 100 RPS global cap,
+  regional Redis allows 200 RPS. How do you fix that without a 90 ms cross-ocean RTT?
+T10 Lin:  Sync global consensus breaks 5 ms since US-EU RTT is ~80 ms. Instead, pods
+  batch local micro-counters to regional Redis every 50 ms, and regional aggregators
+  gossip deltas every 200 ms. We explicitly accept bounded overshoot (~200 ms on spikes).
+  Strict anti-fraud routes pin that tenant to one home region and pay RTT only there.
+T11 Lin:  Let me pause — does bounded overshoot answer your concern, or should we
+  cover hot-key skew from a 300k RPS tenant?
+  David:  Briefly cover hot keys.
+  Lin:    50 ms batching across 100 pods collapses 300k RPS into 2,000 Redis ops/s —
+  a 150x shard-load drop.
+
+[38:00-45:00 | Fail-Open vs. Fail-Closed & Close]
+T12 David: Six minutes left. What if regional Redis dies completely?
+T13 Lin:  Configure fallback per route tier. Read-heavy browsing fails open to keep
+  revenue flowing while paging on-call. Login and payment routes cannot risk abuse,
+  so pods fall back to local token buckets (1/N of global cap), probing half-open on recovery.
+T14 Lin:  Alert on p99 > 3 ms, 429 spikes, fallback count, and sync lag > 500 ms.
+  Two minutes left — recap: Lua Token Bucket, 50 ms batching + 200 ms gossip for <5 ms
+  p99, and tiered Redis fallback. Any follow-ups?
+```
+
+6 句掌控节奏转场语解剖：
+
+| 阶段与轮次 | 原文控场转场句 | 控场作用 | 可复用骨架 |
+| --- | --- | --- | --- |
+| 0–8m T1 | `Before drawing boxes, let's lock scope... Billing out of scope?` | 切掉支线，锁死主链路 | `Before drawing, let's lock [Core] and exclude [Extra].` |
+| 0–8m T3 | `Quick math... hot state is ~640 MB.` | 估算服务内存选型，不拖时 | `Quick math: [QPS] and [Keys] put state at [Size].` |
+| 8–20m T6 | `That's the skeleton. Where should we dive deeper?` | 20 分钟前递菜单探测焦点 | `Skeleton done. Dive into [A], [B], or [C] first?` |
+| 20–38m T10 | `We explicitly accept bounded overshoot... Strict routes pin...` | 明示代价并留敏感流量例外 | `We accept [Cost]; strict routes isolate via [Path].` |
+| 20–38m T11 | `Let me pause — does bounded overshoot answer your concern?` | 3 分钟节点双向校准 | `Let me pause — does this cover [X], or unpack [Y]?` |
+| 38–45m T14 | `Two minutes left — recap: ... Any follow-ups?` | 提前控时汇总三大权衡 | `Two minutes left — recap: [1], [2], [3]. Questions?` |
+
+面对一致性与降级难题，Lin 先摆出 80 ms 跨洋延迟，再用“默认保低延迟 + 敏感接口分级兜底”展现架构成熟度。
+
+### Case 3：两道最难答的英文 Behavioral STAR 面试实录——“讲一次你最严重的技术失误”与“讲一次你反对架构师方案并说服团队”
+
+- **场景设定**：行为面最难的两道压测题。每题先展示约 75–80 词满篇 `We` 的翻车版，再给严守 S 15s / T 10s / A 45s / R 20s 且清晰亮出 `I led / I pushed back / I quantified` 的 90 秒高分逐字稿。
+
+#### 题目一：Tell me about your biggest technical mistake and what you learned.
+
+满篇 `We` 与甩锅排期的 76 词翻车版：
+
+```text
+[Weak — ~76 words]
+"Two years ago, we migrated a huge legacy DB while product kept changing specs
+under a tight deadline. During launch week, we ran a backfill script and the DB
+slowed down, causing user errors. It was stressful for everyone. Eventually we
+killed the script and things recovered. Since then, we always try to be more
+careful and test scripts better before running them in production."
+```
+
+90 秒黄金配比高分版（约 165 词）：
+
+```text
+[High-Signal — ~165 words | S 15s / T 10s / A 45s / R 20s]
+[S — 15s] "Eighteen months ago, I authored an unthrottled backfill across 40M
+order rows. Even off-peak, it drove replica lag past 90s and triggered 12
+minutes of read timeouts for 6% of checkout traffic."
+
+[T — 10s] "I had to stop customer bleed fast and make unthrottled bulk writes
+impossible to repeat."
+
+[A — 45s] "Within 90 seconds of the alert, I killed my job and verified lag fell
+below 2s. Next, I led the postmortem — owning that my 50k-row staging table
+masked write amplification rather than blaming deadlines. I quantified safe
+write rates via load tests, built a batched runner using 500-row chunks that
+throttles above 1s lag and aborts at 5s, and added a CI lint rule blocking raw
+bulk updates."
+
+[R — 20s] "Over the next year, nine large backfills shipped with zero latency
+spikes. Lesson: human caution never scales — tooling must enforce the ceiling."
+```
+
+面试官评分拆解：
+
+- **零借口担责**：`I authored / owning that...` 直接认领根因并精准归因于测试集规模盲区。
+- **止血优先**：90 秒先杀任务看延迟回落，再牵头复盘（`I led`）。
+- **工具化防复发**：用 `I quantified` 与限速迁移器、CI 门禁沉淀为 9 次零故障的制度护栏。
+
+#### 题目二：Tell me about a time you disagreed with a senior architect's proposal and convinced the team.
+
+情绪化指责且无个人信号的 74 词翻车版：
+
+```text
+[Weak — ~74 words]
+"Last year, our principal architect wanted to split our order monolith into six
+microservices with event sourcing. We felt it was too complex and would take
+forever for our small team. We argued in several reviews and pointed out risks.
+Eventually everyone agreed to start smaller, and we launched much faster than
+the original plan."
+```
+
+90 秒高分逐字稿（约 170 词）：
+
+```text
+[High-Signal — ~170 words | S 15s / T 10s / A 45s / R 20s]
+[S — 15s] "Last year, our principal architect proposed a seven-month rewrite
+splitting our order monolith into six microservices with Kafka event sourcing
+to fix deploy bottlenecks."
+
+[T — 10s] "As order-path lead, I needed to unblock weekly releases before Q4
+peak without stalling features or tripling on-call load."
+
+[A — 45s] "Rather than debating opinions, I pushed back with evidence. I audited
+200 deploys and quantified that 78% of merge conflicts hit one module —
+inventory reservation — while five domains barely collided. I also prototyped
+Kafka replay and measured +35 ms p99 latency. I brought those numbers to a
+private 1-on-1 first to avoid a public ambush, acknowledged his isolation goal,
+and proposed enforcing monolith module boundaries now while extracting only
+inventory first."
+
+[R — 20s] "He backed it and we co-authored the revised RFC. I led the inventory
+extraction in nine weeks — five months earlier — cutting deploy conflicts 72%
+with flat p99. Telemetry plus private alignment turns friction into ownership."
+```
+
+面试官评分拆解：
+
+- **对齐共同目标**：先肯定隔离远景，再将争论锚定在 Q4 发布效率与值班成本。
+- **硬数据举证**：`I pushed back / I quantified` 用 78% 冲突集中度与 35 ms 实测击穿空谈。
+- **体面落地**：1-on-1 预对齐并联名改写 RFC，保住对方体面并亲自率队（`I led`）9 周交付。
+
+### Case 4：5 分钟全英文技术 Demo 现场网络翻车救场实录——从开场钩子、故障降级切备录视频到 4 轮犀利 Q&A 完美收官
+
+- **场景设定**：面向 60 位工程师与总监的 5 分钟闪电 Demo，展示基于 eBPF 的零侵入热点工具 `TraceLens`。第 2 分钟沙箱超时卡死，主讲人一句话无缝切备录视频，并完成 4 轮 Answer-First 犀利 Q&A。
+
+#### 5 分钟路演逐字稿（含现场翻车救场）
+
+```text
+[00:00-00:30 | Hook]
+"Good morning. Whenever checkout p99 spikes across 14 services, on-call spends
+45 minutes correlating logs and CPU graphs to find the slow function. Today I'll
+show TraceLens — a zero-code eBPF profiler that pins down the slow function and
+kernel wait queue in under 90 seconds."
+
+[00:30-01:30 | Core Mechanism]
+"One slide: TraceLens attaches eBPF uprobes and kprobes at socket and RPC
+boundaries, streams stack histograms via a lock-free ring buffer, and correlates
+them with p99 spikes. Our trade-off: 99 Hz sampling trades per-request detail
+for zero code changes and under 1.5% CPU overhead."
+
+[01:30-03:30 | Live Demo & Graceful Fallback]
+"Left terminal runs 3,000 RPS staging traffic; right panel shows live flame-diff.
+Watch the red p99 line as I inject a 40 ms disk fsync stall...
+[Spinner hangs 12s -> HTTP 504]
+Aha — live demos always keep us humble. Our staging ingress just timed out; to
+respect everyone's time, let me switch to the unedited backup recording captured
+forty minutes ago on this exact cluster.
+[Cues backup video at exact injection timestamp]
+Two seconds in, p99 jumps from 28 ms to 115 ms. Within ten seconds, TraceLens
+flags `wal_flush` stuck in the kernel block-I/O queue — 81% of tail latency —
+linking straight to the source line with zero pod restarts."
+
+[03:30-04:30 | Impact & CTA]
+"In a two-week 15% prod canary, median triage dropped from 45 minutes to 4
+minutes at 1.2% CPU and zero regressions. We're onboarding three pilot teams
+next month — sandbox link is in chat, ping #tracelens-pilot to try it this week.
+Happy to take your toughest questions."
+```
+
+#### 4 轮高难度犀利 Q&A 实录（Answer-First）
+
+```text
+[Q1 | Memory Overhead]
+Director: "Do eBPF ring buffers and symbol tables double agent memory overhead?"
+Speaker:  "Short answer: no — resident memory stays capped at 48 MB/host, 15%
+  above our metrics agent. Ring buffers are fixed at 8 MB and drop oldest samples
+  under bursts; symbol resolution uses a 16 MB LRU cache with cold frames
+  resolved off-host. I'll drop our 72-hour heap profile in chat right after."
+
+[Q2 | Open-Source Alternatives]
+Staff:    "Why build this instead of adopting OpenTelemetry and Pyroscope?"
+Speaker:  "Short answer: we still use OpenTelemetry for business spans and built
+  this layer for two gaps. First, four legacy C++/Rust gateways can't take SDK
+  upgrades before Q3, whereas TraceLens deploys as a read-only DaemonSet in ten
+  minutes. Second, user-space profilers miss off-CPU kernel waits like fsync,
+  which drove half our Q1 spikes. For CPU-bound instrumented apps, Pyroscope alone
+  is plenty."
+
+[Q3 | 100 Gbps Extreme Edge Workload]
+Infra:    "What happens on a 100 Gbps edge proxy doing 500k small packets/s?"
+Speaker:  "I haven't benchmarked 100 Gbps edge proxies yet, so let me reason from
+  first principles. At ~180 ns per kprobe, hooking every packet at 500k/s burns
+  ~90 ms CPU/s — ~10% of one core. So I'd switch to socket-level events with 1%
+  sampling to stay under 1% CPU. Does that fit your edge traffic?"
+
+[Q4 | Stripped Alpine musl & Linux 5.4]
+Sec Eng:  "Does uprobe attachment break on stripped Alpine musl on Linux 5.4?"
+Speaker:  "Honestly, I don't know offhand — our canary only verified glibc on
+  Linux 5.15+ with BTF. On 5.4 without BTF or symbols, uprobes may fail offset
+  resolution. I'll test a 5.4 Alpine container tomorrow morning and post the
+  compatibility matrix in #tracelens-pilot by 2 PM UTC."
+```
+
+4 轮应答与决策树映射：
+
+| 追问焦点 | 触发路径 | 原文首句 | 稳场效果 |
+| --- | --- | --- | --- |
+| 内存翻倍吗 | 路径一 Answer-First | `Short answer: no — resident memory stays capped at 48 MB/host.` | 5 词打消成本担忧 |
+| 为何不用开源 | 路径一 Answer-First | `We still use OpenTelemetry... built this layer for two gaps:` | 肯定生态并划清补位边界 |
+| 100 Gbps 极限 | 路径二 第一性原理 | `I haven't benchmarked that yet, so let me reason from first principles.` | 现场算清代价并给采样解 |
+| 5.4 内核兼容 | 路径三 坦诚未知 | `Honestly, I don't know offhand — our canary only verified 5.15+.` | 不硬撑，给精确复测时间 |
+
+提前录好同集群备录视频并停在触发帧，遇到超时用一句克制幽默无缝接管，反而让评委直观看到你处理生产突发状况的工程从容。
+
 ## 工程英语落地 Runbook
 
 按顺序执行以下 8 项练习，在两周内将英文面试与技术演示转化为稳定的条件反射：

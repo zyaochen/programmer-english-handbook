@@ -240,6 +240,203 @@ because the WORKER pool / ran OUT of connections.
 
 建立这套声学编解码底座后，耳朵能拆开真实语流、嘴巴能守住可懂度底线，接下来进入 ENG-05 搭建泛听与精听双引擎时，每一次输入才能真正沉淀为可用的语感。
 
+## 深度工程实战 Case Study
+
+真实研发会议里，连读、弱读、口音变体与重音错位往往同时出现。下面四个脱敏【示意】案例，分别给出可直接跟读与对照复盘的工程声学切片。
+
+### Case 1：一段 80 词全英文部署变更发言的完整声学手术刀切片
+
+【示意】线上交易团队应急同步中，发布负责人在 30 秒内交代了灰度切流、延迟飙升、自动回滚与排空实例的全过程。完整 80 词原话（8 句，每句 10 词）如下：
+
+```text
+Quick update on the rollout we started ten minutes ago.
+Right after we rolled out an update, checkout latency jumped.
+We checked it out in staging, and it looked fine.
+In production, a hot path query hit a lock timeout.
+We can't wait for a patch at all right now.
+So we kicked off an automatic rollback to version four.
+Next, we need to drain the bad pods for them.
+Once error rates drop back down, we'll inspect the logs.
+```
+
+按以下标记对 8 句逐一做声学切片：`/` 为意群半拍气口，`//` 为主从停顿，全大写为核重音，`(t)` 为失爆，`-` 为跨词连读，`/ɾ/` 为闪音，`/ə/` 为弱读中央元音。
+
+```text
+[S1] 书面: Quick update on the rollout we started ten minutes ago.
+     切片: Quick UP-date / on the ROLL-out // we started TEN minutes ago.
+     听感: qui-kʌp-deɪ-ɾɒn ðə roʊ-laʊ(t) / we star-ɾɪ(d) TEN mi-nɪt-sə-goʊ
+[S2] 书面: Right after we rolled out an update, checkout latency jumped.
+     切片: Right AF-ter / we rolled out an UP-date, // CHECK-out LA-tency / JUMPED.
+     听感: rai-ɾæf-tər / we roʊl-daʊ-ɾə-nʌp-deɪ(t) // che-kaʊ(t) LEI-ɾən-si / JUMPED
+[S3] 书面: We checked it out in staging, and it looked fine.
+     切片: We checked it OUT / in STA-ging, // and it LOOKED / FINE.
+     听感: we chek-tɪ-ɾaʊ-ɾɪn STA-ging // ə-nɪ(t) loo(kt) / FINE
+[S4] 书面: In production, a hot path query hit a lock timeout.
+     切片: In pro-DUC-tion, // a HOT path QUE-ry / hit a LOCK TIME-out.
+     听感: ɪn prə-DUC-shən // ə ho(t) path QUE-ry / hɪ-ɾə lo(ck) TIME-out
+[S5] 书面: We can't wait for a patch at all right now.
+     切片: We CAN'T wait / for a PATCH / at ALL // right NOW.
+     听感: we KÆN(t) wait / fə-rə PATCH / ə-ɾɔːl // rai(t) NOW
+[S6] 书面: So we kicked off an automatic rollback to version four.
+     切片: So we kicked OFF / an auto-MA-tic ROLL-back // to VER-sion FOUR.
+     听感: so we kik-tɒ-fə-nɔː-ɾə-mæ-ɾɪ(k) ROLL-bæ(k) // tə VER-shən FOUR
+[S7] 书面: Next, we need to drain the bad pods for them.
+     切片: NEXT, // we need to DRAIN / the BAD pods / for them.
+     听感: neks(t) // we nee(d) tə DRAIN / ðə ba(d) pods / fə-rəm
+[S8] 书面: Once error rates drop back down, we'll inspect the logs.
+     切片: Once ER-ror rates / drop back DOWN, // we'll in-SPECT / the LOGS.
+     听感: wʌn-se-rər rates / dro(p) bæ(k) DOWN // wɪl ɪn-SPEK(t) / ðə LOGS
+```
+
+下表汇总这 8 句中最高频的 8 组声学压缩切片与听辨锚点：
+
+| 句号 | 书面短语 | 压缩机制 | 听感拼写 | 误听陷阱与解码锚点 |
+| --- | --- | --- | --- | --- |
+| S1 | `update on` / `minutes ago` | 闪音 + 辅元连读 | `ʌp-deɪ-ɾɒn` / `mi-nɪt-sə-goʊ` | 易把 `minutes ago` 听成生词；元音前多出 `/s/` 或 `/ɾ/` 先往前词拆回 |
+| S2 | `rolled out an update` | 四词连读 + `/ə/` | `roʊl-daʊ-ɾə-nʌp-deɪ(t)` | 只听见 `update`；抓 `ROLL` 与 `UP` 两峰，中间 `daʊ-ɾə-n` 整块记忆 |
+| S3 | `checked it out in` | 辅元连读 + 双闪音 | `chek-tɪ-ɾaʊ-ɾɪn` | 漏听过去式；`checked` 尾 `/t/` 粘给 `it` 成轻脆 `tɪ` 即确认过去时 |
+| S4 | `hot path` / `lock timeout` | 失去爆破 | `ho(t) path` / `lo(ck) TIME-out` | 易混 `lock/log`；只成阻不放气，清辅音 `/k/` 前元音比 `/ɡ/` 更短 |
+| S5 | `can't wait` / `at all` | 失爆 + 强弱重音 + 闪音 | `KÆN(t) wait` / `ə-ɾɔːl` | 靠尾 `/t/` 判否定必翻车；只要该位元音 `/æ/` 饱满重读即定性否定 |
+| S6 | `kicked off an automatic` | 连读 + 词内双闪音 | `kik-tɒ-fə-nɔː-ɾə-mæ-ɾɪ(k)` | 五词粘连似生词；先锚定短语 `kick off`，`-ic` 词主重音必落 `MA` |
+| S7 | `need to` / `for them` | 同化省略 + 弱读吞音 | `nee(d) tə` / `fə-rəm` | 漏掉对象 `them`；常速下 `for them` 几乎固定读 `fə-rəm`，直接入库 |
+| S8 | `drop back down` / `inspect the` | 连续失去爆破 | `dro(p) bæ(k) DOWN` / `ɪn-SPEK(t) ðə` | 自己说易补元音成 `drop-uh`；闭唇阻断后直接切下一音，能量留给句尾 |
+
+练法：每句循环 5 遍，前两遍对照“听感”行对齐音团，后三遍盲听并只抓大写核重音复述动作。
+
+### Case 2：与高速印度籍架构师的 10 轮排障通话——听清三大固定音变后的“开窍”实录
+
+【示意】结算网关 P99 延迟从 120 ms 飙至 3.8 s，工程师 B 与班加罗尔的印度籍架构师 A 连线 10 轮排查微服务超时与数据库锁争用。前两轮因对方接近 185 词每分钟且节拍平铺，B 明显吃力；第 3 轮起启用四条印式锚点——卷舌 `/ʈ, ɖ/`（标为 `ṭ / ḍ`）、`v/w` 合并为近音 `/ʋ/`、偏音节计时无弱读、以及 `actually / basically / only` 句尾平叙微上扬 `↗`——听懂率瞬间跃升。
+
+```text
+Turn 1 [A]: "Actually we are seeing timeout spikes on the write service only↗.
+             Can you verify the version we pushed today?"
+  听感与锚点: ṭime-ouṭ / ʋrite ser-ʋice / ʋe-ri-fy ʋer-sion；only↗ 意为“仅写路径超时”，非反问。
+Turn 2 [B]: "Yes, we pushed version four point two twenty minutes ago.
+             Read latency is normal; only write requests are timing out."
+  协作动作: 复述“读正常、写超时”，快速验证解码未偏。
+Turn 3 [A]: "Basically I checked the thread dumps, and worker threads are stuck
+             waiting for a database lock actually↗."
+  听感与锚点: ṭhreaḍ（齿音 /t̪ʰ/ 听感近 tread）、ʋor-ker ʋai-ṭing、ḍa-ṭa-base；for/a 全元音等拍推进。
+Turn 4 [B]: "Got it, worker threads are blocked on DB locks.
+             Are we seeing deadlocks in the error log, or lock wait timeouts?"
+  协作动作: 用封闭二选一问题引导短答，主动压低单轮信息密度。
+Turn 5 [A]: "Not deadlocks as such, it is row-level lock contention on the ledger table only↗.
+             One batch job is holding the transaction open for thirty seconds."
+  听感与锚点: row-le-ʋel / con-ṭen-ṭion / ṭran-sac-ṭion / ṭhir-ṭy；not ... as such 表“严格来说不是”。
+Turn 6 [B]: "Checking the slow query log now.
+             Do you mean the reconciliation batch job running every five minutes?"
+  协作动作: 把抽象描述锚定到具体任务名，防止张冠李戴。
+Turn 7 [A]: "Correct, that very job. In the new version, someone removed the composite
+             index, so it is doing a full table scan basically↗."
+  听感与锚点: ʋe-ry / re-mo-ʋeḍ / com-po-siṭe in-ḍex / ṭa-ble；that very job 意为“正是这个任务”。
+Turn 8 [B]: "That explains it. While the scan holds gap locks, checkout retries
+             pile up and exhaust the connection pool."
+  协作动作: 补齐“缺索引 → 扫表锁行 → 重试打满连接池”因果链并回传确认。
+Turn 9 [A]: "Exactly. Pause the batch worker first, then we will revert the migration
+             and add the index back with online DDL only↗."
+  听感与锚点: ʋe ʋill re-ʋer-ṭ 连续三个 /ʋ/ 紧密相连；句尾 only↗ 强调硬约束“必须走 online DDL”。
+Turn 10 [B]: "Clear. Pausing the batch worker now, and I will post the rollback steps
+             and DDL script in the incident channel for your sign-off."
+  协作动作: 多口音排障收尾必落书面频道，用文字完成最终零误差闭环。
+```
+
+这 10 轮实现“开窍”的关键，是把陌生听感折叠进 4 条固定反向映射：
+
+| 印式声学特征 | 真实听感示例 | 常见误判 | 快速适配锚点 |
+| --- | --- | --- | --- |
+| 卷舌 `/ʈ, ɖ/` 替 `/t, d/` | `ṭime-ouṭ`、`ḍa-ṭa-base`、`con-ṭen-ṭion` | 觉得音色发硬、切不开词边界 | 卷舌爆破一律映射回标准 `t/d`；`th` 听成 `tread` 时优先还原 `thread` |
+| `v / w` 合并为 `/ʋ/` | `ʋrite`、`ser-ʋice`、`ʋer-sion`、`re-ʋer-ṭ` | 误听成 `werify`、`vork` | 听到 `/ʋ/` 同时激活 `v/w` 双候选，靠工程搭配瞬间消歧 |
+| 等节拍、虚词不弱读 | `for a ḍa-ṭa-base` 等宽快推 | 缺少美式重音峰，听着像匀速机关枪 | 放弃等重音拉长信号，直接盯紧动词和核心名词主干 |
+| `actually / basically / only` + 尾调 `↗` | `write service only↗`、`lock actually↗` | 误判成反问、质疑或催促 | `actually / basically` 视为零语义垫词，`only↗` 解码为范围或约束强调 |
+
+### Case 3：因重音错位与最小对立对撞车引发的 3 起真实感会议乌龙现场复盘
+
+【示意】高压技术会议中，听者工作记忆已满载架构与指标，单音素撞车或主重音跑偏会直接触发词典检索失败。以下三起脱敏微对话复盘了最典型的碰撞现场与当场纠偏脚本。
+
+#### 乌龙 1：`cache` 听成 `catch`——把缓存方案谈成异常捕获
+
+```text
+Eng A:  "To reduce downstream load, we should catch [/kætʃ/] the response for thirty seconds."
+Lead B: "Wait, catch it for thirty seconds? Holding the HTTP socket open inside a try-catch?"
+Eng A:  "No, we don't hold the socket. We just catch [/kætʃ/] the result in Redis."
+Lead B: "Catch exceptions and log them to Redis?"
+Eng A:  "Sorry, unclear pronunciation — C-A-C-H-E, like 'cash' [/kæʃ/]. Store it in Redis with a 30s TTL."
+Lead B: "Aha, CACHE [/kæʃ/] it in Redis. Got it."
+```
+
+碰撞复盘：后端语境里 `catch`（捕获异常）与 `cache`（缓存）频率相当，上下文无法自动消歧；把摩擦音 `/ʃ/` 读成破擦音 `/tʃ/` 会让对方一路沿异常处理方向推导。
+当场纠偏脚本：`"Sorry, I mean C-A-C-H-E, pronounced like 'cash', as in storing the payload in Redis with a TTL."`
+
+#### 乌龙 2：`live` 读成 `leave`——把灰度在线说成弃管不动
+
+```text
+SRE C:  "After tonight's 5% canary rollout, what is the plan before the weekend?"
+Eng D:  "We will keep the canary leave [/liːv/] until Friday, and if the worker full [/fuːl/]
+         looks stable, we scale to fifty percent."
+SRE C:  "Hold on — leave the canary unmonitored until Friday? And is the worker pool full?"
+Eng D:  "No, we monitor it closely. I meant L-I-V-E, serving live [/laɪv/] traffic,
+         and the worker P-O-O-L stays healthy with plenty of headroom."
+SRE C:  "Got it: keep the canary LIVE [/laɪv/], and watch worker POOL [/puːl/] headroom."
+```
+
+碰撞复盘：`live` 作“线上流量”形容词读 `/laɪv/`、作动词读 `/lɪv/`，一旦拉长读成 `leave`（`/liːv/`），运维语义直接从“持续承接线上流量”反转成“放着不管”；叠加 `pool/full` 混读，更让 SRE 误判容量告急。
+当场纠偏脚本：`"Let me clarify — L-I-V-E, 'live' as in actively serving production traffic, not 'leave' it alone, and P-O-O-L for the worker pool."`
+
+#### 乌龙 3：`develop / architecture / deterministic` 连续重音跑偏——对方听懵 10 秒
+
+```text
+Eng E:  "Next quarter we will DE-ve-lop a new ar-CHI-tec-ture to guarantee
+         de-TER-mi-nis-tic scheduling across regions."
+        (会议室静默约 10 秒，主审架构师皱眉确认音频)
+Arch F: "Sorry, E, I think the audio clipped — I lost you on the last three words.
+         Could you spell the word right before 'scheduling'?"
+Eng E:  "Sure, let me slow down: de-VEL-op — D-E-V-E-L-O-P — a new AR-ki-tek-cher,
+         and de-ter-mi-NIS-tic, meaning identical inputs always give identical placement."
+Arch F: "Oh, a deterministic scheduler architecture. Crystal clear, please continue."
+```
+
+碰撞复盘：英语大脑检索多音节词先按重音轮廓分桶。把 `AR-ki-tek-cher` 念成 `ar-CHI-tec-ture`（且 `ch` 念 `/tʃ/`），又连带把 `develop` 与 `deterministic` 的主重音全部前移，等于连续算错三次哈希桶，对方只能误以为音频丢包。
+当场纠偏脚本：被打断时切忌原速重念，立刻放慢 30%、拉高主重音并在聊天框同步敲字——`"Good catch, let me slow down: de-VEL-op / AR-ki-tek-cher / de-ter-mi-NIS-tic. I also dropped all three terms in the chat."`
+
+### Case 4：第 1 天 vs 第 14 天 90 秒基准录音的完整对比复盘实录
+
+【示意】下面用一位 6 年经验后端工程师的两周实操记录，验证第 4 节闭环的真实产出。基准脚本为一份 130 词标准工程师技术自述稿（留足意群气口约 80–90 秒，适用于跨组同步或技术面试开场）：
+
+```text
+Hi, I am a backend engineer working on distributed storage and payment workflows.
+Over the past three years, I helped develop the core architecture for our real-time
+telemetry pipeline. Previously, our service suffered from unpredictable latency spikes
+whenever traffic hit peak load. After checking the log files and thread dumps, we found
+that a shared connection pool was full, which caused a subtle lock conflict on the live
+write path. To fix it, I led a team of four engineers to move heavy writes to an
+asynchronous queue and ship a deterministic retry strategy. We can now verify every new
+version through automated load tests before each production release. As a result, our
+p99 latency dropped by forty percent, and weekend on-call alerts fell by more than half
+across regions.
+```
+
+第 1 天录音 `day01-intro` 经 ELSA Speak 诊断[[5]](https://elsaspeak.com/)与盲听回放，问题高度集中在 6 处典型中式发音瓶颈：
+
+1. **长短元音混淆**：`peak` 与 `ship` 时长无差；`pool was full` 嘴型松紧未拉开；`live` 误读成 `leave`。
+2. **词尾辅音吞音与拖尾补元音**：`log` 与 `lock` 区分模糊，且在 `hit peak load` 后习惯补加 `-uh` 拖尾元音。
+3. **全句平调无核重音**：收尾指标句音高拉平，`forty percent` 与 `more than half` 毫无听觉突出感。
+4. **虚词全重读**：`for our`、`of four`、`to an`、`we can` 全部按词典强读念满，整段像等宽报数。
+5. **高危多音节重音跑偏**：`develop`、`architecture`、`telemetry`、`asynchronous`、`deterministic` 五个长词全部重音错位或摊平。
+6. **`/θ, v/` 替代与长句无气口**：`thread` 偏 `sread`、`version` 偏 `wersion`；第 4 句 28 词一口气念完导致末尾气竭。
+
+两周定向校准按“每周只攻 3 项、每日 12 分钟”推进：第 1 周用 YouGlish 集中跟读 5 个多音节长词与 `pool/full`、`live/leave`[[4]](https://youglish.com/)，并在稿面划出 18 处 `/` 气口与核重音大写；第 2 周转攻 `for our / of four / to an / we can` 弱读音团、词尾失爆收口与镜前 `/θ, v/` 口型，并用 Cambridge Dictionary 每日抽查 2 个最卡顿的词[[6]](https://dictionary.cambridge.org/)。第 14 天复录 `day14-intro` 后的 AB 对比复盘如下：
+
+| 瓶颈项 | 第 1 天典型失真样本 | 两周 ELSA + YouGlish 纠偏动作 | 第 14 天复录听感变化 | 验收结论（示意） |
+| --- | --- | --- | --- | --- |
+| 长短元音混淆 | `pool was full` 混同；`live` 念 `leave` | YouGlish 对比 `pool/full`、`peak/ship`；拉开嘴角松紧 | `pool` 收紧拉长、`full` 短促；`live` 稳读 `/laɪv/` | 达标（元音项 61% → 83%） |
+| 词尾辅音与拖尾 | `hit-uh peak-uh`；`log/lock` 含糊 | 练成阻不除阻；拉长浊音 `/ɡ/` 前元音，清音 `/k/` 干脆截断 | 拖尾 `-uh` 消除约九成；`log/lock` 边界清楚 | 达标（尾辅音 58% → 80%） |
+| 平调无核重音 | 指标句直线平推，核心数字不显眼 | 划 `/` 气口，核重音主动抬高半阶并略放慢 | `FORTY percent` 与 `MORE than HALF` 波峰清晰 | 达标（语调项 54% → 79%） |
+| 虚词全重读 | `for/of/to/can` 全按强读念满 | 按弱读音团 `fə-raʊər / tə-wən / we kən` 整体跟读 | 虚词退入谷底，实词自动凸显，句拍自然 | 基本达标（紧张时偶回弹，下月保持） |
+| 多音节重音跑偏 | 5 个高频术语主重音全偏或平摊 | Cambridge 核音，捆绑 `-ic / -metry` 规则连跟 5 天 | `de-VEL-op / AR-ki-tek-cher / te-LEM-e-try` 等 5 词全中 | 达标（重音项 64% → 88%） |
+| `/θ, v/` 与换气 | `thread` 偏 `sread`、`version` 偏 `wersion`；28 词喘气 | 镜前固化咬舌/咬唇动作；强制每 4–5 词在 `/` 换气 | `/v/` 稳定可辨；`/θ/` 中速稳定、极快偶回弹；长句从容 | 达标（综合可懂度 62% → 82%） |
+
+总投入不足 3 小时，收益集中在最关键的一跃：把输出从“同事需要分心猜词”推过“一次听懂、专注讨论技术方案”的工程及格线。第 14 天收尾后，只需把尚未完全固化的高速 `/θ/` 回弹与虚词紧张强读带入下一轮两周微循环即可。
+
 ## 工程英语落地 Runbook
 
 - [ ] **录制第 0 天基线音频**：用手机备忘录读完 4.1 节的 90 秒工程脚本，存为 `day00-baseline` 留作两周对照。

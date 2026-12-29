@@ -11,8 +11,8 @@
     "程序员工程读写实战",
     "口语输出与长效进化"
   ],
-  "min_chars": 10000,
-  "max_chars": 32000,
+  "min_chars": 18000,
+  "max_chars": 45000,
   "min_figs": 5,
   "min_refs": 8,
   "min_runbook_items": 6,

@@ -225,6 +225,175 @@ Michael Long 的互动假说指出，真实双向交流中的“沟通受阻”�
 
 ---
 
+## 深度工程实战 Case Study
+
+下面给出 4 组脱敏重构的工程实战样本（【示意】据真实研发场景抽象编写），把选材调参、意义协商、B1 化石化手术与四维自测落到可对照操作的逐句文本上。
+
+### Case 1：选错输入难度的血泪对照——硬啃超纲技术长播客（$`i+5`$）vs 切回 $`i+1`$ 黄金语料的三周听感实录
+
+【示意】一名读 B2.1、听 B1 的存储工程师起初迷信原速圆桌（185 WPM）。以下 180 词原版播客转录稿（LSM-Tree 写放大与 Compaction 风暴）对照 $`i+5`$ 过载与 $`i+1`$ 黄金带宽的解码反差。
+
+**180 词原版播客转录稿**
+
+```text
+[S1] So when we rolled out the new ingestion pipeline on top of our LSM-backed storage engine, everything looked rock-solid in staging, right?
+[S2] Then Monday morning peak traffic hit, and our p99 write latency just fell off a cliff.
+[S3] At first, everybody blamed a noisy neighbor saturating the shared NVMe bandwidth, because the disk utilization chart was pegged at ninety-five percent.
+[S4] Turns out, it was a classic compaction storm triggered by a bursty backfill workload, where memtables flushed way faster than background threads could merge L0 SSTables down to L1.
+[S5] Once the L0 file count crossed the soft threshold, the engine kicked in write stalls to apply backpressure, which rippled all the way upstream and blew past the client timeout budget.
+[S6] What actually saved us wasn't throwing more raw IOPS at the cluster—it was decoupling compaction pacing from foreground traffic and smoothing out the flush bursts with a token bucket.
+[S7] After that small tweak, write amplification dropped by roughly a third, and our steady-state tail latency finally flattened out even during peak backfill windows.
+```
+
+**对照组 A：$`i+5`$ 原速盲听残片（58 秒内 3 次溢出，有效解码 < 35%）**
+
+```text
+[S1] ...[row doubt?] new [in-gesture?] pipeline... LSM storage... staging.
+[S2] Monday morning... p99 latency... [fellow cliff?] (断线 1：猜词撞掉下句主语)
+[S3] ...[noisy neighbor?]... NVMe... disk chart [packed?] 95%.
+[S4] ...compaction [store?]... [bursty?]... memtables [flashed?]... L0 to L1. (断线 2)
+[S5] ...threshold... [kick team?]... [right store?]... [ripped away?]... [blue pass?] timeout... (断线 3)
+[S6-S7] ...IOPS... compaction [passing?]... token bucket... write amplification dropped a third... backfill.
+```
+
+**对照组 B：切回 $`i+1`$（90 秒流程图预加载 + 135 WPM 清晰单人讲解）逐句标注与词汇推理表**
+
+| 句号 | 75% 已知骨架锚点 | 25% 陌生表达与即时推断 | 精确含义与复用 |
+| --- | --- | --- | --- |
+| [S1] | pipeline on LSM storage, staging | `rolled out`（上线）/ `ingestion`（写入）/ `rock-solid`（稳健） | 灰度上线、摄取；`roll out a pipeline` |
+| [S2] | Monday peak, p99 write latency | `hit`（高峰到来）/ `fell off a cliff`（断崖恶化） | 指标骤降；`hit rate fell off a cliff` |
+| [S3] | blamed ... NVMe, disk chart 95% | `noisy neighbor`（抢资源租户）/ `pegged at`（顶死在） | 长期钉在高位；`CPU pegged at 95%` |
+| [S4] | compaction, backfill, flushed faster | `Turns out`（结果）/ `compaction storm`（雪崩）/ `bursty`（突发） | 突发回填引发压缩风暴；`bursty traffic` |
+| [S5] | threshold, backpressure, upstream timeout | `kicked in`（触发）/ `write stalls`（写停顿）/ `rippled`（传导）/ `blew past`（超预算） | 触发背压传导致超时；`blew past SLA` |
+| [S6-S7] | decoupling compaction, token bucket, latency | `pacing`（节拍）/ `smoothing out`（削峰）/ `tweak`（微调）/ `flattened out`（趋稳） | 令牌桶削峰后尾延迟收平；`smooth out bursts` |
+
+- **三周听感实录**：W1 硬啃 $`i+5`$ 圆桌（40 分钟/天），盲听均断线 5 次、畏难骤升，零新词转化；W2 切回 $`i+1`$ 窄主题 + 90 秒预加载（25 分钟/天），理解度稳在 75%–80%、断线 ≤ 1 次，单周沉淀 14 条搭配；W3 回听原速圆桌，已内化词块自动勾住连读，断线降至 1 次、细节复述升至 72%。
+
+---
+
+### Case 2：一次真实意义协商（Interaction Hypothesis）如何修补 5 个工程表达盲区
+
+【示意】读 B2.1、口语 B1.2 的后端工程师（Eng）与语伴/AI 教练（Coach）围绕“MySQL 主从复制延迟与读写分离”展开 12 轮对练，约定“延时纠错”：遇卡壳立即启动意义协商。
+
+**12 轮技术对话全记录（5 处卡壳 → 澄清重述 → 当场复用闭环）**
+
+```text
+Turn 1 [Eng]: We split MySQL reads and writes to cut primary CPU, but after saving settings users refresh and see old data. [卡壳 1] What's the term for reading old data right after a write?
+Turn 2 [Coach] (重述 1): That's a stale read—breaking read-your-writes consistency. Constant or periodic?
+Turn 3 [Eng] (复用 1 + 卡壳 2): Right, stale reads breaking read-your-writes consistency. During batch backfills the follower thread gets busy and [卡壳 2] delay grows bigger and can't follow primary.
+Turn 4 [Coach] (重述 2): So the replica falls behind and replication lag spikes—applier bottleneck?
+Turn 5 [Eng] (复用 2 + 卡壳 3): Yes, the replica falls behind and replication lag spikes to 5s. For profile updates we force reads onto primary. [卡壳 3] What's the natural verb for forcing specific reads there?
+Turn 6 [Coach] (重述 3): Say "pin critical reads to the primary" with a short session stickiness window.
+Turn 7 [Eng] (复用 3 + 卡壳 4): Got it—pin critical reads to the primary with a 5s stickiness window. If lag passes 2s, our proxy [卡壳 4] kicks that node out of the read list. Too casual?
+Turn 8 [Coach] (重述 4): In reviews, "evict a lagging replica from the read pool" or "drain traffic until it catches up" sounds cleaner.
+Turn 9 [Eng] (复用 4 + 卡壳 5): Nice—evict any lagging replica from the read pool and drain traffic until it catches up. Splitting saved CPU [卡壳 5] but pushed consistency headaches into app code. Better phrasing?
+Turn 10 [Coach] (重述 5): "Read/write splitting offloads primary CPU, but shifts the consistency burden onto the application layer."
+Turn 11 [Eng] (复用 5): That nails it—offloads primary CPU, but shifts the consistency burden onto the application layer.
+Turn 12 [Coach] (延时复盘): Solid flow. Save 5 upgrades: stale read / read-your-writes consistency, falling behind / lag spikes, pin reads, evict / drain traffic, shift the consistency burden.
+```
+
+**5 条可直接导入间隔重复的闪卡模板**
+
+| # | 闪卡正面（触发场景） | 闪卡背面（原生词块 + 复用原句） |
+| --- | --- | --- |
+| 1 | 写后刷新读旧值破坏何种一致性？ | `stale read / read-your-writes consistency` — We hit stale reads on profile updates. |
+| 2 | 批量回填致从库掉队、延迟飙升？ | `falls behind / replication lag spikes` — During backfills, the replica falls behind and lag spikes to 5s. |
+| 3 | 粘滞窗口把关键读固定到主库？ | `pin critical reads / stickiness window` — We pin critical reads to the primary with a 5s window. |
+| 4 | 代理层摘除落后从库并排空流量？ | `evict from the read pool / drain traffic` — The proxy evicts lagging replicas and drains traffic until caught up. |
+| 5 | 读写分离：减负主库、转嫁一致性？ | `offload primary CPU / shift consistency burden` — It offloads primary CPU, shifting the consistency burden to app code. |
+
+---
+
+### Case 3：B1 化石化“凑合能懂”标本手术——把一段十年未变的典型中式英语站会录音逐句改造成 B2.2 地道表达
+
+【示意】多年参会不冷场但缺乏纠偏的后端开发者，站会长期固化在 B1。以下 200 词录音逐字稿演示逐句改造。
+
+**B1 化石化站会录音逐字稿（200 词）**
+
+```text
+[S1] Yesterday I mainly do the fix for the payment gateway timeout bug, because last week many user complain the checkout page is very slow.
+[S2] After check the log, I find the reason is our service always open too many connection to Redis, and it don't release them when timeout happen.
+[S3] So yesterday afternoon I write a patch to change the connection pool size and add a retry logic, also I test it in staging environment.
+[S4] Now the PR is already submit, I hope someone can help me look at it today, because we need make it online before Friday.
+[S5] For today's plan, I will continue do the canary release for the order service, maybe first open 10 percent traffic to see if have any error.
+[S6] Actually there is one block for me: the auth team haven't give me the new token schema yet, so I cannot finish the integration test.
+[S7] Yesterday I already send message to Alex, he say he will reply me before today noon, I will push him again after standup.
+[S8] According to my opinion, if the schema don't ready by tomorrow, maybe we should delay the release to next sprint, that's all from my side.
+```
+
+**B2.2 自然流利改写版（保留全部事实，直接跟读替换）**
+
+```text
+[S1] Yesterday I worked on fixing the payment gateway timeout bug, since users reported slow checkout responses last week.
+[S2] Checking the logs, I found our service was leaking Redis connections—opening new ones without releasing them on timeout.
+[S3] Yesterday afternoon I patched it to tune the pool size and add retry logic, and verified it in staging.
+[S4] The PR is up for review—could someone take a look today? We aim to ship before Friday.
+[S5] Today I'll continue rolling out the order canary, routing 10 percent of traffic first to watch for errors.
+[S6] One blocker on my end: the auth team hasn't shared the token schema yet, holding up integration tests.
+[S7] I pinged Alex yesterday; he said he'd get back to me by noon today, so I'll follow up after standup.
+[S8] From my perspective, if the schema isn't ready tomorrow, we should push the release to next sprint. That's all from me.
+```
+
+**逐句 Diff 解剖表（母语负迁移 / 冠词介词 / 时态 / 动词单一）**
+
+| 句号 | 化石病灶 | B2.2 替换与复用词块 |
+| --- | --- | --- |
+| [S1] | 时态错（`do`/`complain`）；漏复数（`user`）；弱动词 | `worked on fixing` / `reported slow responses` |
+| [S2] | 漏 `-ing`（`After check`）；直译 `open`；主谓错（`it don't`） | `Checking the logs` / `leaking Redis connections` |
+| [S3] | 缺过去时（`write`/`test`）；误加 `a`（`a retry logic`）；漏 `the` | `patched it` / `tune the pool size` / `verified in staging` |
+| [S4] | 被动残缺（`is submit`）；漏 `to`；直译 `make it online` | `up for review` / `take a look` / `ship before Friday` |
+| [S5] | `continue do` 错；直译 `open traffic`；缺主语（`if have`） | `rolling out the canary` / `routing 10% of traffic` |
+| [S6] | 冗余 `Actually`；`one block` 词性错；`haven't give` 错 | `blocker on my end` / `hasn't shared` / `holding up tests` |
+| [S7] | `reply me` 漏 `to`；`today noon` 语序错；`push him` 冒犯 | `pinged` / `get back to me by noon today` / `follow up` |
+| [S8] | 套话 `According to my opinion`；`don't ready`；动词单一 | `From my perspective` / `isn't ready` / `push the release` |
+
+手术切忌一次改 20 处导致监控器卡死：W1 只盯过去时落地，W2 专替 4 个直译词（`ship` / `route` / `get back to me` / `follow up`），W3 清掉无主语从句与口头禅，每周 3 分钟录音 Diff 即可跳出 B1。
+
+---
+
+### Case 4：三位不同水位工程师的 10 分钟 CEFR 四维自测真实答卷与定级处方
+
+【示意】三位工程师零辅助完成 10 分钟自测的真实风格样本、判据与前 6 周带宽配比处方。
+
+#### 样本 A：A2+/B1.1 嵌入式工程师（准备跨国硬件联调）
+
+```text
+[口语·52s 词穷] Last week our sensor board have a problem. When temperature high, I2C bus stop work. I check signal, voltage drop fast. I change resistor 4.7k to 2.2k, then no error. That's all.
+[写作·41 词] Hi Tom, I test new firmware today, BLE pairing always fail on board v2. I check clock and power pin, both normal. Could you check antenna layout tomorrow? We need finish test Friday. Thanks.
+```
+
+- **判据**：`听 A2+ / 说 A2+ / 读 B1.2 / 写 B1.1`。读 Datasheet 撑起阅读；写作要点全但形态错多；盲听仅抓器件词、口语 52 秒卡断（A2+）。按短板 A2+ 降档，70% 输入绑定音义，30% 输出套三句骨架（`Symptom → Root cause → Next step`）把连说拉满 75 秒。
+
+#### 样本 B：B1.2 读强口弱后端工程师（锯齿形偏科，开会卡壳）
+
+```text
+[口语·90s 翻译腔重] Recently we meet a latency spike in search service. First we think database index has problem, we check slow log, all SQL fast. Later we find GC pause is 800ms because service allocate too many objects parsing JSON. We change parser and reuse buffer, p99 drop from 1.2s to 180ms.
+[写作·54 词] Hi Sarah, billing integration is blocked because staging API returns 403 for our token. I verified two things: token is not expired, and it works in dev. Could you confirm whether our client ID is in the staging allowlist before tomorrow's sync? That would unblock end-to-end testing. Thanks.
+```
+
+- **判据**：`听 B1.1 / 说 B1.1 / 读 B2.1 / 写 B1.2`。速读 RFC 达 B2.1；写作清晰带轻微中式缓冲（B1.2）；口语过去时大面积丢失且直译密集，盲听常速懂约 55%（听口 B1.1）。阅读靠日常维持，每日 35 分钟 50% 输入 : 50% 输出全押听口联动与录音 Diff。
+
+#### 样本 C：B2.1 全栈工程师（冲刺海外资深架构师面试）
+
+```text
+[口语·90s 流畅但控场词块偏薄] Our main challenge is migrating a monolithic checkout flow to event-driven microservices with zero downtime while keeping multi-region inventory accurate. Two-phase commit gives strong consistency but hurts availability and cross-region latency, so we adopted saga with idempotent consumers for safe retry and compensation. Tracing took extra work, yet resilience improved under spikes.
+[写作·63 词] Hi Marcus, webhook integration is blocked as staging callbacks time out after 5s. I've ruled out two causes: our worker pool has ample headroom, and probes to other external endpoints succeed under 200ms. Could you confirm whether staging egress rules permit traffic to our callback domain by tomorrow morning so we can wrap up retry verification before code freeze?
+```
+
+- **判据**：`听 B2.1 / 说 B2.1 / 读 B2.2 / 写 B2.1`。架构播客懂 75%–80%，快语速质疑偶漏前提；写作凝练近 B2.2；口语稳健但高压追问缺精确反驳与权衡词块（B2.1）。配比反转至 35% 输入 : 65% 输出，升档精听 B2.2/C1 辩论，主攻三层边界追问模拟与 ADR 原版 Diff。
+
+**三位工程师前 6 周输入输出带宽配比总表**
+
+| 画像 | 四维基线 | 核心瓶颈 | 每日时长与配比 | $`i+1`$ 主力语料 | 核心动作 | 第 6 周验收线 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 样本 A（嵌入式） | 听 A2+ / 说 A2+ / 读 B1.2 / 写 B1.1 | 听口断层、音义未绑 | 30 分钟（70% 输 : 30% 出） | A2+–B1.1（110–120 WPM 讲解） | 影子跟读 + 三句骨架录音 | 断线 ≤ 2 次；连说 75 秒进 B1.1 |
+| 样本 B（后端） | 听 B1.1 / 说 B1.1 / 读 B2.1 / 写 B1.2 | 读强听弱、翻译腔 | 35 分钟（50% 输 : 50% 出） | B1+–B2.1 窄主题后端演讲 | 延时纠错对练 + 录音 Diff | 过去时 > 85%；听口稳进 B2.1 |
+| 样本 C（全栈） | 听 B2.1 / 说 B2.1 / 读 B2.2 / 写 B2.1 | 追问控场与权衡词薄 | 40 分钟（35% 输 : 65% 出） | B2.2–C1 架构辩论与演讲 | 三层追问模拟 + ADR Diff | 即兴拆 3 轮质疑，站稳 B2.2 |
+
+四组样本共指一条规律：10 分钟基线锁短板，$`i+1`$ 稳信噪比，意义协商打补丁，每周录音 Diff 防化石化——参数落准，增长即为可观测曲线。
+
+---
+
 ## 工程英语落地 Runbook
 
 - [ ] **完成首次 10 分钟四维基线自测**：在零字幕、零词典、零翻译插件条件下完成听、说、读、写四项实测，把形如 `听 B1 / 说 A2+ / 读 B2.1 / 写 B1+` 的基线结果与 90 秒原始录音一起归档。

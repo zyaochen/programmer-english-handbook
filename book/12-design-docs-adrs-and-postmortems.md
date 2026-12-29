@@ -195,6 +195,301 @@ $$
 3. **默认主动语态，精准短句**：遵循 Google Technical Writing 原则让动作执行者作主语[[1]](https://developers.google.com/tech-writing)，把 `A timeout error will be returned by the gateway if the response is not received within 50 ms.` 压成 `The gateway returns HTTP 504 if upstream exceeds 50 ms.`。仅在无指责复盘去人化场景下有意保留被动语态。
 4. **对照表优先 + 机器校对收尾**：多方案权衡、状态迁移与整改清单优先做成表格或带标签列表。定稿前可用 Grammarly[[10]](https://www.grammarly.com/) 快速扫描冗长从句、意外被动语态与冠词疏漏，重在消除阅读噪音而非堆砌生僻大词，让评审者把全部精力留给你的架构判断。
 
+## 深度工程实战 Case Study
+
+真实跨国研发里，工程师常卡在“懂规则、落笔仍跑偏”：复盘写成人名追责，RFC 评审陷入辩解，推翻旧方案含糊其辞，或把中文值班群流水直翻给海外高管。下面四个脱敏实战案例覆盖四类高频交付场景，均给出可照搬的英文成稿与改造解剖。
+
+### Case 1：一份被评审打回的“追责式故障复盘”完整手术
+
+欧洲区促销券服务出现 22 分钟 HTTP 429 抖动后，值班开发交了下面这份约 220 词的英文复盘初稿，因人名追责、模糊时间与口号整改被直接打回。
+
+#### 翻车初稿（约 220 词【示意】）
+
+```markdown
+# Incident Report: Coupon Service Outage
+
+Around 9 AM local time on April 18, we had a terrible outage in the Europe region. Dave
+carelessly pushed a broken rate-limit config file to production without paying enough
+attention. Because he forgot to check the staging environment first, the coupon API
+completely broke and rejected tons of customer orders for quite a while. It created a
+huge mess for customer support and frustrated many angry buyers across several countries.
+
+This outage was obviously caused by human error. Dave edited the YAML file manually and
+left out a required field, which made the service drop traffic right away. Shortly after,
+alerts started firing, but Sarah took way too long to notice them because she was busy
+in another meeting. A while later, someone from support pinged our chat channel and
+finally woke the team up. After scrambling around for a bit, we rolled back the bad file
+and permanently fixed the issue around 9:36 AM.
+
+To make sure this never happens again, everyone on the team needs to be more careful when
+touching production configs. Developers must double-check their YAML changes and remember
+to test in staging before merging. Also, on-call engineers should pay closer attention to
+alerts during business hours and respond faster next time.
+```
+
+#### 高分重构版：Google SRE 标准英文 Blameless Postmortem
+
+按无指责原则[[5]](https://sre.google/sre-book/postmortem-culture/) 手术后，主语由人名转为变更产物与门禁缺口，单因人错拆成多因防线失守，整改项全部绑定自动护栏、单人负责人与截止日：
+
+```markdown
+# Postmortem: INC-2026-0418 — EU Checkout HTTP 429 Spike
+- **Date:** 2026-04-18 | **Sev:** SEV-2 | **Owner:** Checkout SRE | **Status:** Reviewed
+
+## Summary
+A rate-limit YAML update omitting `burst_limit` pushed to `eu-west-1` without schema
+checks. The parser defaulted it to `0 req/s`, returning HTTP 429 on 4.8% of checkouts
+for 22m (07:14–07:36 UTC). Reverting to `rev-412` restored baseline.
+
+## User Impact
+4.8% of `/v2/coupons/apply` and checkout calls in `eu-west-1` hit HTTP 429 (07:14–07:36
+UTC), blocking ~19,400 orders (~USD 410k GMV); zero duplicate charges.
+
+## Contributing Factors
+1. **No CI schema gate:** Repo merged YAML without required-key validation.
+2. **Unsafe fallback:** Omitted `burst_limit` decoded as `0` instead of rejecting payload.
+3. **Global push:** Config bypassed canary bake and hit 100% of edge nodes in 45s.
+4. **Misrouted alert:** `Coupon429RatioHigh` posted to a muted channel instead of paging.
+
+## Timeline (UTC, 2026-04-18)
+- **07:13** — Pipeline pushed `rev-413` to `eu-west-1`.
+- **07:14** — *(Impact start, post-incident)* 429s jumped from 0.02% to 4.8%.
+- **07:16** — `Coupon429RatioHigh` fired to `#alerts-low-pri` (no page).
+- **07:25** — **[Detected]** Support escalated; on-call acked in 60s.
+- **07:28** — Checked QPS *(initial hypothesis: bot surge)*; ruled out.
+- **07:32** — Correlated 429s with `rev-413`; initiated rollback to `rev-412`.
+- **07:36** — **[Mitigated]** 429 ratio returned < 0.05%.
+- **08:15** — **[Resolved]** Freeze lifted after 39m soak; schema-gate PR opened.
+
+## Action Items
+| Type | Action | Ticket | Owner | Due |
+| --- | --- | --- | --- | --- |
+| Prevent | Block YAML failing JSON Schema (`burst_limit >= 10`) | PLAT-812 | @infra-ci | 2026-04-24 |
+| Prevent | Reject partial YAML; keep last valid snapshot | GW-309 | @edge-core | 2026-04-28 |
+| Detect | Route `Coupon429RatioHigh` (> 0.5%, 2m) to PagerDuty | OBS-441 | @sre-oncall | 2026-04-21 |
+| Mitigate | Add 1% canary bake (10m) with auto-rollback | PLAT-819 | @deploy-eng | 2026-05-05 |
+```
+
+#### 逐句无指责语用改造解剖表（7 组对照）
+
+| 翻车原句 | 病灶 | 无指责重构句 | 改写原则 |
+| --- | --- | --- | --- |
+| Dave carelessly pushed a broken config. | 人名主语 + `carelessly` | A YAML update omitting `burst_limit` pushed without checks. | 产物作主语，指向缺失门禁 |
+| Obviously caused by human error. | 单因人错论 | Contributing factors: no CI gate, zero fallback, global push. | 多因拆解失效防线链 |
+| Forgot to check staging first. | 漏洞归咎个人记忆 | Config bypassed canary bake and hit 100% of edge nodes. | `bypassed` 暴露流程缺口 |
+| Around 9 AM / A while later. | 本地时区 + 模糊词 | 07:14–07:36 UTC (22m). | 24 小时制 UTC + 精确时长 |
+| Terrible outage / huge mess. | 情绪形容词 | 4.8% HTTP 429, blocking ~19,400 orders (~USD 410k GMV). | 比例 + 错误码 + 业务量级 |
+| Sarah took too long to notice. | 指责响应慢 | Alert posted to a muted channel instead of paging (+9m TTD). | 归因告警路由与 TTD |
+| Everyone needs to be more careful. | 口号无法验收 | Block YAML failing Schema (`PLAT-812`, `@infra-ci`, 04-24). | 自动护栏 + Owner + 截止日 |
+
+### Case 2：核心订单查询迁至带读取保鲜只读副本的英文 RFC 与 6 条评审问答
+
+下面给出订单查询迁至异步只读副本（配签名 LSN 令牌保鲜写后立读 RYOW）的英文 RFC 关键节，以及 6 条资深架构师英文批注与作者客观回复实录。
+
+#### 英文 RFC 关键章节（RFC-087【示意】）
+
+```markdown
+# RFC-087: Route Order Queries to Read Replicas with RYOW Freshness
+- **Status:** In Review | **Author:** @order-core | **Decision Due:** 2026-06-12
+
+## 1. Executive Summary
+Order reads (`GET /v2/orders/{id}` and lists) drive 78% of primary PostgreSQL QPS (62k
+peak), pushing CPU to 84% ahead of Q3 peak. We propose routing reads to async replicas
+with a signed write-LSN token (`ryow_lsn`) for 30s read-your-own-writes freshness.
+**Decision needed:** Approve Option A and the 500 ms lag fallback bound.
+
+## 2. Goals & Non-Goals
+- **Goals:** Primary CPU MUST drop < 45% at 65k QPS; reads within 30s of writes MUST see
+  latest state; read p99 SHOULD stay <= 35 ms (now 28 ms); rollback MUST finish < 30s.
+- **Non-Goals:** Multi-region active-active writes, inventory deduction reads (primary),
+  and archive queries > 180 days.
+
+## 3. Proposed Design & Alternatives
+Writes capture `pg_current_wal_lsn()`, sign an HMAC-SHA256 token (30s TTL), and emit it
+via header and `HttpOnly` cookie. Reads check replica `pg_last_wal_replay_lsn()` (<= 25 ms
+wait), falling back to primary on lag.
+
+| Dimension | Option A: Replicas + LSN (Rec.) | Option B: Redis Cache | Option 0: Scale Primary |
+| --- | --- | --- | --- |
+| CPU Relief | -55% to -60% read load | -65% read load | None (~4m headroom) |
+| Freshness | Exact RYOW via WAL LSN | Eventual; races | Strict linearizable |
+| Read p99 | ~30 ms (+2 ms check) | ~12 ms hit / 45 ms miss | ~28 ms until cap |
+| Cost / Risk | 3w build; low ops risk | 7w build; stampede | Low build; single-node cap |
+
+Ruled out Option 0 (max NVMe class; fails 2.1x Q4 growth) and Option B (orders mutate
+across 9 services, causing invalidation races). Trade-off: +2 ms routing check and rare
+primary fallbacks during lag spikes.
+
+## 4. Rollout & Rollback
+- **Rollout:** 48h 5% shadow diff (gate: stale < 0.005%) -> 5% -> 25% -> 100%. Auto-bypass
+  replicas if lag > 500 ms (2m) or p99 > 60 ms (3m).
+- **Rollback:** Set `order_read_route=primary` via dynamic config (< 15s globally).
+```
+
+#### 6 条资深架构师英文文档批注与作者客观回复
+
+按低语境直球评审习惯[[9]](https://erinmeyer.com/books/the-culture-map/)，作者回复三步走：短句接球、量化作答、明确改稿或守住 `Non-Goals`。
+
+```markdown
+1. **@staff-db:** If a replica hits 3s lag during batch jobs, won't fallbacks herd primary?
+   **@order-core:** Valid concern. Router caches lag (1s refresh) and skips replicas > 250 ms
+   immediately. 30s RYOW covers ~9% of reads (~5.5k QPS max, not 62k). Adding math to Sec 4.
+
+2. **@security-eng:** Raw LSNs leak DB internals; forged future LSNs enable primary DoS.
+   **@order-core:** Good catch. Wrapping LSN in an opaque HMAC-SHA256 token (KMS rotation);
+   invalid or future LSNs route to replicas and increment `ryow_token_invalid_total`. Updating Sec 3.
+
+3. **@principal-arch:** Catalog and risk want < 15 ms reads; revisit Redis (Option B)?
+   **@order-core:** Risk fraud flags need strict consistency (in Non-Goals); shared cache
+   adds 4+ weeks, missing Q3 peak. Ship Option A now; evaluate risk read-model in Q4.
+
+4. **@sre-lead:** Replaced replicas have cold buffer pools and will breach 35 ms p99.
+   **@order-core:** Agreed. New replicas run 10m `pg_prewarm` and ramp weight 1% -> 10% ->
+   50% -> 100% over 15m, auto-ejecting if p99 > 40 ms for 60s. Added to Sec 4.
+
+5. **@product-eng:** Mobile < 4.18 drops custom headers; will users see stale orders?
+   **@order-core:** No upgrade needed. Gateway sets header and `HttpOnly` cookie; cookie-less
+   clients use a 15s `user_id -> primary` LRU map (< 40 MB/pod).
+
+6. **@perf-eng:** Concurrent writes diverge shadow JSON; how to avoid false stale alarms?
+   **@order-core:** Shadow runner compares monotonic `orders.version` vs `token.min_version`;
+   only `replica.version < token.min_version` counts as stale.
+```
+
+### Case 3：两份跨度六个月的配对英文 ADR 实录（选型落地与体面推翻）
+
+按 ADR 与 MADR 规范[[6]](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions)[[7]](https://adr.github.io/madr/)，成熟团队不删改旧决策：先在 ADR-0018 写死重评红线，半年后规模翻 5 倍触发红线，再用 ADR-0029 客观 `Supersedes`，肯定历史合理性并诚实列出新债。
+
+#### 第一份：ADR-0018（六个月前落地，现标为 Superseded【示意】）
+
+```markdown
+# ADR-0018: Use PostgreSQL SKIP LOCKED as the Async Notification Queue
+- **Date:** 2026-01-12 | **Status:** Superseded by ADR-0029 (2026-07-18)
+
+## 1. Context
+Fulfillment sends webhooks and shipment emails after order updates (350 peak / 180 avg
+jobs/sec). Our 4-person team lacks messaging SREs, and jobs MUST enqueue atomically.
+
+## 2. Decision
+Store jobs in PostgreSQL `job_queue`, polled via `SELECT ... FOR UPDATE SKIP LOCKED`.
+
+## 3. Consequences
+- **Positive:** Zero new stateful infra; ACID enqueue prevents dual writes; shipped in 4d.
+- **Negative & Boundary:** Churn adds dead tuples and 100–300 ms poll lag. **Revisit:**
+  Extract if sustained load > 1,500 jobs/sec, p95 wait > 2s, or queue WAL > 25% of primary.
+
+## 4. Rejected Alternatives
+- **Kafka:** Ops and delayed-retry scaffolding exceed 4-person budget.
+- **Redis Streams:** No PostgreSQL transactional atomicity; failover risks drops.
+```
+
+#### 第二份：ADR-0029（六个月后规模翻 5 倍，正式 Supersedes【示意】）
+
+```markdown
+# ADR-0029: Migrate Async Notification Queue from PostgreSQL to NATS JetStream
+- **Date:** 2026-07-18 | **Status:** Accepted | **Supersedes:** ADR-0018
+
+## 1. Context
+ADR-0018 delivered zero-broker simplicity for six months under 600 jobs/sec. Q2 partner
+growth pushed load 5x to 1,900 avg (2,900 peak) jobs/sec, crossing all three ADR-0018
+boundaries: `job_queue` drives 41% of primary WAL (checkout p99 rose 19 -> 54 ms),
+autovacuum lags (p95 wait 6.8s), and polling holds 64 primary connections.
+
+## 2. Decision
+Migrate notifications to a managed 3-node NATS JetStream cluster. Critical order events
+bridge via `outbox_events`; routine emails/webhooks publish directly.
+
+## 3. Consequences
+- **Positive:** Cuts ~38% primary WAL (checkout p99 < 22 ms); p95 wait < 120 ms; native
+  acks and DLQ replay.
+- **Negative & Boundary:** Adds stateful ops (~USD 1,800/month, upgrades, TLS); consumers
+  MUST deduplicate on `job_id` (at-least-once); 4-week dual-consumer migration + DLQ CLI.
+  **Revisit:** Evaluate Kafka if retention > 14d or volume > 30k/sec.
+
+## 4. Rejected Alternatives
+- **Dedicated Queue DB:** Isolates WAL but retains vacuum bloat and polling at 3,000+/sec.
+- **Kafka:** Heavy topic scaffolding for per-message delayed retries on ephemeral jobs.
+```
+
+#### “体面推翻旧决定”的 5 组英文演进范式
+
+| 环节 | 避免的自贬表达 | 客观演进范式 |
+| --- | --- | --- |
+| 肯定历史价值 | ADR-0018 was a mistake. | ADR-0018 delivered zero-broker simplicity under 600 jobs/sec. |
+| 宣告前提失效 | Postgres got too slow. | Load grew 5x to 1,900 jobs/sec, crossing all three ADR-0018 boundaries. |
+| 坦承新方案代价 | JetStream solves everything. | Adds stateful ops (~USD 1,800/month) and `job_id` idempotency. |
+| 量化过渡窗口 | Switch over next week. | 4-week dual-consumer migration plus DLQ triage CLI. |
+| 闭环旧件状态 | 删除 `ADR-0018.md` | 保留原件，头部改为 `Status: Superseded by ADR-0029 (2026-07-18)` |
+
+### Case 4：把 800 词中文运维故障聊天记录提炼为 220 词英文高管简报
+
+故障止血后 30 分钟，海外业务负责人与技术高管需要 1 分钟扫完的英文简报（Executive Incident Brief）。切忌直译群聊流水——高管只看四件事：是否恢复、伤了多少业务、确认的原因、下一步交付时刻。
+
+#### 原始材料：约 800 词杂乱中文运维故障群流水片段【示意】
+
+```text
+[群聊 #prod-incident-live | 2026-08-14 | 本地时间 UTC+8]
+14:06 客服小周：各位快看，北美和欧洲工单全爆了，好多买家点提交支付一直转圈超时，三分钟涌进来四十多条投诉，电话线也打满了。
+14:07 后端小李：不会是前端两点发版把支付按钮参数改坏了吧，上午在测试环境测支付接口都好好的，一点报错都没有。
+14:08 前端小王：别乱扣帽子，两点上线只改了商详页字体间距和圆角，没碰支付页一行代码，要查先看你们网关日志。
+14:09 SRE 老陈：别吵了，监控网关 504 飙到 11.2%，集中在北美和欧洲入口，亚太完全正常。我先查外部支付渠道状态页，怀疑第三方抽风。
+14:12 运营琳达：欧洲早高峰促销刚开场，老板私聊问是不是大面积挂了，什么时候好，我要不要先把广告投放全停掉止损。
+14:15 SRE 老陈：外部支付渠道状态页全绿，测试单直连返回 180 毫秒，不是第三方问题。顺眼看到风控延迟也在飘，在查是不是风控 Redis 内存满触发淘汰。
+14:18 风控小赵：刚查监控，风控 Redis 内存才 58%，CPU 也不高，我们收到的请求量反而少了一截，流量像是在前面被截断了。
+14:19 DBA 老马：数据库平稳，主库 CPU 36% 无慢查询。但翻发布审计看到 14:03 有笔网关配置热更新 gw-cfg-512 推到北美和欧洲集群，把上游支付超时从 2000 毫秒改成 200 毫秒，最大空闲连接缩到了 20。
+14:22 后端小李：完了，那笔是我下午急着合的，本来只想调灰度开关，复制模板少敲了个零，评审人也直接点了通过，不好意思添麻烦了。
+14:23 SRE 老陈：别自责，止血第一。我执行一键回滚到 gw-cfg-511，预计两分钟生效。
+14:24 SRE 老陈：回滚已下发，北美和欧洲边缘节点正在拉取旧配置。
+14:28 SRE 老陈：曲线掉下来了，504 回到 0.04% 基线，p99 延迟恢复到 165 毫秒，再观察十分钟确认稳定。
+14:35 运营琳达：太好了，到底影响多少笔订单，有没有重复扣款，海外大客户经理等着要英文说明邮件。
+14:38 SRE 老陈：刚核过支付流水，网关层超时拦截，确认无重复扣款无资金损坏。粗估 22 分钟内受阻支付尝试约 6,800 次，精确未成交流失单数数据同学正在拉，两小时内出准数，明天发完整复盘和配置校验方案。
+```
+
+#### 成品输出：220 词高扫读性英文高管简报（Executive Incident Brief）
+
+按 BLUF 原则[[2]](https://www.plainlanguage.gov/guidelines/) 净化后，220 词英文成稿统一换算 UTC、砍掉争执与排障死胡同、去除人名自责，并严格隔离已确认结论与待核数据：
+
+```markdown
+Subject: [MITIGATED] SEV-2 Checkout Timeout Incident — NA & EU Regions (2026-08-14)
+
+**Bottom Line**
+Checkout services in North America and Europe are fully recovered following a 22-minute
+timeout spike (06:06–06:28 UTC). Traffic returned to normal baseline immediately after a
+gateway configuration rollback. Confirmed: zero duplicate charges and zero payment data
+loss occurred during the window.
+
+**Business Impact**
+- **Scope:** Peak 11.2% HTTP 504 error rate on checkout submissions across North America
+  and Europe (APAC remained unaffected throughout).
+- **Volume:** Roughly 6,800 checkout attempts were blocked during the EU morning campaign
+  launch. Exact unrecovered order loss is being calculated by Data Analytics, with final
+  validated numbers expected by 09:00 UTC today.
+
+**Confirmed Cause & Mitigation**
+At 06:03 UTC, a gateway configuration update (`gw-cfg-512`) inadvertently lowered the
+upstream payment timeout from 2,000 ms to 200 ms and reduced idle connection pools across
+NA and EU clusters. On-call isolated the regression at 06:19 UTC and rolled back to
+`gw-cfg-511` at 06:24 UTC; error rates dropped below 0.05% by 06:28 UTC.
+
+**Next Steps**
+- **By 09:00 UTC today (@analytics-lead):** Share final revenue impact and affected buyer
+  counts for Account Management client outreach.
+- **By 2026-08-16 (@edge-sre):** Deliver the full blameless postmortem and enforce CI
+  bounds checks blocking gateway timeout configs below 1,000 ms.
+```
+
+#### 信息压缩解剖表：从 800 词群聊噪音到 220 词高管视角
+
+| 原始群聊片段 | 提炼动作 | 高管简报落点 | 写作逻辑 |
+| --- | --- | --- | --- |
+| 前后端甩锅、小李自责道歉 | 彻底剔除 | 零人名，仅留 `gw-cfg-512` 回退事实 | 对焦系统风险，不传播情绪与个人失误 |
+| 怀疑外部通道、查风控 Redis | 彻底剔除 | 正文不提两条排障死胡同 | 死胡同留给技术复盘 Timeline，不占高管时间 |
+| 本地时间 14:06 / 14:28 (UTC+8) | 统一换算 | 06:06–06:28 UTC 与 09:00 UTC | 消除跨洲收件人的时区换算误差 |
+| 无重复扣款 + 约 6,800 次 + 核算中 | 隔离事实与待核项 | `Confirmed: zero duplicate charges` + `expected by 09:00 UTC` | 守住诚实边界，切开确定结论与估算口径 |
+| 问停不停广告、客户经理要说明 | 转为决策输入 | 首行 `[MITIGATED]` 与 `fully recovered`，附交付时刻 | 15 秒即可拍板投放与外发节奏 |
+| 明天发复盘与配置校验 | 硬化为承诺 | `By 2026-08-16 (@edge-sre): enforce CI bounds checks` | 避免沦为流水通报，直接建立管理层信任 |
+
+四个案例串起了工程师英文长文的完整闭环：复盘把追责翻译为护栏，RFC 用边界与数据接住质疑，配对 ADR 借预设红线体面演进，高管简报则果断砍掉噪音、只留决策信号。
+
 ## 工程英语落地 Runbook
 
 按顺序执行以下 8 项练习，在两周内把 RFC、无指责复盘与 ADR 英文写作固化为日常交付习惯：

@@ -230,6 +230,278 @@ Google NotebookLM 的 Audio Overview 功能打通了一条极高复利的定制�
 
 把垃圾时间无脑循环泛听和午间 15 分钟精听复述两台引擎并联跑顺之后，耳朵会以极低的日常能耗持续积累透明语流与高频词块。下一篇 ENG-06 将顺着这套听觉底座引入影子跟读与词块肌肉反射训练，正式把听进去的声音接通口腔输出端，告别脑内逐词翻译的卡顿。
 
+## 深度工程实战 Case Study
+
+下面四个脱敏【示意】案例对应通勤循环、午间精听、RFC 转播客与双语字幕戒断四类高频研发场景，原稿、断点表与排表均可直接照搬演练。
+
+### Case 1：同一段 18 分钟英文技术播客循环 30 遍的“开窍日志”（第 1 遍 → 第 12 遍 → 第 30 遍听觉变化实录）
+
+【示意】B1.2 后端工程师选定一期 18 分钟分布式缓存播客（首遍盲听懂 58%），早晚通勤单曲循环、不开稿不回退，15 天跑满 30 遍。核心 150 词对话节选（06:40–07:42，语速约 148 词/分钟）：
+
+```text
+Host (Maya): "So when you guys rolled out the multi-region read cache, what
+actually broke first in production?"
+Guest (Devon): "Honestly, it wasn't the cache cluster itself. What ended up
+biting us was race conditions around cache invalidation. Whenever a seller
+updated an item price, we'd write to the primary database and then fire off an
+async delete to Redis. Sounds straightforward, right? Except under peak load, a
+stale read from a lagging replica would sneak in right after the delete and
+repopulate the cache with old data. Because we'd set a six-hour TTL to keep hit
+rates high, that stale price just sat there for hours. We didn't even notice
+until support tickets started piling up. In the end, we had to attach a
+monotonic version number to every write and drop any cache fill carrying an
+older version. Once we put that guard in place, those ghost prices pretty much
+vanished overnight."
+```
+
+#### 第 1 遍（Day 1 早通勤）：破碎词块与模糊音团（理解约 58%）
+
+```text
+[第 1 遍实录｜不暂停、不回退]
+"...rolled out ... multi-region read cache ... broke first ... production?"
+"...wasn't cache cluster ... [en-di-dʌp bai-ɾɪŋ ʌs?] ... race conditions ...
+cache invalidation ... write primary DB ... [fai-rɒ-fə-neɪ-sɪŋk?] delete Redis
+... [still/stale?] read ... [snee-kɪn rai-ɾæf-tər] delete ... old data ...
+six-hour TTL ... [ki-pɪ(t) rates high?] ... sat there hours ... tickets
+[pai-lɪŋ ʌp?] ... version number ... drop cache ... ghost prices vanished."
+动作：只抓到“缓存失效留旧价、加版本号修复”骨架，锁屏留口袋不倒带。
+```
+
+#### 第 12 遍（Day 6 晚通勤）：连读外壳成片裂解（理解升至 86%）
+
+| 原文片段 | 第 1 遍碎片 | 第 12 遍裂解机制 | 语境线索 |
+| --- | --- | --- | --- |
+| `What ended up biting us was` | `en-di-dʌp bai-ɾɪŋ ʌs` | `ended up` 辅元连读加闪音；`biting` 闪音 | 后接 `race conditions` 反推“坑到我们的是” |
+| `fire off an async delete` | `fai-rɒ-fə-neɪ-sɪŋk` | 五词串联，`/f/` 连弱读 `an` 再连 `async` | 接 `write to primary` 推出“发异步删除” |
+| `a stale read from a lagging replica` | `stale` 误成 `still` | `stale` 滑向 `/eɪl/` 重读；`from a` 压成 `frə-mə` | 结合 `old data` 与长 TTL 锁定“脏旧读” |
+| `sneak in right after` | `snee-kɪn rai-ɾæf-tər` | `sneak in` 连读；`right after` 尾 `t` 闪音 | 时序对齐：删除刚落，旧读钻入回填 |
+| `keep hit rates high` | `ki-pɪ(t) rates high` | `keep` `/p/` 与 `hit` `/t/` 双失爆 | 由 TTL 与命中率因果自动补齐词边界 |
+| `we'd set a six-hour TTL` | 漏听 `we'd` | `we had` 缩为 `wi(d)`，`set a` 闪音 `se-ɾə` | 对齐前句 `we'd write`，识别过去常态 |
+
+#### 第 30 遍（Day 15 晚通勤）：声学预取触发与 6 个高复用词块
+
+听到 `Because we'd set a six-hour TTL` 时脑海原调自动弹出 `that stale price just sat there for hours`，达到退役信号。沉淀 6 个故障复盘高频词块：
+
+1. **`what ended up biting us was ...`**（最终坑到我们的是）：`What ended up biting us was a retry loop in the gateway client.`
+2. **`fire off an async ...`**（顺手发起异步动作）：`After commit succeeds, we fire off an async event to refresh the index.`
+3. **`sneak in right after ...`**（紧跟着趁虚钻入）：`A stale heartbeat sneaked in right after failover and flipped node state.`
+4. **`just sat there for hours`**（干晾在那里几小时）：`The poison message just sat there in the queue for hours.`
+5. **`started piling up`**（开始成堆积压）：`Once the DB pool saturated, timeout alerts started piling up.`
+6. **`put that guard in place`**（把护栏部署到位）：`Once we put that circuit-breaker guard in place, errors dropped flat.`
+
+#### 15 天通勤 30 遍实操排表
+
+| 周期 | 每日槽位（36 min） | 累计遍数 | 听觉状态 | 纪律红线与验收 |
+| --- | --- | --- | --- | --- |
+| Day 1–3 | 早晚通勤各 1 遍 | 1–6 遍 | 抓骨架、四成发糊 | 严禁查稿与回退；走神零焦虑 |
+| Day 4–7 | 同上 + 周末家务 1 遍 | 7–15 遍 | 第 11–13 遍连读批量裂解 | 不开稿；下班默念 1 组新听清短语 |
+| Day 8–11 | 早晚各 1 遍，轻声跟节奏 | 16–23 遍 | 理解过 90%，听出语调起伏 | 锁死单曲循环，不手痒换新单集 |
+| Day 12–15 | 早晚各 1 遍；末晚核稿 3 min | 24–30 遍 | 上句落音自动弹出下句 | 触发预取后退役，带 6 词块进复述 |
+
+### Case 2：午间 15 分钟三遍精听完整实操标本——拆解一段 2 分钟跨国项目延期讨论原稿
+
+【示意】跨国同步录像 1 分 55 秒片段（8 轮 180 词），美西 PM（Elena）与后端负责人（Ken）讨论 Webhook v2 迁移推迟一周上线：
+
+```text
+Turn 1 [Elena]: "Ken, before we lock the release notes today, are we still on
+track to ship the webhook migration this Friday?"
+Turn 2 [Ken]: "Honestly, I think we need to push the launch back by one week.
+We're still gated on the sandbox credentials from the partner team."
+Turn 3 [Elena]: "Got it. How much of the integration test suite is actually
+blocked right now?"
+Turn 4 [Ken]: "Roughly forty percent of our end-to-end test cases. Our core
+retry logic is solid, and unit coverage looks great, but we can't sign off
+without validating real live webhook payloads end to end."
+Turn 5 [Elena]: "If we slip the launch to next Friday, does that eat into the
+schedule buffer we built into the Q3 rollout?"
+Turn 6 [Ken]: "We'll burn about half the buffer, so it's tight, not fatal. To
+de-risk the cutover, I'd rather hold off on deprecating v1 endpoints until live
+traffic stabilizes."
+Turn 7 [Elena]: "Makes sense. Can you flag this dependency blocker in the
+shared channel today so leadership isn't caught off guard?"
+Turn 8 [Ken]: "Sure thing. I'll post a crisp status update with the revised
+timeline and our two fallback options right after this call."
+```
+
+#### 第 1 遍盲听抓出的 5 个关键词纸条（00:00–03:00）
+
+```text
+[盲听纸条｜1.0 原速不暂停｜2m50s]
+5 关键词: webhook(Fri) / push back 1 wk / 40% E2E blocked / Q3 buffer+v1 / channel+fallback
+主旨: 合作方未给测试凭证卡住四成 E2E 用例，Ken 提议延期一周、暂缓下线 v1，会后群同步排期。
+模糊问号: T2 [geɪ-ɾɪ-dɒn?] / T5 [ee-ɾɪn-tə] / T6 [cut-over? hold-off?] / T7 [cɔː-ɾɒf] guard
+```
+
+#### 第 2 遍对稿标出的 4 处断点与原因分类表（03:00–08:00）
+
+| 断点 | 原文与轮次 | 盲听误判 | 故障类别 | 根因与复用笔记 |
+| --- | --- | --- | --- | --- |
+| 1 | `still gated on the sandbox credentials`（T2） | 误成 `getting on` | A 类闪音 + B 类搭配 | `gated` 闪音连 `on`；`be gated on X` 指被前置依赖卡住放行 |
+| 2 | `eat into the schedule buffer we built into`（T5） | 只听清 `buffer` | A 类连读 + B 类搭配 | `eat into`（蚕食余量）与 `built into`（预埋排期）连续闪音 |
+| 3 | `de-risk the cutover ... hold off on`（T6） | 漏 `on`，拆散 `cutover` | C 类术语 + B 类搭配 | `cutover` `/ˈkʌt.oʊ.vər/` 新旧切换；`hold off on doing` 表暂缓 |
+| 4 | `isn't caught off guard`（T7） | 糊成 `cɔː-ɾɒf` | A 类闪音 + B 类搭配 | `caught` 尾 `t` 闪音连读；`caught off guard` 表措手不及 |
+
+#### 第 3 遍跟读重音停顿标稿（08:00–12:00）
+
+抽出 4 处断点轮次标注 `/`（意群）、`//`（断句）、全大写核重音与连读失爆；每轮纯听 1 遍、同步跟读 3 遍，末分钟关稿复听全文验收：
+
+```text
+[T2] HON-estly, / PUSH the LAUNCH back / by ONE WEEK. // still GA-ted-on / SAND-box cre-DEN-tials. (geɪ-ɾɪ-dɒn)
+[T5] SLIP the launch / to NEXT FRI-day, // EAT-in-to the SCHE-dule buf-fer / BUILT-in-to Q3 ROLL-out? (ee-ɾɪn-tə / biʊl-ɾɪn-tə)
+[T6] BURN HALF the buf-fer, // TIGHT, / NOT FA-tal. // de-RISK the CUT-o-ver, // HOLD-off-on de-pre-ca-ting v1. (hoʊl-dɒ-fɒn)
+[T7] FLAG this de-PEN-den-cy block-er / in the SHARED chan-nel // so LEA-der-ship is-n't CAUGHT-off-GUARD? (cɔː-ɾɒ(f) GUARD)
+```
+
+#### 脱稿 3 句英文口头复述高分范本（12:00–15:00）
+
+合稿后避开逐词直译，按“延期结论与根因 → 缓冲影响与缓解 → 同步动作”口头说出 3 句，顺手复用 4 组刚打通的词块：
+
+```text
+1. Ken proposed pushing the webhook launch back by one week because they are
+   still gated on partner sandbox credentials, blocking 40% of E2E tests.
+2. Slipping a week eats into half of the Q3 schedule buffer, so to de-risk the
+   cutover, he plans to hold off on deprecating v1 until live traffic stabilizes.
+3. Elena asked him to flag the blocker in the shared channel today with a
+   revised timeline so leadership isn't caught off guard.
+```
+
+### Case 3：用 NotebookLM 把一份英文 RFC / 架构设计长文转成 12 分钟双人播客的完整闭环案例
+
+【示意】周一拿到 18 页英文架构 RFC，周五要在英文设计评审主讲。上传 NotebookLM 生成 12 分钟双人播客，周一至周四通勤循环 15 遍，一举拿下架构理解与评审口语。
+
+#### 原始输入：英文 RFC 设计要点节选（104 词）
+
+```text
+RFC-042: Adaptive Rate Limiting & Priority Shedding for Multi-Tenant Ingestion
+
+Currently, the ingestion gateway enforces a static per-node token bucket
+without tenant isolation. When one high-volume tenant exhibits an unexpected
+burst profile, indiscriminate throttling degrades delivery for latency-sensitive
+tenants, while aggressive client retries trigger cascading retry amplification
+and push CPU saturation past 92% within 40 seconds.
+
+We propose a two-tier control plane: (1) weighted fair queuing per tenant tier
+using sliding-window counters synced via in-memory gossip, and (2) preemptive
+priority shedding that drops Tier-3 debug logs once local queue depth exceeds
+70% capacity or p99 latency crosses 250 ms, preserving 99.95% availability for
+Tier-1 alerts.
+```
+
+#### 生成的双人主持 10 轮英文播客讨论片段【示意】
+
+```text
+Turn 1 [Host A]: "RFC-042 tackles a classic multi-tenant headache: one noisy
+neighbor blows up and drags everyone else down."
+Turn 2 [Host B]: "Right. Today's flat per-node token bucket has no tenant
+boundaries, so one spike punishes everyone equally."
+Turn 3 [Host A]: "And once normal clients get throttled, what happens? Retries."
+Turn 4 [Host B]: "A nasty retry storm—clients keep hammering the gateway until
+CPU is pinned above 90% and the fleet tips over."
+Turn 5 [Host A]: "How do they isolate tenants without putting a central Redis
+bottleneck on the hot path?"
+Turn 6 [Host B]: "Weighted fair queuing synced over lightweight gossip, so a
+bursty tenant stays boxed into its own lane."
+Turn 7 [Host A]: "What if aggregate traffic across all tenants still overwhelms
+a node?"
+Turn 8 [Host B]: "Priority shedding kicks in—dropping Tier-3 debug logs early
+around 70% or 80% queue depth so Tier-1 alerts sail through."
+Turn 9 [Host A]: "Honest trade-off check: with gossip instead of a central
+store, quota counts stay slightly stale across nodes, right?"
+Turn 10 [Host B]: "Spot on. You trade strict global accuracy for sub-ms local
+decisions—beats adding a central hop that fails under spikes."
+```
+
+核真提醒：Turn 8 将阈值口语简化为 `70% or 80%`，而 RFC 原文写死为队列深度 `70%` 或 P99 `250 ms` 双触发。播客用于建直觉与攒词块，精确数值必须回原文核对。
+
+#### 书面长词 → 口语讨论词块对照拆解
+
+| RFC 书面原文 | 播客口语词块 | 评审复用价值 |
+| --- | --- | --- |
+| `exhibits an unexpected burst profile` | `one noisy neighbor blows up` | 多租户隔离暗语，一秒拉齐语境 |
+| `indiscriminate throttling degrades delivery` | `punishes everyone equally` | 具体动词代抽象名词，口头不绊嘴 |
+| `trigger cascading retry amplification` | `nasty retry storm / hammering the gateway` | 拆开四词名词链，画面感强 |
+| `push CPU saturation past 92%` | `CPU is pinned above 92% / tips over` | 故障与压测最高频口语词 |
+| `weighted fair queuing with tenant isolation` | `stays boxed into its own lane` | 车道类比让跨团队评委秒懂 |
+| `eventual consistency trade-off of gossip` | `trade strict accuracy for sub-ms decisions` | `trade A for B` 万能权衡句型 |
+
+#### 一周循环 15 遍 → 周五英文架构评审发言闭环
+
+- **周一（3 遍 + 核真）**：早通勤盲听 2 遍搭骨架，工位 25 分钟速读 RFC 标出精确阈值（`70%` / `250 ms`），晚通勤第 3 遍。
+- **周二至周四（累计 15 遍）**：早晚通勤各 2 遍（每天 48 分钟），6 组口语词块与追问语调固化为反射。
+- **周五评审会现场发言**：
+
+```text
+[开场 25 秒]
+"Our flat token bucket has no tenant boundaries, so one noisy neighbor blows up
+and punishes everyone equally. Retry storms hammer the gateway and pin CPU past
+92% in 40 seconds. RFC-042 boxes each tenant into its own lane via gossip-synced
+fair queuing, and drops Tier-3 debug logs early once queues hit 70% or p99 hits 250 ms."
+[回应 Gossip 精度追问 15 秒]
+"Fair point—gossip counts stay slightly stale across nodes. We intentionally
+trade strict global accuracy for sub-ms local decisions instead of putting a
+central Redis failure mode on the hot path."
+```
+
+### Case 4：戒断中英双语字幕的 30 天真实爬坡实录——从“一关中文字幕就心慌”到纯盲听 80% 理解的技术演讲
+
+【示意】一位读写流利但依赖双语字幕三年的后端工程师，卸载双语插件、用浏览器遮罩盖住视频底栏，连续 30 天观看同领域（云原生可观测性与限流）25 分钟开源大会演讲，严格执行第 4 节字幕戒断决策树。
+
+#### 第 1 天 vs 第 10 天 vs 第 25 天：英文笔记切片与断点回听策略
+
+- **第 1 天（理解约 45%，戒断心慌期）**：关掉中文字幕前 90 秒手三次飘向 CC 按钮，听完 4 分钟只记出破碎单词与问号：
+
+```text
+[Day 1｜Continuous Profiling with eBPF｜前 4 分钟盲听笔记]
+- traditional profiler ... overhead too high in prod?
+- [di-mən?] on every node ... stack traces ... 19 Hz?
+- benchmark [swiːt?] ... memory [geɪdʒ?] -> missed next 20s stuck on this word
+- [ɪ-fe-mə-rəl?] containers ... symbols gone ... [ar-kaɪv?] debug info?
+策略：盲听低于 60%，触发决策节点二——不开中文字幕，仅展开纯英文 Transcript
+速扫 3 分钟，发现 95% 词眼睛全认识，卡壳纯属音形错位；标出 5 词复听后立刻关稿，
+同时把泛听主力降档回 NPR The Indicator 稳住可理解带宽。
+```
+
+- **第 10 天（理解约 68%，骨架优先期）**：漏掉单字不再发慌，顺重音先画因果箭头，听漏处只标时间戳：
+
+```text
+[Day 10｜Scaling Tail-Based Tracing｜前 4 分钟盲听笔记]
+- Head sampling: random 1% at ingress -> misses rare errors & p99 tail traces
+- Tail sampling: buffer full trace -> keep/drop after span completes
+- Cost: collector memory pressure + trace-ID consistent routing needed
+- [02:18 ?] "[haɪ-ə-rɑːr-ki?] of collectors" / [03:05 ?] "[dep-rə-keɪ-tɪd] schema"
+- Result: cut storage ~65%, kept 100% error traces
+策略：首遍过 60%，全程关字幕，仅跳回 [02:18] 与 [03:05] 两处短暂开纯英稿
+核出 hierarchy 与 deprecated schema，跟读 3 遍立刻折叠关闭。
+```
+
+- **第 25 天（理解约 82%，纯盲听结构化抓重点期）**：把大会录像当“带架构图的播客”听，眼睛只盯拓扑图与曲线，笔记自动结构化：
+
+```text
+[Day 25｜Adaptive Concurrency Limits｜前 4 分钟纯盲听笔记]
+1. Problem: Static thread pools & RPS caps rot when payload mix shifts; too low
+   wastes capacity, too high causes queue buildup & cascading timeouts.
+2. Core Idea (Little's Law + TCP Vegas): Track baseline min RTT vs current RTT
+   gradient; shrink limit on queueing delay, probe upward slowly when healthy.
+3. Guardrails: Isolate health-check queues so LBs won't eject healthy pods;
+   roll out in shadow mode first to validate drops against real p99 spikes.
+策略：25 分钟零字幕首听通过；仅抽最精彩的 2 分钟压测对比切片做次日午间精听。
+```
+
+#### 6 组常见视觉陷阱词 / 听觉陌生词对照解剖表
+
+戒断期最隐蔽的失分点来自“眼睛 0.1 秒认识、耳朵完全陌生”的音形错位词。以下是 30 天内拦截到的 6 组高频技术陷阱：
+
+| 书面拼写 | 视觉脑补误读 | 真实常速读音与语境 | 盲听卡壳瞬间与听觉锚定修法 |
+| --- | --- | --- | --- |
+| `daemon` | `day-mon` / `diamond` | `/ˈdiː.mən/`（同 `demon`）`node daemon` | 听到以为在说恶魔；把 `node daemon` 连读 5 遍重建音形绑定 |
+| `archive` | `ar-chee-v` | `/ˈɑːr.kaɪv/`（`ch` 发 `/k/`）`cold archive` | 听成 `our-kive` 断片；归入 `ch=/k/` 组与 `architecture` 同练 |
+| `suite` | 混 `suit` 读 `/suːt/` | `/swiːt/`（同 `sweet`）`benchmark suite` | 听到 `full /swiːt/` 以为在夸“很甜”；绑定 `test suite` 整块记 |
+| `gauge` | `gaw-j` | `/ɡeɪdʒ/`（押韵 `page`）`memory gauge` | 可观测性高频词，脑补音零交集；连读 `counter vs gauge` 定型 |
+| `ephemeral` | 只认字形不发音 | `/ɪˈfem.ər.əl/`（重音 `FEM`）`ephemeral pods` | 快读成 `i-fem-rəl` 瞬间掉队；拆三拍 `i-FEM-rəl` 配 `stateless` 复述 |
+| `hierarchy` / `schema` | `hi-ra-chi` / `she-ma` | `/ˈhaɪ.ə.rɑːr.ki/`、`/ˈskiː.mə/`（`ch` 发 `/k/`） | `schema` 易混 `scheme`，`hierarchy` 压缩极快；收入 `ch=/k/` 清单专项跟读 |
+
+30 天爬坡说明，关掉中文字幕第 1 天的心慌多源于大脑抗拒交出“零能耗扫汉字”的视觉捷径，与词汇量本身关系不大。守住前 10 天物理隔离，把纯英字幕限定为查时间戳断点的调试符号表，再逐个焊牢上述视觉陷阱词，盲听开源技术演讲的理解率会在一个月内稳步站上 80%。
+
 ## 工程英语落地 Runbook
 
 - [ ] **盘点每日垃圾时间窗口**：对照作息表圈出通勤、洗漱、做家务或热身中 2–3 个固定碎片时段，拼出每天至少 25–30 分钟的无额外能耗听觉槽位。

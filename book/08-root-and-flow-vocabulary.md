@@ -176,6 +176,262 @@ $$
 - **严守每日新卡上限不超过 15 张**：按 FSRS 85%–88% 目标留存率的稳态比例估算，长期每日复习总量大约是每日新卡数的 6 到 8 倍。每天新增 10 张，稳态复习量在 60–80 张（约 10 分钟）；若一时兴起每天塞进 50 张，一个月后就要面对 350 张复习轰炸。好词太多时先存进临时收集箱，每天只挑最有共鸣的 5–10 条精制成活卡。
 - **每周清理“无感死卡”（Leech Pruning）**：Anki 会自动给连续忘掉超过 4 次的卡片打上 `leech` 标签。别因沉没成本舍不得删——每周花 5 分钟巡检，冲动收藏、毫无使用冲动的冷词果断删除；确实核心却总记不住的词，说明原句太干或画面没立住，直接重写成贴近当下项目的完整词块卡。
 
+## 深度工程实战 Case Study
+
+前文搭好了“英英释义 → Root & Flow 画面 → 词根解码 → FSRS 活卡”的方法论，真正的检验在高压工程现场。下面四个脱敏实战 Case 分别覆盖近义词排雷、多义词画面打通、Anki 词库重构与论文长词现场破译。
+
+### Case 1：一场因用错近义词引发的跨国故障沟通乌龙——`mitigated` 错说成 `resolved`、`deprecated` 错写成 `removed` 的两起现场复盘
+
+【示意】中文工程口语常把“回滚止血”和“根因消除”统称“解决了”，把“弃用但兼容”和“彻底删除”统称“下线了”。直译进跨时区值班频道或版本邮件，极易引发真实事故。
+
+#### 事故 A：刚完成回滚就发 `Incident resolved`，触发状态页误关与二次雪崩
+
+某跨区域支付网关在 UTC 09:14 爆发 502 报错飙升。值班研发（On-call Dev）于 09:28 完成回滚，见曲线回落便顺手发出消息：
+
+```text
+[09:29 UTC] @oncall-dev:
+Rollback is done and 502 rate is back to 0.1%. Incident resolved!
+Heading out for lunch.
+
+[09:31 UTC] @status-page-coord:
+Copy that. Marking status page "Resolved" and closing the P1 war room.
+
+[09:33 UTC] @sre-handoff (EU):
+Saw resolved. Cancelling heap dump job and releasing canary pod-7f9b.
+
+[12:41 UTC] @alert-bot:
+[CRITICAL] payment-gateway 502 > 18% in eu-west-1. OOMKilled: 14 pods.
+```
+
+翻车解剖：值班研发本意是“先止血稳住了”，但 SRE 状态机里 `resolved` 是强契约信号，代表影响归零、根因已除且不会复发。该词直接触发状态页误标绿、值班接力撤防，并导致留存现场的堆快照被取消。三小时后定时结算任务再次触发同一内存泄漏，全区二次雪崩且现场证据已丢。
+
+专业修正版必须把“止血状态”与“根因调查”硬拆开：
+
+```text
+[09:29 UTC] @oncall-dev (修正版):
+Rollback done; 502 rate back to baseline (0.1%).
+Impact is mitigated, NOT resolved yet.
+- Keeping canary pod-7f9b cordoned for heap dump analysis.
+- Status page: set to "Monitoring", keep war room open for @sre-handoff
+  until root cause investigation confirms no leak recurs.
+```
+
+#### 事故 B：对外版本邮件把 `deprecated` 错写成 `removed`，合作方深夜拉响 P0 警报
+
+开放平台计划在 v2.4 将旧版签名接口标记弃用、留出 180 天兼容窗口并于 v3.0 删除。撰稿人把“下线旧接口”误译成了 `removed`：
+
+```text
+Subject: [Action Required] Platform API v2.4 Release Notes
+Hi Partners,
+The legacy webhook endpoint (/v1/hooks/verify-sha1) has been removed
+in v2.4, effective Friday 00:00 UTC. Please switch to /v2 immediately.
+```
+
+邮件发出 22 分钟后，北美核心合作方在凌晨紧急升级回信：
+
+```text
+Subject: URGENT P0 — Breaking change with 48h notice?!
+Our settlement pipeline depends on /v1/hooks/verify-sha1 and we never
+received the 180-day SLA notice. We paged our payments team and froze
+our Q4 release. Will traffic hard-fail on Friday?
+```
+
+翻车解剖：`removed` 意味着代码路径物理删除、请求立即 404/410，属于破坏性变更；真实动作是 `deprecated`（官方宣告不再推荐但继续全量兼容）。专业修正版须把状态、兼容承诺、删除排期写清：
+
+```text
+Subject: [Deprecation Notice] /v1/hooks/verify-sha1
+Starting in v2.4 (Friday 00:00 UTC), /v1/hooks/verify-sha1 is officially
+deprecated.
+- No breaking change: fully supported across v2.x, zero error impact.
+- Scheduled removal: slated to be removed in v3.0 (180-day window).
+- Action: migrate to /v2/hooks/verify-sha256 using the attached guide.
+```
+
+#### 六组高危工程近义词红线速查表
+
+| 近义词组 | 中文常混译 | 英文工程边界 | 误用后果 | 规范句式 |
+| :--- | :--- | :--- | :--- | :--- |
+| `mitigated` / `resolved` | 解决了 | 仅止血降影响 vs 根因彻底消除 | 状态页误关、现场销毁 | `Impact is mitigated; root cause not resolved yet.` |
+| `deprecated` / `removed` | 下线了 | 标弃用仍兼容 vs 物理删除报错 | 合作方误判中断拉 P0 | `Deprecated in v2.4; scheduled for removal in v3.0.` |
+| `degraded` / `down` | 挂了 | 降级变慢尚可用 vs 完全不可用 | 误触发整区切流 | `Service is degraded with high p99, not down.` |
+| `workaround` / `fix` | 修好了 | 临时绕过症状 vs 改代码除根因 | 临时配置被遗忘留债 | `Applied a config workaround; permanent fix in PR.` |
+| `stale` / `expired` | 过期了 | 落后于源状态 vs 越过显式 TTL | 混淆一致缺陷与超时 | `Cache served stale data before the TTL expired.` |
+| `timeout` / `refused` | 连不上 | 无回音等到超时 vs 对端 RST 拒连 | 丢包与端口未听查反 | `Connections are timing out, not refused.` |
+
+### Case 2：用 Root & Flow 画面一次打通 6 个分布式与内核高频多义词家族
+
+传统词典把 `spill`、`starve`、`saturate`、`evict`、`taint`、`preempt` 割裂译成溢写、饥饿、饱和、驱逐、污点、抢占。抓住它们的物理根画面（Root），语义在 OS、Kubernetes、数据库与缓存间的流动（Flow）就能一眼打通。
+
+1. **`spill`（Root：水满漫出杯沿，洒到旁边桌面上）**
+   - **语义流动**：凡是“高速小容器塞满，多余临时数据卸往慢速大空间”，都用 `spill`。编译器寄存器不够把变量挪到内存栈帧叫 `register spilling`；Spark/PostgreSQL 内存装不下排序或哈希中间结果、写往本地盘防 OOM 叫 `spill to disk`。
+   - **工程原句**：
+     - `When hash aggregation exceeds work_mem, PostgreSQL spills buckets to temp disk files.`（`work_mem` 这个小杯子满了，中间桶顺着杯沿溢写到临时文件。）
+     - `Excessive register spilling in the hot loop added 18% CPU overhead.`（热点循环活跃变量挤爆寄存器，频繁溢回栈内存拖慢执行。）
+2. **`starve`（Root：排在餐桌末尾长期分不到口粮，活活饿僵）**
+   - **语义流动**：共享资源竞争中，弱势任务长期抢不到配额而停滞即 `starve`。OS 线程拿不到 CPU 时间片是 `thread starvation`；读多写少下写锁永远排队是 `writer starvation`；阻塞 I/O 霸占协程事件循环也会 `starve concurrent tasks`。
+   - **工程原句**：
+     - `Under heavy reads, the non-fair RWLock starved incoming writers for 40 seconds.`（读者源源不断吃饱，写者在队尾断粮整整 40 秒。）
+     - `Avoid blocking file I/O on async workers, or you will starve network tasks.`（同步阻塞占死工作线程，同池网络协程瞬间饿僵。）
+3. **`saturate`（Root：海绵吸满最后一滴水，再滴一滴立刻外溢）**
+   - **语义流动**：刻画资源利用率触顶并进入排队恶化拐点。打满网卡带宽是 `saturate the NIC`；并发随机写吃穿磁盘吞吐上限是 `saturate disk IOPS`；线程池全员满载导致队列堆积是 `thread pool saturation`。
+   - **工程原句**：
+     - `The backfill job saturated primary write IOPS, pushing p99 latency past 2 seconds.`（回填任务把主库写 IOPS 这块海绵彻底灌透，交易请求在外积水排队。）
+     - `Traffic doubled without saturating CPU, pointing to downstream lock contention.`（CPU 海绵尚未吸满，直接排除算力瓶颈。）
+4. **`evict`（Root：房东发驱逐令，把租客连同物件请出公寓腾房）**
+   - **语义流动**：区别于主动销毁数据的 `delete`，`evict` 指容量触顶时按策略把现存对象请出当前层。Redis/CPU 按 LRU 赶走冷键叫 `cache eviction`；内核内存吃紧回收页叫 `page eviction`；K8s 节点磁盘或内存告急赶走低等级 Pod 叫 `pod eviction`。
+   - **工程原句**：
+     - `Large session spikes triggered aggressive LRU eviction, cutting hit ratio to 71%.`（大对象涌入内存公寓，房东被迫批量驱逐老住户。）
+     - `Kubelet evicted three BestEffort pods once node disk usage crossed 85%.`（节点磁盘告急，kubelet 先请出保障等级最低的租客保命。）
+5. **`taint`（Root：清水滴入一滴墨汁，打上“生人勿近”的沾染标记）**
+   - **语义流动**：K8s 给 GPU 或维护节点打 `taint`（污点），排斥没声明 `toleration`（容忍）的普通 Pod；安全静态分析给不可信输入打标记并追踪其流向 SQL/Shell，叫 `taint analysis`（污点分析）；Linux 加载闭源模块后也会置位 `tainted` 标志。
+   - **工程原句**：
+     - `We tainted A100 nodes with gpu=true:NoSchedule to block general stateless pods.`（给算力节点贴排斥印记，没带通行证的服务自动绕行。）
+     - `Static taint analysis caught an unsanitized query parameter reaching raw SQL.`（输入刚进门就被滴墨追踪，在落入原生 SQL 前当场拦截。）
+6. **`preempt`（Root：急诊室里危重伤员直接接管正在使用的手术台）**
+   - **语义流动**：`pre-`（提前）+ `empt`（买断拿走），在系统里指高优角色中途打断低优任务、强行接管资源。OS 时钟中断剥夺线程是 `preemptive scheduling`；K8s 高优 Pod 踢走离线批处理 Pod 是 `pod preemption`；云厂商随时可回收的廉价机器是 `preemptible VM`。
+   - **工程原句**：
+     - `High-priority inference pods preempted batch training jobs during evening peak.`（晚高峰到来，在线推理像急诊病人直接接管离线训练台位。）
+     - `Workers checkpoint every 60s to recover cleanly when a preemptible VM is reclaimed.`（抢占式实例随时可能被收回，每分钟落检查点以便续跑。）
+
+| 核心词 | 物理根画面 | 操作系统 / 内核层 | Kubernetes / 云基建层 | 数据库 / 缓存 / 分布式层 |
+| :--- | :--- | :--- | :--- | :--- |
+| `spill` | 水满漫出杯沿 | 寄存器溢写栈帧 | 内存超限溢写临时卷 | 排序 / 聚合 `spill to disk` |
+| `starve` | 队尾长期断粮 | 线程 / 锁饥饿 | 低优任务拿不到调度 | 读写锁写者饥饿、协程饿死 |
+| `saturate` | 海绵吸饱外溢 | CPU / NIC 带宽吃满 | 节点算力或连接池饱和 | 主库 IOPS 饱和引发排队飙升 |
+| `evict` | 房东贴驱逐令 | 内存压力触发页回收 | 节点告急 `pod eviction` | Redis / CPU 缓存 LRU 淘汰 |
+| `taint` | 清水滴墨标记 | 非主线模块 `tainted` | 节点污点排斥普通 Pod | 安全 `taint analysis` 追踪 |
+| `preempt` | 急诊接管手术 | 内核抢占式调度 | 高优 Pod 抢占 / 抢占 VM | 事务锁抢占与高优查询插队 |
+
+### Case 3：从 800 张“雪崩死卡”到 120 张“高命中活卡”——一位工程师重做 Anki FSRS 词库的完整手术实录
+
+【示意】后端工程师陈工曾导入“5000 技术高频词”共享包并配了划词自动入库。六周后词库膨胀到 800 张，每日到期卡达 214 张，单卡发呆 14 秒、重来率高达 38%，出差漏刷三天后几乎弃坑。他用“四步造卡工艺 + 三问收词漏斗”完成了一次彻底手术。
+
+#### 诊断：五张让人一看到就想跳过的“中英死绑卡”
+
+他抽出遗忘次数最多的五张 `leech` 死卡：
+
+```text
+【死卡 1】backpressure  -> n. 背压；反压力
+【死卡 2】idempotent    -> adj. 幂等的
+【死卡 3】debounce      -> v. 防抖；去抖动
+【死卡 4】converge      -> v. 收敛；汇聚
+【死卡 5】overhead      -> n. 开销；管理费用
+```
+
+这五张卡失败在同四点：正面孤立拼写缺乏搭配触发器（不知配 `apply` 还是 `converge on`）；中文术语比英文更抽象，缺少物理画面；没有重音与音频，开会听见依然卡壳；产出词与阅读词混堆，拖垮每日复盘预算。
+
+#### 手术：逐张改造成四步工艺活卡（完整可导入格式）
+
+陈工拆出 `Eng::Active` 与 `Eng::Passive`，开启 FSRS（目标留存率 0.86、每日新卡上限 8 张），把最近评审里亲历的短句裁到 14 词内，重铸出五张高命中活卡：
+
+```text
+--- Card 1 (Deck: Eng::Active) ---
+Front: When downstream slows, the broker {{c1::applies backpressure}} to producers.
+       (hint: push resistance upstream so queues do not blow up)
+Back:  [EN] resistance pushed back against incoming flow to prevent overload
+       [Root] 下游水管变细憋住水流，水压倒顶逼上游拧小龙头
+       [Audio] /ˈbækˌpreʃ.ər/ (BACK-pres-sure) — 整句跟读 2 遍
+       [R3] "Our Kafka consumer applies backpressure instead of dropping batches."
+
+--- Card 2 (Deck: Eng::Active) ---
+Front: Make the payment retry endpoint {{c1::idempotent}} with a request key.
+       (hint: repeating the same call produces the exact same result)
+Back:  [EN] yielding the same effect whether run once or repeated many times
+       [Root] 电梯按钮按一次亮灯，连按十次结果一样，不会多叫来九部梯
+       [Audio] /ˌaɪ.demˈpoʊ.tənt/ (eye-DEM-poh-tent) — 整句跟读 2 遍
+       [R3] "Because the billing webhook is idempotent, retries never double-charge."
+
+--- Card 3 (Deck: Eng::Active) ---
+Front: We {{c1::debounced}} search input by 300 ms to cut redundant queries.
+       (hint: wait until rapid triggers settle before firing once)
+Back:  [EN] to ignore rapid repeated triggers and run only after a brief pause
+       [Root] 按键金属簧片按下会微颤几下，滤掉抖动只认稳住那一次
+       [Audio] /diːˈbaʊns/ (dee-BOUNCE) — 整句跟读 2 遍
+       [R3] "Let's debounce file-watcher events so one save triggers one build."
+
+--- Card 4 (Deck: Eng::Active) ---
+Front: After the partition heals, replicas {{c1::converge on}} one shared state.
+       (hint: move from different paths toward a single final point)
+Back:  [EN] to gradually move closer and arrive at the same state or value
+       [Root] 几条分散山溪顺谷底汇拢，最终合成同一股水流
+       [Audio] /kənˈvɜːrdʒ/ (kun-VERJ) — 整句跟读 2 遍
+       [R3] "The gossip ring took 12 seconds to converge after node rejoin."
+
+--- Card 5 (Deck: Eng::Active) ---
+Front: Full trace sampling adds noticeable CPU {{c1::overhead}} on hot paths.
+       (hint: indirect cost spent on management rather than core work)
+Back:  [EN] extra resources spent running or managing a task beyond core work
+       [Root] 开店除进货外，头顶那层房租水电照明都算额外固定花销
+       [Audio] /ˈoʊ.vər.hed/ (OH-ver-hed) — 整句跟读 2 遍
+       [R3] "Zero-copy parsing cut our gateway memory overhead by a third."
+```
+
+#### 清洗分流与 30 天 FSRS 队列负载压降对照表
+
+过完三问漏斗，800 张旧卡被彻底分流：删除 520 张低频词、过熟词与无感死卡；将 35 张仅需认得的论文高频词（如 `ephemeral`、`orthogonal`）降级进 `Eng::Passive` 做 2 秒不挖空识别卡；只留 85 张真实工作高频词块精铸进 `Eng::Active`，合计 120 张活卡。30 天实测对比如下：
+
+| 观察节点 | 总卡数 | 每日新卡限额 | 每日到期量 | 单日总耗时 | 平均单卡耗时 | 重来率（Again） | 本周工作主动复用次数 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Day 1（手术前） | 800 张死卡 | 未限流 | 214 张 | 50 分钟 | 14.0 秒 | 38% | 1 次（需查翻译） |
+| Day 7（清洗完） | 120 张活卡 | 8 张 | 74 张 | 9.5 分钟 | 7.7 秒 | 19% | 4 次 |
+| Day 14（拟合后） | 120 张活卡 | 6 张 | 58 张 | 6.8 分钟 | 7.0 秒 | 14% | 7 次 |
+| Day 21（过渡期） | 120 张活卡 | 5 张 | 43 张 | 4.8 分钟 | 6.7 秒 | 11% | 11 次 |
+| Day 30（稳态） | 120 张活卡 | 5 张 | 34 张 | 3.6 分钟 | 6.3 秒 | 9% | 15 次（口头脱口而出） |
+
+砍掉 85% 的冗余死卡后，刷卡从 50 分钟苦役缩成通勤 4 分钟不到的轻习惯，重来率压到 9%，而 PR 与站会里的真实调用频次翻了十倍以上。
+
+### Case 4：词根词缀现场破译实战——不查词典读懂一段含 8 个陌生学术与系统长词的数据库论文摘要
+
+读分布式存储论文或 RFC 时，每遇到长词就切出查词典会彻底打碎阅读心流。演练目标很简单：零查词典，仅凭词素切分与上下文物理画面，一口气啃下下面这段 140 词分布式日志存储英文摘要（【示意】）。
+
+#### 待破译原文（含 8 个标注长词）
+
+```text
+Modern cloud storage engines operate across `heterogeneous` hardware tiers,
+where `transient` network glitches frequently trigger duplicate RPC retries.
+Without strict `idempotency` guarantees, replayed writes can silently corrupt
+metadata state. In this paper, we present AtlasLog, a replicated write-ahead
+log designed to `propagate` commits reliably across geo-distributed shards.
+AtlasLog assigns `monotonically` increasing epoch numbers to every batch so
+that recovery follows a `deterministic` replay order regardless of packet
+reordering. Under bursty workloads, small random updates typically suffer
+from severe lock `contention` on the shared index tree. To eliminate this
+bottleneck, AtlasLog introduces a staging ring that `coalesces` adjacent
+dirty pages before flushing them sequentially to NVMe devices. Our evaluation
+on a 64-node cluster shows 2.4x higher write throughput and 47% lower p99
+tail latency than baseline Raft-backed stores.
+```
+
+#### 八个陌生长词现场破译实录
+
+按“剥前后缀抓核心词根 → 还原物理动作 → 代回系统因果链验真”三步，逐个现场拆解：
+
+1. **`heterogeneous`（`hetero-` 不同 + `gen` 种属 + `-eous` 形容词）**：出身与规格各不相同的组合。修饰 `hardware tiers`，即混用多种 SSD/HDD/机型的“异构硬件层级”。
+2. **`transient`（`trans-` 穿过 + `i` 行走 + `-ent` 形容词）**：一阵风穿堂而过、绝不停留。修饰引发重试而非永久宕机的 `network glitches`，即“短暂的、瞬态的网络抖动”。
+3. **`idempotency`（`idem-` 相同 + `pot` 效力 + `-ency` 名词）**：无论施加几次，效力都与首次相同。若无此保护，`replayed writes`（重放写）会写坏元数据，锁定为“幂等性”。
+4. **`propagate`（`pro-` 向前 + `pag` 插枝固定 + `-ate` 动词）**：像园丁压条繁殖般把枝条一节节铺满田地。放在 `across geo-distributed shards` 中，指把提交可靠地“传播同步”至各远端分片。
+5. **`monotonically`（`mono-` 单一 + `ton` 音调走向 + `-ically` 副词）**：音调朝单一方向走、绝不折返。修饰 `increasing epoch numbers`，即纪元号只进不退的“单调递增”。
+6. **`deterministic`（`de-` 彻底 + `termin` 边界终点 + `-istic` 形容词）**：终点边界从起点即被钉死、无随机漂移。无论收包如何乱序，恢复都按唯一可复现顺序回放，即“确定性的”。
+7. **`contention`（`con-` 共同 + `tent` 拉紧绷直 + `-tion` 名词）**：多方同时死拽同一根绳子互不相让。落在 `lock` 与 `shared index tree` 之间，正是多线程抢锁的“锁争用”。
+8. **`coalesce`（`co-` 共同 + `al` 滋养生长 + `-esce` 渐变成某状态）**：几滴水珠或组织逐渐长到一块儿融成整体。结合 `adjacent dirty pages` 与 `flushing sequentially`，指把零散相邻脏页“聚并合并”成大块顺序刷盘。
+
+#### 破译核验与同族词扩张对照表
+
+通读完毕后再核对英英词典，既验证推演零偏差，又顺手收割整片同源词族：
+
+| 目标长词 | 词素结构 | 现场盲猜义 | 简明英英词典核验 | 顺手带出同族词 |
+| :--- | :--- | :--- | :--- | :--- |
+| `heterogeneous` | `hetero-` + `gen` + `-eous` | 规格不一的、异构的 | consisting of different kinds of parts | `homogeneous`、`generate` |
+| `transient` | `trans-` + `i` + `-ent` | 穿堂即逝的、瞬态的 | lasting for only a short time | `transit`、`transition` |
+| `idempotency` | `idem-` + `pot` + `-ency` | 重复调用效果不变 | property where repeated ops match one op | `idempotent`、`potential` |
+| `propagate` | `pro-` + `pag` + `-ate` | 向外扩散传播同步 | to spread or transmit through a medium | `propagation`、`backpropagation` |
+| `monotonically` | `mono-` + `ton` + `-ically` | 单向持续不折返地 | varying in one direction without reversal | `monotonic`、`monolith` |
+| `deterministic` | `de-` + `termin` + `-istic` | 结果唯一可复现的 | fully determined with no randomness | `determine`、`terminate` |
+| `contention` | `con-` + `tent` + `-tion` | 多方争抢共享资源 | competition over a shared resource | `contend`、`tension`、`extend` |
+| `coalesce` | `co-` + `al` + `-esce` | 零散块融合成整块 | to come together and merge into one mass | `coalescing`、`adolescent` |
+
+回看整段 140 词摘要，不用查一次词典即可提炼出完整系统逻辑：AtlasLog 针对异构硬件下的瞬态抖动重放与共享索引锁争用，靠单调纪元号保障跨分片传播后的确定性恢复，靠暂存环聚并相邻脏页再顺序刷盘，在 64 节点集群上将写吞吐提升 2.4 倍、p99 尾延迟压低 47%。读论文与 RFC 时，先用词根加系统常识一气读穿，只有整节读完仍反复出现的高价值词，再放进三问漏斗决定是否入库。
+
 ## 工程英语落地 Runbook
 
 按顺序勾选以下 9 项动作，本周即可把“英英释义 + Root & Flow + 间隔复习”接入日常工程流：

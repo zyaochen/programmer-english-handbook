@@ -234,6 +234,242 @@ $$T_{\text{week}} = 10\text{–}12\text{h} = T_{\text{speaking}}(4\text{–}5\te
 
 当查资料、写评审、听播客和讨论架构都不再需要提醒自己“我在学英语”，这本手册的使命便已落地。英语从不是程序员面前的应试考卷，它是直连全球一线工程智慧、与世界各地同行平等协作的通用接口。
 
+## 深度工程实战 Case Study
+
+前面的工具栈、Prompt 模板与双轨路线图都是静态图纸。下面四个脱敏实战案例分别对应高约束 AI 模拟面试、敏感延期邮件三档润色、12 周反内卷突击轨的纵向切片，以及 6 个月 B2.2 跃迁轨的半程调参复盘，可直接对照抄作业。
+
+### Case 1：一次完整的 8 轮 LLM 英文系统设计模拟面试交互实录
+
+很多工程师用大模型练英文面试，聊十分钟却像在和客气的陪聊寒暄：AI 动辄夸 `Great answer`，一次甩出四个问题，既不纠中式直译，也不顺着技术漏洞深挖。下面是一次套用模板一、围绕“热点缓存击穿与主库饱和”跑满 8 轮的完整交互。
+
+#### 启动指令（模板一 + 面试上下文）
+
+```text
+Role: Staff SWE running a 15-min English technical interview (Go/Redis/Kafka/PostgreSQL).
+Rules: Ask ONLY ONE question per turn; wait for my reply. Skip empty praise. Probe trade-offs, failure modes, latency/consistency, and metrics.
+After EVERY reply output:
+[Feedback]
+- Clarity (1–5): <score + short line>
+- Terminology: <flag Chinglish/imprecise terms or "None">
+- Natural Rewrite: <1 crisp sentence keeping my tech point>
+[Next Question] <1 follow-up on what I just said>
+Start by asking about a scaling/reliability issue I recently solved (2 min max).
+```
+
+#### 8 轮真实交互全稿（候选人 4 轮作答 × AI 严师 4 轮纠偏追问）
+
+```text
+[Turn 1 — AI] Walk me through a recent scaling or reliability incident: symptom, root cause, and fix.
+
+[Turn 2 — Candidate]
+Uh, last quarter our ticket service traffic suddenly become 5x bigger in a flash event. One hot key in Redis expire at same time, so many requests hit PostgreSQL directly. DB CPU go to 100%, error rate reach 18%. We add a lock before query DB and make cache time random, then it recover in 10 minutes.
+
+[Turn 3 — AI]
+[Feedback]
+- Clarity (1–5): 3/5 — Clear incident arc and 18% error metric; past-tense slips weaken precision.
+- Terminology: "expire at same time" -> "cache stampede"; "DB CPU go to 100%" -> "primary DB saturated"; "make cache time random" -> "randomized TTL jitter".
+- Natural Rewrite: "A 5x spike triggered a hot-key cache stampede that saturated primary PostgreSQL (18% errors); we mitigated it in 10 minutes with request coalescing and TTL jitter."
+[Next Question] Was that lock in-process or a Redis distributed lock, and what happens to p99 if the lock holder stalls?
+
+[Turn 4 — Candidate]
+First we think about Redis SETNX lock across 40 pods. If the holding pod crash or GC pause, other 39 pods wait until TTL finish, so latency very bad. Later we use Go singleflight per pod, so at most 40 reads hit DB, and DB can handle it.
+
+[Turn 5 — AI]
+[Feedback]
+- Clarity (1–5): 3.5/5 — Solid failure-mode intuition; verb tense shifts between past and present.
+- Terminology: "wait until TTL finish" -> "block until lease expiry"; "latency very bad" -> "p99 spikes"; "DB can handle it" -> "within DB read capacity".
+- Natural Rewrite: "We skipped Redis SETNX because a stalled holder forces 39 pods to block until lease expiry and spikes p99; per-pod Go singleflight capped DB misses at 40, within read capacity."
+[Next Question] With singleflight and TTL jitter, how do you avoid serving stale inventory right after a purchase?
+
+[Turn 6 — Candidate]
+Stale inventory cause oversell, so we never use cache for real deduction. Cache only serve read page like product list where 3s stale is fine. When item sell out, write service send a Kafka message to delete cache key, and DB update do version check.
+
+[Turn 7 — AI]
+[Feedback]
+- Clarity (1–5): 4/5 — Clean read/write consistency split; phrasing mirrors Chinese word order.
+- Terminology: "real deduction" -> "authoritative inventory decrement"; "read page" -> "read-heavy catalog views"; "send a Kafka message to delete cache key" -> "publish an async Kafka invalidation event"; "version check" -> "optimistic locking".
+- Natural Rewrite: "Authoritative decrements run on PostgreSQL with optimistic locking to prevent overselling; Redis serves read-heavy catalog views (3s staleness) backed by async Kafka invalidation."
+[Next Question] How did you verify this before the next peak, and which metric pages on-call first if stampedes return?
+
+[Turn 8 — Candidate]
+Before next peak, we ran a 2x QPS shadow-traffic load test with forced key expiration every 30s. If cache hit ratio drops below 92% while DB connection pool utilization stays above 75% for 60s, it pages on-call before p99 breaches our 250 ms SLO.
+
+[Turn 8 Feedback & Debrief — AI]
+[Feedback]
+- Clarity (1–5): 4.5/5 — Concrete load verification and paired leading indicators; clear step-up from Turn 2.
+- Terminology: None — Strong use of "shadow-traffic load test", "connection pool utilization", and "breaches our SLO". Minor article polish: "the next peak" / "the on-call engineer".
+- Natural Rewrite: "Before the next peak, we ran a 2x QPS shadow-traffic test with 30s forced expirations, pairing cache hit ratio (< 92%) and DB pool usage (> 75% for 60s) to page on-call before breaching our 250 ms p99 SLO."
+[Export to Anki] cache stampede | block until lease expiry | authoritative inventory decrement | optimistic locking
+```
+
+#### 为什么高约束 Prompt 远胜开放式闲聊
+
+候选人从 Turn 2 的 `make cache time random` 进化到 Turn 8 的 `shadow-traffic load test` 与 `breaches our 250 ms SLO`，关键在于规则把 AI 锁死在“纠偏 + 单题下钻”的窄通道里：
+
+| 对比维度 | 无护栏开放式闲聊 | 模板一高约束模拟面试 |
+|---|---|---|
+| 追问深度 | 一次抛 3 到 5 个宽泛问题，浮于表面 | 单轮只问 1 题，顺着锁、一致性与压测逐层深挖 |
+| 反馈信噪比 | 充斥空洞夸奖，跳过时态与中式直译 | 固定 Clarity、Terminology、Rewrite 三槽直指病灶 |
+| 即时迁移率 | 长段点评转头就忘，下轮重犯 | 每轮 1 句贴合原意的自然改写，下轮当场复用 |
+| 资产沉淀 | 结束即作废的聊天记录 | 结尾直出 4 条真实卡壳词块，30 秒导入 Anki |
+
+### Case 2：同一封敏感跨国延期英文邮件——三档语气润色与决策取舍
+
+上游受阻导致交付延期，是跨时区协作最易踩雷的文本：太生硬像甩锅，太委婉又让对方读完三段才发现下周二上线窗口保不住。本案例演示先脱敏、再用模板二一次跑出三档版本并拍板发送策略。
+
+#### 第一步：公网 AI 脱敏占位符替换对照
+
+| 原始要素类别 | 脱敏前原始草稿片段（示意） | 粘贴给 LLM 的脱敏占位符 |
+|---|---|---|
+| 服务与接口名 | `OrderBilling-LedgerAPI v2` | `Service-A (API v2)` |
+| 集群与主机地址 | `pg-west-03.prod.example (10.42.8.19)` | `Cluster-West primary DB` |
+| 数据与流量规模 | 4.8 亿行交易流水、85k QPS | `hundreds of millions of rows, high write load` |
+| 协作方与个人姓名 | `David Miller / London Checkout Team` | `Partner-Team-UK` |
+
+#### 第二步：中式生硬初稿（脱敏后喂入模板二）
+
+```text
+Context: Partner-Team-UK relies on Service-A API v2 cutover on May 12 before their launch freeze. Cluster-West backfill hit replication lag, so cutover slips 5 business days to May 19. API v1 compatibility shim stays active so their launch is unblocked.
+
+Draft:
+Hi Partner-Team-UK,
+Sorry to bother you very much. Recently we worked very hard on Service-A API v2 migration. Yesterday the database backfill on Cluster-West had serious replication lag because data is too big, and the DBA side told us we must slow down the batch speed. So I am afraid we cannot finish on May 12. We maybe need 5 more working days, around May 19. We can still keep API v1 working so your release won't fail. Please let us know if you have any problem. Sorry again, we will try our best to finish as soon as possible.
+```
+
+初稿踩中四颗中式地雷：开头 `Sorry to bother you very much` 消耗首屏；延期 5 天埋在第四句；`the DBA side told us` 显得推诿；结尾 `as soon as possible` 无法验证。
+
+#### 第三步：LLM 按模板二输出的三档改写全稿
+
+```text
+1. Direct:
+Subject: [Action Needed] Service-A API v2 cutover moved to May 19 (v1 shim active)
+
+Hi Partner-Team-UK,
+We are moving the Service-A API v2 cutover by 5 business days from May 12 to May 19. Your launch freeze is unblocked: the API v1 shim stays active through May 19.
+
+Cause & mitigation:
+- Cluster-West historical backfill exceeded our replication-lag ceiling.
+- We throttled the batch rate to protect production read latency (backfill ETA: May 17 + 48h shadow check).
+
+Next step: Confirm by Thu 16:00 UTC if keeping the v1 shim works for your checklist. Next update: Fri 12:00 UTC.
+
+2. Collaborative:
+Subject: Service-A API v2 cutover update — proposing May 19 with v1 shim
+
+Hi Partner-Team-UK,
+Flagging a schedule shift early so your launch freeze stays smooth: we need to move Service-A API v2 cutover from May 12 to May 19 (5 business days).
+
+Cluster-West backfill pushed replication lag above our safe ceiling, so we throttled batch speed to protect read latency (new ETA: May 17). Two options for your release:
+- Option A (Recommended): Keep the v1 shim through freeze and cut over on May 19.
+- Option B: Hold cutover until your post-freeze window for zero post-launch backend changes.
+
+Which option fits your plan best? Please let us know by Thu 16:00 UTC—happy to do a 15-min sync, and I will post a progress update Fri 12:00 UTC.
+
+3. Minimal:
+Heads-up @partner-team-uk: Moving Service-A API v2 cutover May 12 -> May 19 (5 business days) after throttling Cluster-West backfill for replication lag. API v1 shim stays live (launch freeze unaffected). Confirm Option A (May 19) vs. post-freeze by Thu 16:00 UTC; next update Fri 12:00 UTC.
+
+4. Three Takeaways (Chinese):
+- 坏消息与护栏首行并列：第一段亮出 May 19 与 v1 shim 不阻塞上线，消解首屏焦虑。
+- 工程权衡替代甩锅道歉：删掉重复道歉和“DBA 要求降速”，改为“为保护线上读延迟主动限流”。
+- 用 UTC 检查点替代“尽快”：用 Thu 16:00 UTC 截止与 Fri 12:00 UTC 同步点消除跨时区猜疑。
+```
+
+#### 第四步：发送决策取舍与 3 条可复用改写规则
+
+发版冻结前面对外部依赖方，邮件正文选第 2 档 `Collaborative`（用 Option A/B 把决定权交还对方，缓和被动接受延期的抵触），同步在共享频道贴第 3 档 `Minimal` 供项目经理一眼扫过；若对象是同一研发线内的高频低语境伙伴，直发第 1 档 `Direct` 最省彼此时间。由此沉淀 3 条可复用语法规则：
+
+- **规则 1（Bad News + Safety Net 首句绑定）**：风险或延期用 `We are moving X from <Date A> to <Date B>. <Impact boundary / mitigation>.` 直接开场，删光情绪暖场。
+- **规则 2（主动工程动词替代归因甩锅）**：用 `To protect <SLO>, we throttled <job>, shifting ETA to <Date>` 取代 `Team X told us to slow down`，把事故表述成受控权衡。
+- **规则 3（承诺绑定 UTC 时间戳与动作）**：把 `as soon as possible` 全部替换为 `Please confirm <choice> by <Day HH:MM UTC>; next update <Day HH:MM UTC>.`。
+
+### Case 3【示意】：全中文团队六级底子工程师的 12 周反内卷突击轨可观测日志
+
+以下是一份按轨道 A 跑满 84 天的教学示意日志。林工（化名）有 4 年后端经验，全中文团队，六级 465 分，每日只有早晚通勤各 15 分钟和午休 10 分钟碎片时间，目标是在不熬夜的前提下重建听说反射。
+
+#### 第 1 / 4 / 8 / 12 周 60 秒英文独白纵向切片（同题：近期解决的一次线上性能问题）
+
+```text
+[Week 1 — Baseline-Day01 | 63 words | Pauses >2s: 6 | Fillers: 8]
+Um, last week our order API become, uh, very slow at night. I look at Grafana and find DB CPU is 100%... (3s pause) ...because one SQL query don't have index and scan whole table. Uh, I add an index on user_id and created_at. Then latency go down from 2 seconds to, um, 80 ms, now it is okay.
+
+[Week 4 — Day28 | 82 words | Pauses >2s: 4 | Fillers: 5]
+Last week we saw a latency spike on our search service during peak hours. First, I checked Grafana and noticed p99 jumped from 120 ms to 1.5 seconds. Uh, from the slow query log, a newly deployed endpoint was doing a full table scan. Um, we rolled out a composite index online without locking writes and added a query timeout. Within five minutes, p99 returned to 110 ms.
+
+[Week 8 — Day56 | 98 words | Pauses >2s: 2 | Fillers: 3]
+Earlier this week, our notification worker backed up and delayed alerts by four minutes. Queue metrics showed consumer throughput dropped by half while Redis looked normal. From traces, a downstream webhook was hanging without a read timeout, tying up all goroutines. Forgetting the word "熔断", I paraphrased it as "a switch that stops calling a broken endpoint". We enforced a 3-second HTTP timeout and isolated slow webhooks into a retry queue; lag cleared in ten minutes.
+
+[Week 12 — Baseline-Day84 | 109 words | Pauses >2s: 1 | Fillers: 1]
+Last Tuesday we hit a 400 ms p99 spike on Service-B after a config rollout. Trace breakdown ruled out the database: our HTTP client was opening a fresh TLS connection per request because a timeout refactor disabled keep-alive. I rolled back the config in six minutes to restore the 90 ms baseline, then reproduced the leak in staging. For the permanent fix, we restored shared transport pooling, pinned idle-connection limits, and added an alert when new TLS handshakes exceed 20% of RPS.
+```
+
+回听 Day-01 与 Day-84 两条音轨，进步可量化：第 1 周充斥现在时与 3 秒死停；第 8 周忘词时能用 Oxford 3000 简单词 `a switch that stops calling a broken endpoint` 顺滑脱壳；第 12 周首句即亮出指标与触发事件，停顿压至 1 次。
+
+#### 第 6 周线上大促应急降级保活记录（反内卷机制生效现场）
+
+第 6 周林工负责的模块迎来流量高峰加值班，连续 5 天晚 10 点下班。按轨道 A 预案，他没有熬夜报复性补打卡，而是立即切入低功耗保活：
+
+- **周一、周三、周五**：仅花 4 分钟清完 Anki FSRS 到期词卡，通勤被动循环上周已听熟的 NotebookLM 音频 1 遍，零新增任务。
+- **周二、周四**：启用本周 2 天法定摆烂日，彻底合上英语应用保证睡眠。
+- **周日恢复**：大促收尾后花 15 分钟跑 1 次语音 LLM 沙盒，把值班真实词块（`drain traffic`、`connection leak`、`rollback trigger`）录入 Anki，第 7 周周一无缝回归。
+
+整个 12 周林工累计用掉 19 天法定摆烂日（周均 1.58 天），换来的是 84 天零断链、100% 完赛。
+
+#### 12 周月度可观测性仪表盘汇总表
+
+| 观测节点 | 盲听理解率（2 分钟新音频） | 60 秒独白停顿 >2s / 填充词 | 当月主动产出新词块 | 真实/高仿累计时长 | 累计法定摆烂日 | 下月 20% 重配去向 |
+|---|---|---|---|---|---|---|
+| Week 1（基线） | 42%（BBC 6 Min） | 6 次 / 8 个 | 4 个 | 1.8 小时 | 2 天 | 语音校准与 3 分钟独白习惯 |
+| Week 4（M1 末） | 55%（BBC 6 Min） | 4 次 / 5 个 | 16 个 | 7.6 小时 | 6 天 | 倾斜 20% 至会议句块反射 |
+| Week 8（M2 末） | 67%（VOA Tech / SE Daily） | 2 次 / 3 个 | 21 个 | 9.2 小时（含 W6 保活） | 13 天 | 倾斜 20% 至跨文化语用与短评 |
+| Week 12（M3 末） | 76%（SE Daily 常速） | 1 次 / 1 个 | 24 个 | 11.4 小时 | 19 天 | 验收过关，转每周 5 天 × 15 分钟巡航 |
+
+### Case 4【示意】：备战国际岗位工程师的 6 个月 B1.2 → B2.2 跃迁与半程调参实录
+
+下面是一份轨道 B 的 6 个月教学示意档案。陈工（化名）有 6 年分布式基础设施经验，初始基线 CEFR B1.2（读英文 RFC 无障碍，但一进架构辩论就高频卡顿），目标半年内拿下全英文系统设计面试并独立主持 10 分钟项目路演，每周稳定投入 10 小时。
+
+#### 每周 10 小时真实时间表（初始配比：口语 3.5h / 听力 3.0h / 写作 2.0h / 词块 1.5h）
+
+| 时段 | 周一至周五（合计 6.5 小时） | 周六（2.0 小时） | 周日（1.5 小时） |
+|---|---|---|---|
+| 早晚通勤（30 分钟/天） | 2.5h：循环 SE Daily / Changelog 或 NotebookLM RFC 音频（听） | — | — |
+| 午休（15 分钟/天） | 1.25h：Anki FSRS + 模板四收卡壳词块（词） | — | — |
+| 晚间聚焦（30–40 分钟/天） | 一/三/五：模板一 AI 语音追问或 3 分钟独白（1.75h，说）；二/四：PR/ADR 起草与模板二润色（1.0h，写） | 45m 真人对练 + 30m 录音挑错（说）；45m 精听架构分享记要点（听 0.5h + 写 0.25h） | 45m 英文 RFC/复盘精写（写 0.75h）；30m 脱稿语音复述（说 0.5h）；15m 词块整理（词 0.25h） |
+
+#### Month 1–6 逐月配比微调与半程纠偏日志
+
+| 月份 | 每周配比（说 / 听 / 写 / 词） | 盲听理解率 | 2 分钟基线（停顿 >2s / 填充词） | 主动产出新词块 | 核心交付与当月诊断 |
+|---|---|---|---|---|---|
+| Month 1 | 3.5h / 3.0h / 2.0h / 1.5h | 56% | 9 次 / 11 个 | 19 个 | 影子跟读 + 每日短日志；开口焦虑下降但句式偏碎 |
+| Month 2 | 3.5h / 3.0h / 2.0h / 1.5h | 65% | 8 次 / 8 个 | 22 个 | 接入每周 1 次 italki 真人课；能用 STAR 讲满 2 分钟 |
+| Month 3 | 3.5h / 3.0h / 2.0h / 1.5h | 74%（B2.1） | 7 次 / 7 个（仍停 B1.2） | 24 个 | 触发告警：听力跃升但口语滞后，追问权衡时卡死 |
+| Month 4（调参后） | 5.0h / 2.0h / 2.0h / 1.0h | 77% | 4 次 / 4 个 | 26 个 | 口语拉至 5.0h，真人提频至 2 次/周；打通 5 分钟往返讨论 |
+| Month 5 | 5.0h / 2.0h / 2.0h / 1.0h | 81% | 2 次 / 3 个 | 28 个 | 主持 2 次 15 分钟模拟评审 + 2 篇 700 词无指责复盘 |
+| Month 6 | 5.0h / 2.0h / 2.0h / 1.0h | 85%（B2.2） | 1 次 / 1 个 | 31 个 | 完成 10 分钟架构路演 + 开源社区合并 2 个英文 PR |
+
+#### 第 3 个月末半程调参实录：果断砍掉 1.5 小时“舒适区输入”
+
+第 3 个月末月度 Review 暴露出典型失衡：陈工常速播客盲听已达 74%（B2.1），英文 ADR 过 Grammarly 改动率低于 10%；但 2 分钟基线录音超 2 秒停顿仍有 7 次，一被追问跨区网络抖动的退化边界就退回中文直译。根因在于听播客与造词卡零社交压力，不知不觉吃掉每周 4.5 小时。陈工在 Month 4 首日执行三项硬调参：
+
+- **压降舒适区输入 1.5 小时**：通勤听力从 3.0 小时压至 2.0 小时（只精听 1 期并口头复述）；词卡整理锁死在每周 1.0 小时，只收实战卡死表达。
+- **口语输出从 3.5 小时拉到 5.0 小时**：新增 1.5 小时高对抗输出——45 分钟用模板一语音模式做无剧本压力追问，45 分钟脱稿口述刚写完的英文 Design Doc。
+- **引入每周 2 次真人语伴**：周三晚 30 分钟 italki 付费课，请工程背景导师专挑逻辑漏洞并随时打断；周六上午 45 分钟参与开源社区英文 Office Hours 或 Tandem 技术语伴互换，适应真实多口音插话。
+
+调参仅 4 周，Month 4 末基线停顿从 7 次腰斩至 4 次；第 5 个月起顺利控场 15 分钟模拟评审。
+
+#### 第 6 个月终极验收单：10 分钟英文架构路演复盘（多活读缓存与 Fencing Token 改造）
+
+第 6 个月第 4 周，陈工面向 1 位真人技术导师与 2 位开源社区同行完成 10 分钟路演 + 10 分钟开放 Q&A，全流程录音并逐项验收：
+
+| 验收维度 | B2.2 达标标准 | 实测表现证据 | 评分（1–5） | 巡航微调动作 |
+|---|---|---|---|---|
+| 开场定调与 BLUF | 60 秒内交代背景、目标边界与方案 | 48 秒讲清旧架构主从延迟与 Fencing Token 选型，无冗余寒暄 | 4.5 | 坚持 1 分钟内亮核心结论图 |
+| 结构过渡与路标词 | 切页切题有清晰口头路标 | 自然衔接 `Moving to failure modes...`、`That brings us to the trade-off...` | 4.5 | 压缩幻灯片字数，强化口头引导 |
+| 术语与量化精度 | 准确区分一致性、延迟与容量术语 | 精准使用 `split-brain window`、`monotonic fencing token`、`p99 tail latency` | 4.5 | 用模板四持续维护领域词块库 |
+| 10 分钟开放 Q&A | 接住突发质疑、不冷场超 3 秒 | 面对“租约续期失败如何回滚”，2 秒内先复述问题再分两条作答 | 4.0 | 遇陌生口音果断用 `Just to make sure I caught that...` 复核 |
+| 语速、停顿与填充词 | 135–155 词/分钟，超 2 秒停顿 ≤ 2 次 | 全程均速 142 词/分钟，超 2 秒停顿 1 次，仅 3 处 `um` | 4.5 | 转入巡航，每两周 1 次真人技术对话防退化 |
+
+四组案例覆盖从每日 15 分钟微习惯到每周 10 小时高强度冲刺的不同现实约束，底层铁律完全相通：拿掉情绪内耗，把 AI 当成带护栏的确定性编译器，把进步交给录音、盲听率与真实产出词块这几条客观趋势线验收。
+
 ## 工程英语落地 Runbook
 
 全书收官总检清单——今晚下班花 45 分钟完成前 6 项冷启动部署，随后按所选轨道跑起你的个人英语工程系统：

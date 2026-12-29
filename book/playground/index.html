@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>程序员英语手绘交互实验室 · Playground</title>
+  <title>程序员英语手绘交互实验室 V2 · Playground</title>
   <style>
     :root {
       --paper: #fcfbf7;
-      --paper-dot: #e7e2d5;
+      --paper-dot: #e6e0d2;
       --card: #ffffff;
       --card-soft: #f6f3ea;
       --ink: #1e2430;
-      --muted: #5b6475;
+      --muted: #5a6475;
       --border: #2c3547;
       --border-soft: #d5cfc0;
       --highlight: #fef08a;
@@ -39,1070 +39,1616 @@
       --border-soft: #313e56;
       --highlight: rgba(250, 204, 21, 0.25);
       --blue: #60a5fa;
-      --blue-soft: rgba(96, 165, 250, 0.14);
+      --blue-soft: rgba(96, 165, 250, 0.15);
       --green: #4ade80;
-      --green-soft: rgba(74, 222, 128, 0.14);
+      --green-soft: rgba(74, 222, 128, 0.15);
       --amber: #fbbf24;
-      --amber-soft: rgba(251, 191, 36, 0.14);
+      --amber-soft: rgba(251, 191, 36, 0.15);
       --red: #f87171;
-      --red-soft: rgba(248, 113, 113, 0.14);
+      --red-soft: rgba(248, 113, 113, 0.15);
       --purple: #c084fc;
-      --purple-soft: rgba(192, 132, 252, 0.14);
-      --shadow: 3px 3px 0 rgba(0, 0, 0, 0.42);
+      --purple-soft: rgba(192, 132, 252, 0.15);
+      --shadow: 3px 3px 0 rgba(0, 0, 0, 0.45);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       color: var(--ink);
       background-color: var(--paper);
-      background-image: radial-gradient(var(--paper-dot) 1.2px, transparent 1.2px);
+      background-image: radial-gradient(var(--paper-dot) 1.25px, transparent 1.25px);
       background-size: 20px 20px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       line-height: 1.65;
     }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 18px 64px; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 18px 16px 72px; }
+
+    /* Top Header */
     .topbar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 12px; padding: 14px 18px; margin-bottom: 18px;
+      gap: 12px; padding: 14px 18px; margin-bottom: 14px;
       background: var(--card); border: 2px solid var(--border);
-      border-radius: 16px 14px 18px 13px; box-shadow: var(--shadow);
+      border-radius: 16px 13px 18px 12px; box-shadow: var(--shadow);
     }
     .brand { display: flex; align-items: center; gap: 12px; }
-    .brand h1 {
-      margin: 0; font-size: 1.25rem; line-height: 1.3;
-      background: linear-gradient(transparent 58%, var(--highlight) 58%);
-      padding: 0 4px;
+    .brand-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      display: grid; place-items: center;
+      background: var(--highlight); border: 2px solid var(--border);
+      border-radius: 12px 15px 11px 14px; font-size: 1.35rem;
     }
-    .brand p { margin: 2px 0 0; font-size: 0.82rem; color: var(--muted); }
+    .brand h1 {
+      margin: 0; font-size: 1.22rem; line-height: 1.3;
+      background: linear-gradient(transparent 58%, var(--highlight) 58%);
+      padding: 0 4px; display: inline;
+    }
+    .brand p { margin: 3px 0 0; font-size: 0.8rem; color: var(--muted); }
     .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    /* Buttons */
     .btn {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 7px 13px; font-size: 0.84rem; font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 7px 12px; font-size: 0.83rem; font-weight: 600;
       color: var(--ink); background: var(--card);
       border: 1.8px solid var(--border); border-radius: 11px 13px 10px 12px;
       cursor: pointer; text-decoration: none; box-shadow: 2px 2px 0 rgba(30,36,48,0.12);
       transition: transform 0.1s ease, background 0.15s ease;
-    }
-    .btn:hover { transform: translate(-1px, -1px); background: var(--blue-soft); }
-    .btn.primary { background: var(--blue); color: #fff; border-color: var(--blue); }
-    .btn.primary:hover { filter: brightness(1.06); }
-    .btn.green { background: var(--green-soft); color: var(--green); border-color: var(--green); }
-    .btn.amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber); }
-    .btn.sm { padding: 4px 10px; font-size: 0.78rem; }
-
-    .badges-bar {
-      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
-      margin-bottom: 16px; padding: 10px 14px;
-      background: var(--card-soft); border: 1.5px dashed var(--border-soft); border-radius: 12px;
-      font-size: 0.8rem;
-    }
-    .badge-chip {
-      padding: 3px 10px; border-radius: 999px; border: 1.5px solid var(--border-soft);
-      color: var(--muted); background: var(--card); font-weight: 600;
-    }
-    .badge-chip.unlocked {
-      border-color: var(--green); color: var(--green); background: var(--green-soft);
-    }
-
-    .tabs {
-      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 18px;
-      scrollbar-width: thin;
-    }
-    .tab {
-      flex: 0 0 auto; padding: 9px 15px; font-size: 0.88rem; font-weight: 700;
-      color: var(--muted); background: var(--card);
-      border: 2px solid var(--border-soft); border-radius: 13px 11px 14px 10px;
-      cursor: pointer; transition: all 0.14s ease;
-    }
-    .tab.active {
-      color: var(--ink); border-color: var(--border); background: var(--highlight);
-      box-shadow: var(--shadow);
-    }
-    .panel { display: none; }
-    .panel.active { display: block; }
-
-    .card {
-      background: var(--card); border: 2px solid var(--border);
-      border-radius: 15px 13px 16px 14px; padding: 18px 20px;
-      box-shadow: var(--shadow); margin-bottom: 16px;
-    }
-    .card h2 {
-      margin: 0 0 8px; font-size: 1.12rem;
-      display: inline-block;
-      background: linear-gradient(transparent 62%, var(--highlight) 62%);
-      padding: 0 4px;
-    }
-    .card .sub { margin: 0 0 14px; font-size: 0.86rem; color: var(--muted); }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-
-    /* CEFR quiz */
-    .q-box {
-      padding: 13px 14px; background: var(--card-soft);
-      border: 1.5px solid var(--border-soft); border-radius: 12px; margin-bottom: 10px;
-    }
-    .q-head { font-weight: 700; font-size: 0.9rem; margin-bottom: 8px; }
-    .q-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 7px; }
-    .opt-btn {
-      text-align: left; padding: 8px 10px; font-size: 0.82rem; color: var(--ink);
-      background: var(--card); border: 1.5px solid var(--border-soft); border-radius: 9px;
-      cursor: pointer; line-height: 1.45;
-    }
-    .opt-btn.selected {
-      border-color: var(--blue); background: var(--blue-soft); font-weight: 600;
-    }
-    .bar-row { display: flex; align-items: center; gap: 10px; margin: 7px 0; font-size: 0.86rem; }
-    .bar-track {
-      flex: 1; height: 14px; background: var(--card-soft);
-      border: 1.5px solid var(--border); border-radius: 999px; overflow: hidden;
-    }
-    .bar-fill { height: 100%; background: var(--blue); transition: width 0.25s ease; }
-
-    /* Flashcards */
-    .flash-stage { max-width: 680px; margin: 0 auto; }
-    .flashcard {
-      position: relative; min-height: 290px; padding: 24px 24px 20px;
-      background: var(--card); border: 2.2px solid var(--border);
-      border-radius: 18px 15px 20px 14px; box-shadow: 5px 5px 0 rgba(30,36,48,0.14);
-      cursor: pointer; transition: transform 0.14s ease;
-    }
-    .flashcard:hover { transform: translateY(-2px); }
-    .tape {
-      position: absolute; top: -11px; left: 50%; transform: translateX(-50%) rotate(-1.5deg);
-      width: 96px; height: 22px; background: rgba(253, 224, 71, 0.72);
-      border: 1px solid rgba(180, 83, 9, 0.25); border-radius: 3px;
-    }
-    .word-big { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.02em; margin: 6px 0; }
-    .tag {
-      display: inline-block; padding: 2px 9px; font-size: 0.74rem; font-weight: 700;
-      border-radius: 999px; border: 1.5px solid var(--border-soft); margin-right: 6px;
-      background: var(--card-soft); color: var(--muted);
-    }
-    .tag.blue { border-color: var(--blue); color: var(--blue); background: var(--blue-soft); }
-    .tag.green { border-color: var(--green); color: var(--green); background: var(--green-soft); }
-    .tag.amber { border-color: var(--amber); color: var(--amber); background: var(--amber-soft); }
-    .tag.purple { border-color: var(--purple); color: var(--purple); background: var(--purple-soft); }
-    .root-box {
-      margin: 12px 0; padding: 11px 13px; border-radius: 10px;
-      background: var(--amber-soft); border: 1.5px dashed var(--amber); font-size: 0.88rem;
-    }
-    .ex-box {
-      margin: 10px 0; padding: 10px 12px; border-radius: 10px;
-      background: var(--blue-soft); border-left: 3.5px solid var(--blue); font-size: 0.88rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    }
-
-    /* Shell shedding */
-    textarea.sketch-input, input.sketch-input {
-      width: 100%; padding: 10px 12px; font-size: 0.9rem; color: var(--ink);
-      background: var(--card); border: 2px solid var(--border); border-radius: 10px;
       font-family: inherit;
     }
-    .shell-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 12px; }
-    .shell-item {
-      padding: 11px 12px; border-radius: 11px; background: var(--card-soft);
-      border: 1.5px solid var(--border-soft); font-size: 0.84rem;
-    }
-    .shell-item strong { display: block; margin-bottom: 4px; color: var(--blue); }
+    .btn:hover:not(:disabled) { transform: translate(-1px, -1px); background: var(--blue-soft); }
+    .btn:active:not(:disabled) { transform: translate(0, 0); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn.primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .btn.primary:hover:not(:disabled) { background: var(--blue); filter: brightness(1.07); }
+    .btn.green { background: var(--green-soft); color: var(--green); border-color: var(--green); }
+    .btn.amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber); }
+    .btn.red { background: var(--red-soft); color: var(--red); border-color: var(--red); }
+    .btn.purple { background: var(--purple-soft); color: var(--purple); border-color: var(--purple); }
+    .btn.active { background: var(--ink); color: var(--card); border-color: var(--ink); }
+    .btn.sm { padding: 4px 10px; font-size: 0.77rem; }
+    .btn.xs { padding: 3px 8px; font-size: 0.74rem; }
 
-    /* Chunks */
+    /* Global Audio Control Bar */
+    .audio-bar {
+      position: sticky; top: 8px; z-index: 40;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 9px 14px; margin-bottom: 14px;
+      background: var(--card); border: 2px solid var(--border);
+      border-radius: 13px 15px 12px 14px; box-shadow: var(--shadow);
+      font-size: 0.82rem;
+    }
+    .audio-status { display: flex; align-items: center; gap: 8px; min-width: 200px; flex: 1; }
+    .wave-dot {
+      width: 10px; height: 10px; border-radius: 50%; background: var(--muted); flex-shrink: 0;
+    }
+    .wave-dot.playing {
+      background: var(--green);
+      box-shadow: 0 0 0 0 rgba(21, 128, 61, 0.55);
+      animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(21, 128, 61, 0.55); }
+      70% { box-shadow: 0 0 0 8px rgba(21, 128, 61, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(21, 128, 61, 0); }
+    }
+    .audio-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .speed-group { display: inline-flex; border: 1.5px solid var(--border-soft); border-radius: 9px; overflow: hidden; }
+    .speed-btn {
+      border: 0; background: var(--card-soft); color: var(--muted); padding: 4px 8px;
+      font-size: 0.76rem; font-weight: 600; cursor: pointer; font-family: inherit;
+    }
+    .speed-btn.on { background: var(--blue); color: #fff; }
+
+    /* Achievement Badges */
+    .badges-bar {
+      display: flex; flex-wrap: wrap; gap: 7px; align-items: center;
+      margin-bottom: 14px; padding: 9px 13px;
+      background: var(--card-soft); border: 1.5px dashed var(--border-soft); border-radius: 12px;
+      font-size: 0.77rem;
+    }
+    .badge-chip {
+      padding: 3px 9px; border-radius: 999px; border: 1.5px solid var(--border-soft);
+      color: var(--muted); background: var(--card); transition: all 0.2s;
+    }
+    .badge-chip.earned {
+      border-color: var(--green); color: var(--green); background: var(--green-soft); font-weight: 700;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex; flex-wrap: wrap; gap: 7px; padding: 2px 0 8px;
+      margin-bottom: 12px;
+    }
+    .tab-btn {
+      flex-shrink: 0;
+      padding: 7px 11px; font-size: 0.82rem; font-weight: 700;
+      color: var(--muted); background: var(--card);
+      border: 2px solid var(--border-soft); border-radius: 11px 13px 10px 12px;
+      cursor: pointer; transition: all 0.14s; font-family: inherit;
+      white-space: nowrap;
+    }
+    .tab-btn:hover { color: var(--ink); border-color: var(--border); }
+    .tab-btn.active {
+      color: var(--ink); background: var(--highlight);
+      border-color: var(--border); box-shadow: 2px 2px 0 rgba(30,36,48,0.16);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; animation: fadeIn 0.18s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--card); border: 2px solid var(--border);
+      border-radius: 15px 13px 17px 14px; box-shadow: var(--shadow);
+      padding: 18px 20px; margin-bottom: 16px;
+    }
+    .card-soft {
+      background: var(--card-soft); border: 1.6px dashed var(--border-soft);
+      border-radius: 12px; padding: 14px 16px; margin-bottom: 14px;
+    }
+    .sec-title {
+      margin: 0 0 6px; font-size: 1.12rem; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    }
+    .sec-sub { margin: 0 0 14px; font-size: 0.86rem; color: var(--muted); }
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+      border: 1.3px solid var(--border-soft); background: var(--card-soft); color: var(--ink);
+    }
+    .pill.blue { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
+    .pill.green { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+    .pill.amber { border-color: var(--amber); background: var(--amber-soft); color: var(--amber); }
+    .pill.red { border-color: var(--red); background: var(--red-soft); color: var(--red); }
+    .pill.purple { border-color: var(--purple); background: var(--purple-soft); color: var(--purple); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .row-gap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .progress-track {
+      width: 100%; height: 10px; background: var(--card-soft);
+      border: 1.4px solid var(--border-soft); border-radius: 999px; overflow: hidden;
+    }
+    .progress-fill { height: 100%; background: var(--blue); transition: width 0.25s ease; }
+
+    /* Number Grid Selector */
+    .num-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .num-dot {
+      width: 32px; height: 30px; border-radius: 9px; border: 1.6px solid var(--border-soft);
+      background: var(--card); color: var(--muted); font-size: 0.78rem; font-weight: 700;
+      cursor: pointer; font-family: inherit;
+    }
+    .num-dot.cur { border-color: var(--border); background: var(--highlight); color: var(--ink); }
+    .num-dot.ok { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+    .num-dot.cur.ok { border-color: var(--border); box-shadow: inset 0 0 0 2px var(--green); }
+
+    /* Inputs & Textareas */
+    input[type="text"], textarea, select {
+      font-family: inherit; font-size: 0.9rem; color: var(--ink);
+      background: var(--card); border: 1.8px solid var(--border-soft);
+      border-radius: 10px; padding: 8px 11px; outline: none;
+    }
+    input[type="text"]:focus, textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-soft); }
+    .blank-input {
+      display: inline-block; min-width: 165px; max-width: 260px;
+      padding: 4px 9px; margin: 2px 4px;
+      border: none; border-bottom: 2.5px dashed var(--blue); border-radius: 6px 6px 0 0;
+      background: var(--blue-soft); font-weight: 700; font-size: 0.94rem;
+    }
+    .blank-input.good { border-bottom-color: var(--green); background: var(--green-soft); color: var(--green); }
+    .blank-input.bad { border-bottom-color: var(--red); background: var(--red-soft); color: var(--red); }
+
+    /* CEFR Option Radio */
+    .q-box {
+      padding: 13px 15px; border: 1.6px solid var(--border-soft); border-radius: 12px;
+      background: var(--card-soft); margin-bottom: 10px;
+    }
+    .q-title { font-weight: 700; font-size: 0.92rem; margin: 0 0 8px; }
+    .opt-list { display: grid; gap: 6px; }
+    .opt-label {
+      display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px;
+      background: var(--card); border: 1.5px solid var(--border-soft); border-radius: 9px;
+      cursor: pointer; font-size: 0.86rem; transition: border-color 0.12s;
+    }
+    .opt-label:hover { border-color: var(--blue); }
+    .opt-label.picked { border-color: var(--blue); background: var(--blue-soft); font-weight: 600; }
+    .opt-label.correct { border-color: var(--green); background: var(--green-soft); }
+    .opt-label.wrong { border-color: var(--red); background: var(--red-soft); }
+
+    /* Shadowing Marked Text */
+    .shadow-box {
+      padding: 16px 18px; border: 2px solid var(--border); border-radius: 13px;
+      background: var(--card-soft); font-size: 1.06rem; line-height: 1.9;
+      margin: 12px 0; letter-spacing: 0.01em;
+    }
+    .stress-word {
+      background: var(--highlight); padding: 1px 5px; border-radius: 5px;
+      font-weight: 800; color: var(--ink);
+    }
+    .slash-mark { color: var(--red); font-weight: 900; margin: 0 4px; }
+
+    /* Recording Box */
+    .rec-panel {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      padding: 12px 14px; border: 1.8px dashed var(--border); border-radius: 12px;
+      background: var(--card); margin-top: 12px;
+    }
+    .rec-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--red); display: inline-block; animation: pulse 0.9s infinite; }
+
+    /* Flashcard */
+    .flash-stage {
+      min-height: 270px; padding: 22px 24px;
+      border: 2.2px solid var(--border); border-radius: 18px 14px 20px 15px;
+      background: var(--card); box-shadow: 4px 4px 0 rgba(30,36,48,0.15);
+      cursor: pointer; transition: transform 0.15s ease;
+    }
+    .flash-stage:hover { transform: translateY(-1px); }
+    .flash-word { font-size: 1.95rem; font-weight: 900; letter-spacing: -0.02em; margin: 6px 0 4px; }
+    .flash-ipa { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.95rem; color: var(--blue); }
+    .flash-back { margin-top: 14px; padding-top: 14px; border-top: 2px dashed var(--border-soft); }
+    .kv-block { padding: 9px 12px; border-radius: 10px; margin-bottom: 8px; font-size: 0.89rem; }
+    .kv-block.root { background: var(--amber-soft); border-left: 4px solid var(--amber); }
+    .kv-block.en { background: var(--blue-soft); border-left: 4px solid var(--blue); }
+    .kv-block.flow { background: var(--purple-soft); border-left: 4px solid var(--purple); }
+    .kv-block.ex { background: var(--green-soft); border-left: 4px solid var(--green); }
+
+    /* Chunk Cards */
     .chunk-card {
-      padding: 13px 14px; background: var(--card); border: 1.8px solid var(--border-soft);
-      border-radius: 13px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+      background: var(--card); border: 1.8px solid var(--border);
+      border-radius: 13px 11px 15px 12px; padding: 13px 15px;
+      box-shadow: 2px 2px 0 rgba(30,36,48,0.1);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
     }
-    .chunk-en { font-weight: 700; font-size: 0.95rem; color: var(--ink); }
-    .chunk-bad { font-size: 0.78rem; color: var(--red); background: var(--red-soft); padding: 4px 8px; border-radius: 6px; }
-    .chunk-zh { font-size: 0.82rem; color: var(--muted); }
+    .chunk-en { font-size: 0.97rem; font-weight: 700; color: var(--ink); margin: 0; }
+    .chunk-bad {
+      font-size: 0.8rem; color: var(--red); background: var(--red-soft);
+      padding: 4px 8px; border-radius: 7px; margin: 0;
+    }
+    .chunk-zh { font-size: 0.82rem; color: var(--muted); margin: 0; }
 
-    /* 12-week tracker */
-    .week-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-    .week-card {
-      padding: 12px 13px; background: var(--card); border: 1.8px solid var(--border);
-      border-radius: 13px; box-shadow: 2px 2px 0 rgba(30,36,48,0.08);
+    /* Roadmap Checkboxes */
+    .week-row {
+      border: 1.6px solid var(--border-soft); border-radius: 12px;
+      padding: 12px 14px; margin-bottom: 10px; background: var(--card-soft);
     }
-    .week-title { font-weight: 700; font-size: 0.88rem; margin-bottom: 4px; }
-    .week-goal { font-size: 0.76rem; color: var(--muted); margin-bottom: 8px; min-height: 2.3em; }
-    .day-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
-    .day-cell {
-      aspect-ratio: 1; border-radius: 8px; border: 1.6px solid var(--border-soft);
-      background: var(--card-soft); color: var(--muted); font-size: 0.72rem; font-weight: 700;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      cursor: pointer; user-select: none;
+    .day-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .day-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 5px 10px; border-radius: 9px; border: 1.5px solid var(--border-soft);
+      background: var(--card); font-size: 0.78rem; font-weight: 600; cursor: pointer;
     }
-    .day-cell.done { background: var(--green-soft); border-color: var(--green); color: var(--green); }
-    .day-cell.rest { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
-    .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
-    .kpi {
-      padding: 12px; background: var(--card-soft); border: 1.8px solid var(--border);
-      border-radius: 12px; text-align: center;
-    }
-    .kpi .num { font-size: 1.45rem; font-weight: 800; color: var(--blue); }
-    .kpi .lbl { font-size: 0.76rem; color: var(--muted); }
-    .note-box {
-      padding: 11px 14px; border-radius: 11px; background: var(--purple-soft);
-      border: 1.5px dashed var(--purple); font-size: 0.83rem; color: var(--ink);
-    }
+    .day-pill.done { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+    .day-pill.rest { border-style: dashed; color: var(--amber); }
+
     .toast {
-      position: fixed; bottom: 20px; right: 20px; padding: 9px 15px;
-      background: var(--ink); color: var(--card); border-radius: 10px;
-      font-size: 0.82rem; font-weight: 600; opacity: 0; pointer-events: none;
-      transition: opacity 0.2s ease; z-index: 99;
+      position: fixed; bottom: 20px; right: 20px; z-index: 99;
+      padding: 10px 16px; border-radius: 11px; border: 2px solid var(--border);
+      background: var(--ink); color: var(--card); font-size: 0.84rem; font-weight: 700;
+      box-shadow: var(--shadow); opacity: 0; transform: translateY(10px);
+      pointer-events: none; transition: all 0.2s ease;
     }
-    .toast.show { opacity: 0.95; }
+    .toast.show { opacity: 1; transform: none; }
+
+    .muted { color: var(--muted); font-size: 0.83rem; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    @media (max-width: 680px) {
+      .wrap { padding: 12px 10px 60px; }
+      .card { padding: 14px; }
+      .flash-word { font-size: 1.55rem; }
+      .audio-bar { position: static; }
+    }
   </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="topbar">
-    <div class="brand">
-      <svg width="40" height="40" viewBox="0 0 44 44" aria-hidden="true">
-        <rect x="3" y="4" width="38" height="36" rx="9" fill="#fef08a" stroke="#1e2430" stroke-width="2.4"/>
-        <path d="M11 16 h22 M11 23 h16 M11 30 h11" stroke="#1e2430" stroke-width="2.3" stroke-linecap="round"/>
-        <circle cx="32" cy="29" r="5" fill="#2563eb" stroke="#1e2430" stroke-width="2"/>
-      </svg>
-      <div>
-        <h1>程序员英语手绘交互实验室</h1>
-        <p>CEFR 自测 · Root &amp; Flow 画面闪卡 · 口语脱壳演练 · 工程句块速查 · 12 周反内卷打卡（纯静态本地存储）</p>
-      </div>
-    </div>
-    <div class="top-actions">
-      <a class="btn" href="../">← 返回电子书阅读</a>
-      <button class="btn" id="themeBtn" type="button">切换暗色纸面</button>
-    </div>
-  </header>
-
-  <section class="badges-bar" id="badgesBar">
-    <strong>实验徽章：</strong>
-    <span class="badge-chip" id="b-cefr">1. 完成 CEFR 定位</span>
-    <span class="badge-chip" id="b-flash">2. 翻阅 5 张 Root &amp; Flow 卡</span>
-    <span class="badge-chip" id="b-shell">3. 完成 3 题口语脱壳</span>
-    <span class="badge-chip" id="b-chunk">4. 复制或跟读 3 条句块</span>
-    <span class="badge-chip" id="b-track">5. 打卡满 7 天微习惯</span>
-  </section>
-
-  <nav class="tabs" role="tablist">
-    <button class="tab active" data-tab="cefr" type="button">① CEFR 十分钟自测</button>
-    <button class="tab" data-tab="flash" type="button">② Root &amp; Flow 闪卡</button>
-    <button class="tab" data-tab="shell" type="button">③ 口语脱壳演练场</button>
-    <button class="tab" data-tab="chunks" type="button">④ 程序员高频句块库</button>
-    <button class="tab" data-tab="tracker" type="button">⑤ 12 周反内卷打卡</button>
-  </nav>
-
-  <!-- PANEL 1: CEFR -->
-  <section class="panel active" id="panel-cefr">
-    <div class="card">
-      <h2>十分钟工程英语 CEFR 四维自测</h2>
-      <p class="sub">按你在真实技术工作中的常态表现作答（不要按最紧张或查词典的状态选），提交后自动生成四维分布、CEFR 估级与本书阅读起点。</p>
-      <div id="cefrQuiz"></div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
-        <button class="btn primary" id="cefrSubmit" type="button">生成我的 CEFR 诊断报告</button>
-        <button class="btn" id="cefrReset" type="button">清空重测</button>
-      </div>
-    </div>
-    <div class="card" id="cefrResult" style="display:none;"></div>
-  </section>
-
-  <!-- PANEL 2: ROOT & FLOW FLASHCARDS -->
-  <section class="panel" id="panel-flash">
-    <div class="card">
-      <h2>Root &amp; Flow 画面记忆闪卡（20 张高频多义与工程辨析）</h2>
-      <p class="sub">告别中英一一死绑定：先读正面语境猜画面，再点击卡片翻面看「物理根画面 + 简明英英释义 + 工程原句」。支持浏览器原生语音朗读。</p>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center;">
-        <button class="btn sm" data-ffilter="all" type="button">全部 (20)</button>
-        <button class="btn sm" data-ffilter="poly" type="button">一词多义 Root &amp; Flow</button>
-        <button class="btn sm" data-ffilter="diff" type="button">极易混淆词对</button>
-        <button class="btn sm" data-ffilter="todo" type="button">仅看未掌握</button>
-        <span style="margin-left:auto;font-size:0.82rem;color:var(--muted);" id="flashStats"></span>
-      </div>
-      <div class="flash-stage">
-        <div class="flashcard" id="flashCard" tabindex="0">
-          <div class="tape"></div>
-          <div id="flashInner"></div>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px;">
-          <button class="btn" id="prevCard" type="button">← 上一张</button>
-          <button class="btn" id="speakCard" type="button">朗读例句</button>
-          <button class="btn green" id="markKnown" type="button">标记已掌握</button>
-          <button class="btn amber" id="markReview" type="button">加入待复习</button>
-          <button class="btn" id="nextCard" type="button">下一张 →</button>
+  <div class="wrap">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">✏️</div>
+        <div>
+          <h1>程序员英语手绘交互实验室 V2</h1>
+          <p>222 条真人感 Neural TTS（美/英/印三口音）· 8 大训练台 · 麦克风跟读对比 · 纯静态本地存档</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- PANEL 3: SHELL SHEDDING -->
-  <section class="panel" id="panel-shell">
-    <div class="card">
-      <h2>口语忘词 0.5 秒 Fallback：脱壳四法实战演练</h2>
-      <p class="sub">假设在全英文设计评审或故障会议里，你突然想不起目标专业术语。先用 3000 核心词在下方写出你的救场英语，再展开四条脱壳参考路由对比。</p>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;" id="shellPills"></div>
-      <div id="shellStage"></div>
-    </div>
-  </section>
-
-  <!-- PANEL 4: CHUNKS -->
-  <section class="panel" id="panel-chunks">
-    <div class="card">
-      <h2>程序员高频工程句块与 Code Review 降噪速查台</h2>
-      <p class="sub">覆盖站会、设计评审、故障桥接、听不清救场、Code Review、跨时区邮件、技术面试与跨文化解码。点击即可复制或听原生朗读。</p>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center;">
-        <input class="sketch-input" id="chunkSearch" placeholder="搜索场景或关键词，如 rollback / nit / clarify / latency / 拒绝..." style="max-width:340px;" />
-        <div id="chunkCats" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+      <div class="top-actions">
+        <a class="btn sm" href="../">← 返回电子书目录</a>
+        <button class="btn sm" id="themeBtn" type="button">🌙 切换深色</button>
       </div>
-      <div class="grid-2" id="chunkList"></div>
-    </div>
-  </section>
+    </header>
 
-  <!-- PANEL 5: 12-WEEK TRACKER -->
-  <section class="panel" id="panel-tracker">
-    <div class="card">
-      <h2>12 周反内卷微习惯打卡表（含每周 1–2 天法定摆烂日）</h2>
-      <p class="sub">点击每天方格循环切换状态：空（未打卡） → 绿勾（完成 15 分钟通关） → 琥珀休（法定摆烂日，无愧疚休息）。所有进度自动保存在当前浏览器。</p>
-      <div class="kpi-row" id="trackKpis"></div>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
-        <button class="btn sm" id="exportTrack" type="button">导出 JSON 备份</button>
-        <button class="btn sm" id="importTrack" type="button">导入备份</button>
-        <button class="btn sm" id="resetTrack" type="button">重置打卡记录</button>
+    <!-- Sticky Global Neural Audio Bar -->
+    <div class="audio-bar" role="region" aria-label="全局语音播放控制条">
+      <div class="audio-status">
+        <span class="wave-dot" id="waveDot"></span>
+        <span id="audioLabel"><strong>Neural TTS 就绪</strong>：点击任意 🔊 按钮播放真人感神经语音（222 条离线 MP3）</span>
       </div>
-      <div class="week-grid" id="weekGrid"></div>
-    </div>
-    <div class="note-box">
-      <strong>反内卷三条护栏提醒：</strong> ① 每天只盯 15 分钟最小启动下限，状态好才顺手加练；② 每周提前指定 1–2 天为法定摆烂日，防止一次上线通宵断签后彻底弃坑；③ 每满 30 天回听一次第 1 天的 3 分钟独白录音，用纵向对比代替每日焦虑。
-    </div>
-  </section>
-</div>
-<div class="toast" id="toast"></div>
-
-<script>
-(() => {
-  const LS = {
-    theme: "peh_theme_v1",
-    cefr: "peh_cefr_v1",
-    flash: "peh_flash_v1",
-    shell: "peh_shell_v1",
-    track: "peh_track_v1",
-    stats: "peh_stats_v1",
-  };
-  const load = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } };
-  const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-
-  const toastEl = document.getElementById("toast");
-  let toastTimer = null;
-  const toast = (msg) => {
-    toastEl.textContent = msg;
-    toastEl.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1900);
-  };
-
-  const speak = (text) => {
-    if (!("speechSynthesis" in window)) { toast("当前浏览器不支持语音合成"); return; }
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = "en-US";
-    u.rate = 0.96;
-    window.speechSynthesis.speak(u);
-    stats.chunkAct = (stats.chunkAct || 0) + 1;
-    save(LS.stats, stats);
-    renderBadges();
-  };
-
-  const stats = load(LS.stats, { cefrDone: false, flipped: 0, shellDone: [], chunkAct: 0 });
-
-  // Theme
-  const applyTheme = (t) => {
-    document.documentElement.setAttribute("data-theme", t);
-    document.getElementById("themeBtn").textContent = t === "dark" ? "切换暖白纸面" : "切换暗色纸面";
-    save(LS.theme, t);
-  };
-  applyTheme(load(LS.theme, "light"));
-  document.getElementById("themeBtn").onclick = () => {
-    applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
-  };
-
-  // Tabs
-  document.querySelectorAll(".tab").forEach((btn) => {
-    btn.onclick = () => {
-      document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
-      document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
-      btn.classList.add("active");
-      document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
-    };
-  });
-
-  // ==================== 1. CEFR QUIZ ====================
-  const CEFR_QS = [
-    { dim: "听力", q: "1. 参加一场 30 分钟常速全英文技术评审会议（无字幕）时：", opts: [
-      [1, "只能捕捉零星技术名词，基本跟不上讨论主线"],
-      [2, "慢速清晰发音能懂一半，一遇到连读或快语速就掉线"],
-      [3, "能听懂 70%–80% 核心结论与行动项，偶有口音需确认"],
-      [4, "无障碍捕捉技术权衡、言外之意与多国口音细节"]
-    ]},
-    { dim: "听力", q: "2. 通勤盲听 15 分钟英文技术播客（如 Changelog / NPR）时：", opts: [
-      [1, "不开字幕完全听成背景白噪声"],
-      [2, "必须调到 0.8x 并开英文字幕才能理解大意"],
-      [3, "1.0x 盲听能抓出主题、因果与主要案例"],
-      [4, "1.2x 倍速盲听依然轻松理解全部细节与幽默"]
-    ]},
-    { dim: "听力", q: "3. 线上故障桥接会中对方高速报出回滚步骤与指标时：", opts: [
-      [1, "几乎无法听清，全靠文字聊天框翻译"],
-      [2, "需要请对方多次放慢重述才能确认数字与动作"],
-      [3, "能跟上主要指令，对关键边界会主动复述确认"],
-      [4, "同步跟进并能在多方并发发言中迅速抓出矛盾点"]
-    ]},
-    { dim: "口语", q: "4. 在英文站会或评审会上临时被点名同步进展时：", opts: [
-      [1, "大脑空白，只能蹦出极短单词或依赖提前写好的逐字稿"],
-      [2, "能磕磕绊绊讲 30 秒，但遇到追问立刻卡壳冷场"],
-      [3, "能用清晰短句连续说 2–3 分钟，忘词时会换简单词解释"],
-      [4, "能自然切入讨论、礼貌反驳并临场掌控 5 分钟以上汇报"]
-    ]},
-    { dim: "口语", q: "5. 当你需要用英文解释一个复杂 bug 的根因与权衡方案时：", opts: [
-      [1, "完全说不出，只能发文字或让同事代讲"],
-      [2, "需要先在脑中逐字中译英，停顿长、语序明显偏中式"],
-      [3, "能按背景 → 根因 → 方案讲清逻辑，偶有语法小错不影响理解"],
-      [4, "句块脱口而出，能根据听众角色灵活调整技术深度与语气"]
-    ]},
-    { dim: "口语", q: "6. 会前两分钟和海外同事做 Small Talk 寒暄时：", opts: [
-      [1, "极度紧张，只敢回 Fine / Good 然后陷入沉默"],
-      [2, "能回答简单问候，但很难自然延展话题"],
-      [3, "能聊周末、时差或近况并顺滑切入正式议程"],
-      [4, "轻松自然接梗，能迅速拉近跨文化协作信任感"]
-    ]},
-    { dim: "阅读", q: "7. 阅读一份 15 页英文 RFC 或云厂商官方架构文档时：", opts: [
-      [1, "几乎必须全页机翻成中文才能看懂"],
-      [2, "能看懂大意，但遇到 30 词以上嵌套从句需要反复倒读"],
-      [3, "能靠三遍扫读抓主干与 RFC 2119 模态动词，仅偶查生词"],
-      [4, "阅读速度接近中文，能瞬间捕捉规范措辞中的细微边界"]
-    ]},
-    { dim: "阅读", q: "8. 排查开源框架源码注释与多层英文 Stack Trace 时：", opts: [
-      [1, "只能复制报错第一行去搜中文博客"],
-      [2, "能懂字面意思，但常漏掉 caveat / invariant 等隐藏警告"],
-      [3, "直接读英文注释和 Issue 讨论并快速定位触发前提"],
-      [4, "习惯直接参与上游 RFC 与源码 PR 讨论无阅读阻力"]
-    ]},
-    { dim: "阅读", q: "9. 读一篇英文工程长文（如系统复盘、技术趋势分析）时：", opts: [
-      [1, "读三段就因生词太多而关掉页面"],
-      [2, "需要频繁划词看中文翻译，读完一篇耗时超过半小时"],
-      [3, "能跳过非关键生词靠上下文推进，10 分钟提炼核心判断"],
-      [4, "轻松速读并能辨别作者论证漏洞与隐含前提"]
-    ]},
-    { dim: "写作", q: "10. 撰写英文 Git Commit、PR 描述与 Code Review 评语时：", opts: [
-      [1, "只写两三个单词（如 fix bug），复杂内容全靠机翻粘贴"],
-      [2, "能写清改了什么，但评审语气常偏生硬或中式冗长"],
-      [3, "能独立写清晰祈使句 Commit、四段 PR 与带 Nit 前缀的友善评语"],
-      [4, "行文简洁地道，能用纯文字在跨时区一轮收敛复杂评审"]
-    ]},
-    { dim: "写作", q: "11. 发送跨团队英文邮件（催进度、延期预警、拒绝需求）时：", opts: [
-      [1, "不知如何开头与把握礼貌分寸，写一封邮件要磨半小时"],
-      [2, "能套用固定模版，但经常铺垫太长、重点埋在末尾"],
-      [3, "习惯 BLUF 结论先行，能区分轻量聊天与正式邮件的语气梯度"],
-      [4, "能得体处理冲突降温、多方对齐与敏感优先级博弈"]
-    ]},
-    { dim: "写作", q: "12. 起草英文 Design Doc、ADR 或无指责故障复盘时：", opts: [
-      [1, "从未独立写过 200 词以上英文技术文档"],
-      [2, "先写完整中文再翻译，句式偏绕且易漏掉客观无指责规范"],
-      [3, "能直接用英文写清 Context / Trade-offs / UTC 时间线与整改项"],
-      [4, "文档可扫读性强、逻辑严密，可直接供国际团队做架构拍板"]
-    ]},
-  ];
-  let cefrAns = load(LS.cefr, {});
-
-  const renderCefrQuiz = () => {
-    const root = document.getElementById("cefrQuiz");
-    root.innerHTML = CEFR_QS.map((item, idx) => `
-      <div class="q-box">
-        <div class="q-head"><span class="tag blue">${item.dim}</span>${item.q}</div>
-        <div class="q-opts">
-          ${item.opts.map(([score, label]) => `
-            <button type="button" class="opt-btn ${cefrAns[idx] === score ? "selected" : ""}" data-q="${idx}" data-s="${score}">${label}</button>
-          `).join("")}
+      <div class="audio-controls">
+        <span class="muted">倍速</span>
+        <div class="speed-group" id="speedGroup">
+          <button class="speed-btn" data-rate="0.75" type="button">0.75x</button>
+          <button class="speed-btn" data-rate="0.9" type="button">0.9x</button>
+          <button class="speed-btn on" data-rate="1" type="button">1.0x</button>
+          <button class="speed-btn" data-rate="1.15" type="button">1.15x</button>
+          <button class="speed-btn" data-rate="1.25" type="button">1.25x</button>
         </div>
+        <button class="btn xs" id="loopBtn" type="button" title="开启后将循环播放当前原声">🔁 循环：关</button>
+        <button class="btn xs red" id="stopAudioBtn" type="button">⏹ 停止</button>
       </div>
-    `).join("");
-    root.querySelectorAll(".opt-btn").forEach((b) => {
-      b.onclick = () => {
-        cefrAns[Number(b.dataset.q)] = Number(b.dataset.s);
-        save(LS.cefr, cefrAns);
-        renderCefrQuiz();
-      };
-    });
-  };
+      <audio id="globalAudio" preload="none"></audio>
+    </div>
 
-  const renderCefrResult = () => {
-    const box = document.getElementById("cefrResult");
-    const keys = Object.keys(cefrAns);
-    if (keys.length < CEFR_QS.length) {
-      toast(`还有 ${CEFR_QS.length - keys.length} 题未选择，请全部答完`);
-      return;
-    }
-    const dims = { "听力": 0, "口语": 0, "阅读": 0, "写作": 0 };
-    CEFR_QS.forEach((item, idx) => { dims[item.dim] += cefrAns[idx]; });
-    const total = Object.values(dims).reduce((a, b) => a + b, 0); // 12..48
-    let level, desc, track, chapters;
-    if (total <= 18) {
-      level = "A2 → B1.1（基础重建期）";
-      desc = "已有零散词汇与阅读底子，但听口通道基本闲置。建议先跑 3 个月 B1 速成前置轨 + 12 周反内卷微习惯。";
-      track = "推荐路线：先建立每日 15 分钟微习惯 + 垃圾时间慢速循环泛听 + Oxford 3000 激活";
-      chapters = [
-        ["ENG-01 破除应试英语诅咒", "../01-break-the-exam-curse/"],
-        ["ENG-03 反内卷微习惯架构", "../03-anti-burnout-micro-habits/"],
-        ["ENG-05 无脑循环泛听双引擎", "../05-mindless-loop-listening/"],
-        ["ENG-07 3000 核心词与脱壳四法", "../07-3000-core-words-and-shell-shedding/"],
-      ];
-    } else if (total <= 29) {
-      level = "B1.1 → B1.2（读写可撑、听口卡壳期）";
-      desc = "这是绝大多数中国程序员的典型水位：文档勉强看懂，一开英文会就听糊或张不开嘴。重点打通连读解码、影子跟读与脱壳降级。";
-      track = "推荐路线：12 周反内卷突击轨（或 6 个月 B1.2 → B2.2 职场跃迁轨）";
-      chapters = [
-        ["ENG-04 语音编解码与多口音", "../04-phonetics-and-connected-speech/"],
-        ["ENG-05 无脑循环泛听双引擎", "../05-mindless-loop-listening/"],
-        ["ENG-06 影子跟读与词块反射", "../06-shadowing-and-chunk-reflex/"],
-        ["ENG-07 3000 核心词与脱壳四法", "../07-3000-core-words-and-shell-shedding/"],
-      ];
-    } else if (total <= 40) {
-      level = "B2.1 → B2.2（独立工程协作主力区）";
-      desc = "已具备跨国协作基础，下一阶段的核心收益在“精准度与影响力”：降噪高情商 Code Review、无指责复盘、复杂权衡口头表达与跨文化软拒绝解码。";
-      track = "推荐路线：6 个月后半程强化（专项工程写作 + 真实会议与演示高强度输出）";
-      chapters = [
-        ["ENG-10 高情商 Code Review 写作", "../10-commits-prs-and-code-review/"],
-        ["ENG-12 RFC、ADR 与无指责复盘", "../12-design-docs-adrs-and-postmortems/"],
-        ["ENG-13 会议与故障桥接即用句块", "../13-meetings-design-reviews-and-incident-calls/"],
-        ["ENG-15 跨文化语用与开源礼仪", "../15-cross-cultural-and-open-source-collab/"],
-      ];
-    } else {
-      level = "C1 进阶区（高阶工程领导力沟通）";
-      desc = "你的英语听说读写已无明显日常障碍。建议把重心放在跨文化谈判、开源社区维护、架构说服力与持续输出高质量英文技术演讲。";
-      track = "推荐路线：长效巡航 + 开源社区深度协作 + 公开技术大会演练";
-      chapters = [
-        ["ENG-12 技术方案与无指责复盘", "../12-design-docs-adrs-and-postmortems/"],
-        ["ENG-14 系统设计白板与三分钟演示", "../14-tech-interviews-and-demos/"],
-        ["ENG-15 跨文化语用与开源礼仪", "../15-cross-cultural-and-open-source-collab/"],
-        ["ENG-16 AI 私教与月度可观测复盘", "../16-ai-coach-and-12week-to-6month-roadmap/"],
-      ];
-    }
-    const weakest = Object.entries(dims).sort((a, b) => a[1] - b[1])[0][0];
-    box.style.display = "block";
-    box.innerHTML = `
-      <h2>诊断结论：${level}</h2>
-      <p class="sub">综合得分 <strong>${total} / 48</strong> · 当前首要短板维度：<span class="tag amber">${weakest}</span></p>
-      <p>${desc}</p>
-      <div style="margin:14px 0;">
-        ${Object.entries(dims).map(([d, v]) => `
-          <div class="bar-row">
-            <span style="width:42px;font-weight:700;">${d}</span>
-            <div class="bar-track"><div class="bar-fill" style="width:${Math.round((v / 12) * 100)}%"></div></div>
-            <span style="width:52px;text-align:right;font-weight:700;">${v}/12</span>
+    <!-- Achievement Badges -->
+    <div class="badges-bar" id="badgesBar"></div>
+
+    <!-- 8 Tabs -->
+    <nav class="tabs" role="tablist" aria-label="训练台切换">
+      <button class="tab-btn active" data-tab="listen" type="button">🎧 盲听与多口音 (20)</button>
+      <button class="tab-btn" data-tab="shadow" type="button">🎙️ 影子跟读 + 录音 (12)</button>
+      <button class="tab-btn" data-tab="flash" type="button">🌊 Root & Flow 闪卡 (50)</button>
+      <button class="tab-btn" data-tab="clinic" type="button">🩺 语气排雷诊所 (20)</button>
+      <button class="tab-btn" data-tab="shell" type="button">🪜 脱壳四法演练 (20)</button>
+      <button class="tab-btn" data-tab="chunks" type="button">⚡ 高频句块库 (80)</button>
+      <button class="tab-btn" data-tab="cefr" type="button">🎯 CEFR 四维自测 (16)</button>
+      <button class="tab-btn" data-tab="roadmap" type="button">📅 双轨打卡表</button>
+    </nav>
+
+    <!-- TAB 1: Listening & Multi-Accent Connected Speech (20) -->
+    <section class="panel active" id="panel-listen">
+      <div class="card">
+        <div class="row-between">
+          <div>
+            <h2 class="sec-title">🎧 盲听连读挖空 &amp; 三口音实战台 <span class="pill blue" id="listenStat">0 / 20 已攻克</span></h2>
+            <p class="sec-sub">先不看文字直接盲听（前 10 题支持 🇺🇸 美式 / 🇬🇧 英式 / 🇮🇳 印式实时切换对比），填出被连读弱读吞掉的关键词块，再核对声学拆解。</p>
           </div>
-        `).join("")}
+          <div class="row-gap">
+            <button class="btn sm" id="listenPrev" type="button">← 上一题</button>
+            <button class="btn sm" id="listenNext" type="button">下一题 →</button>
+          </div>
+        </div>
+        <div class="num-grid" id="listenGrid"></div>
+        <div id="listenStage"></div>
       </div>
-      <div class="root-box"><strong>下一步建议：</strong>${track}</div>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
-        ${chapters.map(([name, href]) => `<a class="btn sm" href="${href}">${name} →</a>`).join("")}
+    </section>
+
+    <!-- TAB 2: Shadowing + MediaRecorder Mic Comparison (12) -->
+    <section class="panel" id="panel-shadow">
+      <div class="card">
+        <div class="row-between">
+          <div>
+            <h2 class="sec-title">🎙️ 影子跟读与麦克风 A/B 对比台 <span class="pill green" id="shadowStat">0 / 12 已跟读</span></h2>
+            <p class="sec-sub">12 段 45–55 词真实工程口语独白（美/英/印男女自然原声）。建议流程：0.75x 划停顿 → 1.0x 滞后半秒影子跟读 → 录下自己版本与原声 A/B 对比。</p>
+          </div>
+          <div class="row-gap">
+            <button class="btn sm" id="shadowPrev" type="button">← 上一段</button>
+            <button class="btn sm" id="shadowNext" type="button">下一段 →</button>
+          </div>
+        </div>
+        <div class="num-grid" id="shadowGrid"></div>
+        <div id="shadowStage"></div>
       </div>
-    `;
-    stats.cefrDone = true;
-    save(LS.stats, stats);
-    renderBadges();
-    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  };
-  document.getElementById("cefrSubmit").onclick = renderCefrResult;
-  document.getElementById("cefrReset").onclick = () => {
-    cefrAns = {};
-    save(LS.cefr, cefrAns);
-    document.getElementById("cefrResult").style.display = "none";
-    renderCefrQuiz();
-    toast("已清空答题记录");
-  };
-  renderCefrQuiz();
-  if (Object.keys(cefrAns).length === CEFR_QS.length) renderCefrResult();
+    </section>
 
-  // ==================== 2. ROOT & FLOW FLASHCARDS ====================
-  const CARDS = [
-    { id: "flush", cat: "poly", word: "flush", ipa: "/flʌʃ/", prompt: "为什么冲马桶、缓存刷盘、脸突然通红全都是同一个词？",
-      root: "【物理根画面】猛地一股大水流或血气瞬间涌出、把槽里囤积的东西一次冲刷清空。",
-      en: "To clean or empty something by forcing a sudden flow through it; to send buffered data out to storage.",
-      flow: "日常：flush the toilet / flush with pride → 工程：flush disk buffers / flush the Redis cache",
-      ex: "Always flush the write buffer before closing the file descriptor to prevent silent data loss." },
-    { id: "yield", cat: "poly", word: "yield", ipa: "/jiːld/", prompt: "协程让出 CPU、公路让行标志、农田/理财收益率有什么共同画面？",
-      root: "【物理根画面】先主动向下弯腰让出空间或控制权，从而让别人先过或交出果实。",
-      en: "To give way or hand over control to another; to produce or provide as a natural result.",
-      flow: "交通：Yield to pedestrians → 金融：bond yield → 工程：coroutine yield / generator yields next item",
-      ex: "When the worker waits on network I/O, the coroutine yields control back to the event loop." },
-    { id: "drain", cat: "poly", word: "drain", ipa: "/dreɪn/", prompt: "下水道排水、手机掉电、服务优雅摘流怎么用一个动作串起来？",
-      root: "【物理根画面】拔开池底塞子，让池里存量液位平稳、彻底地流干，不再注入新水。",
-      en: "To cause liquid, energy, or in-flight traffic to flow away gradually until empty.",
-      flow: "生活：drain the sink / battery drain → 工程：drain connections / drain a node before maintenance",
-      ex: "We started draining traffic from Region B so all in-flight requests finish cleanly before restart." },
-    { id: "throttle", cat: "poly", word: "throttle", ipa: "/ˈθrɑːt.əl/", prompt: "摩托车节气门和网关限流为什么共用 throttle？",
-      root: "【物理根画面】一只手掐住细管或喉咙（throat 同源），收紧口径以控制单位时间通过的流量。",
-      en: "To restrict the flow, speed, or rate of something by narrowing its passage.",
-      flow: "机械：full throttle → 硬件：CPU thermal throttling → 后端：API rate throttling",
-      ex: "The gateway throttled bursty clients to 200 requests per second to protect the downstream database." },
-    { id: "fork", cat: "poly", word: "fork", ipa: "/fɔːrk/", prompt: "餐叉、岔路口、OS 派生进程、Git 复刻仓库背后的唯一画面是什么？",
-      root: "【物理根画面】原本单一的树干或道路，在某一点一分为二、各自向前分叉延伸。",
-      en: "To divide into two or more separate branches or copies that evolve independently.",
-      flow: "日常：a fork in the road → 系统：fork() child process → 开源：fork a repository",
-      ex: "The parent process forks a worker child that inherits open sockets via copy-on-write." },
-    { id: "graceful", cat: "poly", word: "graceful", ipa: "/ˈɡreɪs.fəl/", prompt: "舞姿优雅和服务器优雅停机/降级为什么都用 graceful？",
-      root: "【物理根画面】不跌跌撞撞、不轰然砸地，有缓冲、有体面地平稳落地收场。",
-      en: "Moving or failing in a smooth, controlled way without abrupt crashes or jarring disruption.",
-      flow: "日常：graceful landing → 工程：graceful shutdown / graceful degradation",
-      ex: "Under overload, the recommendation service falls back to cached popular items for graceful degradation." },
-    { id: "bark", cat: "poly", word: "bark", ipa: "/bɑːrk/", prompt: "狗叫、树皮、冲下属厉声吼叫，三个毫不相干的中文义怎么记？",
-      root: "【物理根画面】像粗糙砂纸摩擦一样的“粗粝、尖锐、带刺激感”的听觉或触觉质感。",
-      en: "A sharp, loud, rough sound; the tough, rough outer covering of a tree trunk.",
-      flow: "自然：dog's bark / tree bark → 职场修辞：bark orders at someone",
-      ex: "Instead of barking orders during an outage, the incident commander gives calm, explicit read-backs." },
-    { id: "spring", cat: "poly", word: "spring", ipa: "/sprɪŋ/", prompt: "春天、泉水、弹簧、突然跃起怎么用一个动态画面打包？",
-      root: "【物理根画面】被压在底下的能量蓄满后，骤然向上弹跳涌出地面。",
-      en: "To move or jump upward suddenly; a coiled elastic device, a natural water source, or the season of rebirth.",
-      flow: "自然：hot spring / spring season → 物理：coil spring → 动作：a bug sprang up in production",
-      ex: "New edge cases tend to spring up right after you enable a feature flag for 10% of users." },
-    { id: "burst", cat: "poly", word: "burst", ipa: "/bɜːrst/", prompt: "气球炸开、哄堂大笑、突发流量（bursty traffic）的共同意象？",
-      root: "【物理根画面】内部压力顶到极限，从中心向四周瞬间突破外壳、猛烈喷涌。",
-      en: "To break open suddenly from internal pressure; a short, intense surge of activity or traffic.",
-      flow: "日常：burst into laughter → 网络/云：traffic burst / burst capacity",
-      ex: "Token bucket limiters absorb short traffic bursts while keeping the long-term average rate bounded." },
-    { id: "pool", cat: "poly", word: "pool", ipa: "/puːl/", prompt: "水池、拼车（carpool）、数据库连接池的核心隐喻是什么？",
-      root: "【物理根画面】把零散资源先蓄进一个共享池塘，谁用谁舀一瓢、用完放回池里循环复用。",
-      en: "A shared reserve of resources, funds, or connections held together for collective reuse.",
-      flow: "生活：swimming pool / carpool → 工程：thread pool / connection pool / memory pool",
-      ex: "Reusing TCP sessions from a connection pool avoids paying the TLS handshake penalty on every query." },
-    { id: "pin", cat: "poly", word: "pin", ipa: "/pɪn/", prompt: "大头针、置顶消息、锁定依赖版本、绑核（CPU pinning）怎么一秒打通？",
-      root: "【物理根画面】拿一根图钉把会乱跑的纸张死死钉在木板指定坐标上，不许漂移。",
-      en: "To fasten or lock something firmly to a specific position, version, or hardware core.",
-      flow: "日常：pin a note → 工程：pin dependency versions / pin a thread to a CPU core",
-      ex: "Pin the container base image by SHA256 digest so CI builds remain deterministic across weeks." },
-    { id: "mitigate", cat: "diff", word: "mitigate vs resolve", ipa: "/ˈmɪt.ɪ.ɡeɪt/ vs /rɪˈzɑːlv/", prompt: "故障群里千万别混用：什么时候只能说 mitigate，不能说 resolve？",
-      root: "【画面辨析】mitigate 是先按住出血口止血降痛（根因可能还在）；resolve 是动完手术彻底拆掉病灶。",
-      en: "Mitigate: make harm less severe right now. Resolve: find the root cause and fix the problem completely.",
-      flow: "SRE 铁律：回滚成功只叫 mitigated，补完根因与护栏测试才叫 resolved。",
-      ex: "We mitigated customer impact in 6 minutes via rollback; engineering is still investigating to fully resolve the race condition." },
-    { id: "stale", cat: "diff", word: "stale vs expired", ipa: "/steɪl/ vs /ɪkˈspaɪərd/", prompt: "缓存文档里中文常全译成“过期”，stale 和 expired 到底差在哪？",
-      root: "【画面辨析】stale 像放了三天的旧面包——还能吃但已不新鲜（落后于最新主库）；expired 是牛奶跨过了保质期红线（TTL 到点显式失效）。",
-      en: "Stale: no longer fresh or up-to-date. Expired: explicitly past its valid time limit or TTL.",
-      flow: "HTTP 经典策略：stale-while-revalidate（先给微旧缓存兜底，后台异步刷新）。",
-      ex: "Serving slightly stale profile data beats returning 500s when the upstream cache entry has expired." },
-    { id: "deprecate", cat: "diff", word: "deprecate vs remove", ipa: "/ˈdep.rə.keɪt/ vs /rɪˈmuːv/", prompt: "写 API 变更公告时，写错这两个词会直接吓坏调用方！",
-      root: "【画面辨析】deprecate 是在旧桥口立一块“即将拆桥，请改走新桥”的黄牌（车还能开）；remove 是推土机把旧桥彻底炸平。",
-      en: "Deprecate: mark as discouraged for future use while keeping compatibility. Remove: delete completely so callers break.",
-      flow: "API 契约标准节奏：v2.1 deprecate → 给迁移窗口 → v3.0 remove。",
-      ex: "The v1 auth endpoint is deprecated in release 2.4 and scheduled to be removed in 3.0." },
-    { id: "authn", cat: "diff", word: "authenticate vs authorize", ipa: "AuthN vs AuthZ", prompt: "HTTP 401 和 403 分别对应哪一个？中文一个“鉴权”常把俩概念糊成一团。",
-      root: "【画面辨析】authenticate 是在机场过安检刷护照验明“你是谁”（401）；authorize 是登机口看你机票能不能进头等舱“你能干啥”（403）。",
-      en: "Authenticate: verify who you are. Authorize: verify what actions or resources you are allowed to access.",
-      flow: "记忆口诀：AuthN = Name（是谁）；AuthZ = Zone（能进哪个区）。",
-      ex: "The token authenticated the user, but RBAC rejected the request because they are not authorized to delete buckets." },
-    { id: "crunchy", cat: "diff", word: "crunchy vs crispy", ipa: "/ˈkrʌn.tʃi/ vs /ˈkrɪs.pi/", prompt: "中文字典里全写着“脆的”，母语者嚼胡萝卜和薯片却绝不会用混！",
-      root: "【画面辨析】crunchy 是厚实、硬韧、需要牙齿用力嚼出低沉咔嚓声（生胡萝卜/坚果）；crispy 是轻薄、干爽、一碰即碎的高音脆响（薯片/炸洋葱）。",
-      en: "Crunchy: dense, firm, loud low-pitched chew (nuts, carrots). Crispy: light, thin, fragile, sharp snap (potato chips).",
-      flow: "这就是为什么背单词要脱离笼统中文，直接记物理感官画面。",
-      ex: "I prefer crunchy roasted almonds over crispy potato chips during late-night debugging." },
-    { id: "concurrency", cat: "diff", word: "concurrency vs parallelism", ipa: "并发 vs 并行", prompt: "面试官最爱追问的英文辨析：单核 CPU 能 concurrency 吗？能 parallelism 吗？",
-      root: "【画面辨析】concurrency 是一位大厨在切菜与看汤锅之间巧妙交替调度（结构设计）；parallelism 是两位大厨同时用两口锅开炒（物理执行）。",
-      en: "Concurrency: dealing with multiple tasks by structuring interleaved progress. Parallelism: executing multiple computations simultaneously.",
-      flow: "Rob Pike 名言：Concurrency is about dealing with lots of things at once; parallelism is about doing lots of things at once.",
-      ex: "Single-threaded async runtimes provide high concurrency for I/O without true CPU parallelism." },
-    { id: "caveat", cat: "poly", word: "caveat", ipa: "/ˈkæv.i.æt/", prompt: "在 RFC、论文和源码注释里看见 Caveat: 冒号时，作者在警告你什么？",
-      root: "【物理根画面】拉丁语原意“小心提防”，像签合同前用红笔圈出来的免责暗坑与前提条件。",
-      en: "A warning or specific limitation to keep in mind before relying on a claim, API, or optimization.",
-      flow: "技术文档高频搭配：with one important caveat / a major caveat to note is...",
-      ex: "This lock-free queue triples throughput, with one caveat: it only supports a single consumer thread." },
-    { id: "invariant", cat: "poly", word: "invariant", ipa: "/ɪnˈver.i.ənt/", prompt: "看到源码注释写 // Invariant: ... 时，为什么绝对不能随手重构破坏它？",
-      root: "【物理根画面】in-（不）+ vary（变）= 无论风吹浪打、并发切换，系统必须永远守住的底线等式。",
-      en: "A condition or property that must always remain true across every valid state transition.",
-      flow: "并发与分布式核心词：loop invariant / safety invariant / maintain the invariant。",
-      ex: "Invariant: commitIndex is monotonically non-decreasing and never exceeds the length of the local log." },
-    { id: "backpressure", cat: "poly", word: "backpressure", ipa: "/ˈbækˌpreʃ.ər/", prompt: "流体力学里的“背压”怎么变成流处理系统防 OOM 的救命机制？",
-      root: "【物理根画面】下游水管太细排不动水时，水压反向顶回上游水泵，迫使上游自动放慢抽水速度。",
-      en: "A feedback signal pushed upstream by a slower consumer to slow down producers and prevent unbounded buffering.",
-      flow: "常见表达：apply backpressure / propagate backpressure upstream。",
-      ex: "Without end-to-end backpressure, a slow storage sink quickly causes the ingestion gateway to OOM." },
-  ];
+    <!-- TAB 3: Root & Flow Flashcards (50) -->
+    <section class="panel" id="panel-flash">
+      <div class="card">
+        <div class="row-between">
+          <div>
+            <h2 class="sec-title">🌊 Root &amp; Flow 画面闪卡 <span class="pill purple" id="flashStat">0 / 50 已掌握</span></h2>
+            <p class="sec-sub">30 个高频工程/生活多义词 + 20 组极易混词对。点击卡片翻面看物理根画面与英英释义，支持快捷键 <kbd class="mono">Space</kbd> 翻面、<kbd class="mono">←/→</kbd> 切卡。</p>
+          </div>
+          <div class="row-gap">
+            <input type="text" id="flashSearch" placeholder="搜索单词或中文画面..." style="width: 210px;" />
+          </div>
+        </div>
+        <div class="row-gap" style="margin-bottom: 14px;" id="flashFilters">
+          <button class="btn sm active" data-cat="all" type="button">全部 (50)</button>
+          <button class="btn sm" data-cat="poly" type="button">核心多义词 (30)</button>
+          <button class="btn sm" data-cat="diff" type="button">极易混词对 (20)</button>
+          <button class="btn sm" data-cat="todo" type="button">仅看未掌握</button>
+        </div>
+        <div id="flashStage"></div>
+      </div>
+    </section>
 
-  let flashState = load(LS.flash, {}); // id -> 'known' | 'review'
-  let flashFilter = "all";
-  let flashIdx = 0;
-  let flashFlipped = false;
+    <!-- TAB 4: Code Review / Cross-Cultural / Email Tone Clinic (20) -->
+    <section class="panel" id="panel-clinic">
+      <div class="card">
+        <div class="row-between">
+          <div>
+            <h2 class="sec-title">🩺 工程英语语气排雷诊所 <span class="pill amber" id="clinicStat">0 / 20 已答对</span></h2>
+            <p class="sec-sub">20 道真实踩坑改写题：Code Review 去攻击性、跨文化礼貌软拒绝解码、BLUF 邮件、无指责故障复盘与开源维护者礼仪。每题附高分原声朗读。</p>
+          </div>
+          <div class="row-gap">
+            <button class="btn sm" id="clinicPrev" type="button">← 上一题</button>
+            <button class="btn sm" id="clinicNext" type="button">下一题 →</button>
+          </div>
+        </div>
+        <div class="row-gap" style="margin-bottom: 10px;" id="clinicFilters"></div>
+        <div class="num-grid" id="clinicGrid"></div>
+        <div id="clinicStage"></div>
+      </div>
+    </section>
 
-  const getFilteredCards = () => CARDS.filter((c) => {
-    if (flashFilter === "poly") return c.cat === "poly";
-    if (flashFilter === "diff") return c.cat === "diff";
-    if (flashFilter === "todo") return flashState[c.id] !== "known";
-    return true;
-  });
+    <!-- TAB 5: Shell Shedding 4-Method Drill (20) -->
+    <section class="panel" id="panel-shell">
+      <div class="card">
+        <div class="row-between">
+          <div>
+            <h2 class="sec-title">🪜 忘词 0.5 秒脱壳四法演练 <span class="pill green" id="shellStat">0 / 20 已练过</span></h2>
+            <p class="sec-sub">开会突然卡住一个高级技术词怎么办？先自己试着用 3000 基础词写出绕道表达，再揭晓「同义降级 / 物理画面 / 正反举例 / 万能小词」四法并听原声。</p>
+          </div>
+          <div class="row-gap">
+            <button class="btn sm" id="shellPrev" type="button">← 上一题</button>
+            <button class="btn sm" id="shellNext" type="button">下一题 →</button>
+          </div>
+        </div>
+        <div class="num-grid" id="shellGrid"></div>
+        <div id="shellStage"></div>
+      </div>
+    </section>
 
-  const renderFlash = () => {
-    const list = getFilteredCards();
-    const knownCnt = CARDS.filter((c) => flashState[c.id] === "known").length;
-    document.getElementById("flashStats").textContent = `已掌握 ${knownCnt} / ${CARDS.length} 张`;
-    document.querySelectorAll("[data-ffilter]").forEach((b) => {
-      b.classList.toggle("primary", b.dataset.ffilter === flashFilter);
-    });
-    const inner = document.getElementById("flashInner");
-    if (!list.length) {
-      inner.innerHTML = `<div style="text-align:center;padding:60px 10px;"><h3>当前筛选下的卡片已全部掌握</h3><p class="sub">切换回「全部」可随时复盘。</p></div>`;
+    <!-- TAB 6: 80 High-Frequency Chunks Library -->
+    <section class="panel" id="panel-chunks">
+      <div class="card">
+        <div class="row-between">
+          <div>
+            <h2 class="sec-title">⚡ 程序员 80 条高频实战句块库 <span class="pill blue" id="chunkCount">显示 80 / 80 条</span></h2>
+            <p class="sec-sub">覆盖 9 大真实工作场景，每条都附「❌ 中式避坑对比 + 🔊 真人神经原声 + 📋 一键复制 + ⭐ 收藏」。</p>
+          </div>
+          <input type="text" id="chunkSearch" placeholder="按英文/中文/场景关键词过滤..." style="width: 240px;" />
+        </div>
+        <div class="row-gap" style="margin-bottom: 14px;" id="chunkCats"></div>
+        <div class="grid-2" id="chunkGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 7: CEFR 16-Question 4-Dim Self-Assessment -->
+    <section class="panel" id="panel-cefr">
+      <div class="card">
+        <div class="row-between">
+          <div>
+            <h2 class="sec-title">🎯 CEFR 四维 10 分钟精准自测 <span class="pill blue" id="cefrProg">已答 0 / 16</span></h2>
+            <p class="sec-sub">对照真实工程场景（听、说、读、写各 4 题）诚实打分，立刻生成你的四维雷达短板与专属章节/路线推荐。</p>
+          </div>
+          <button class="btn sm red" id="cefrReset" type="button">清空重测</button>
+        </div>
+        <div class="progress-track" style="margin-bottom: 16px;">
+          <div class="progress-fill" id="cefrBar" style="width: 0%;"></div>
+        </div>
+        <div id="cefrResult"></div>
+        <div id="cefrList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 8: 12-Week & 6-Month Dual-Track Roadmap -->
+    <section class="panel" id="panel-roadmap">
+      <div class="card">
+        <div class="row-between">
+          <div>
+            <h2 class="sec-title">📅 双轨打卡表：12 周反内卷 &amp; 6 个月 B2.2</h2>
+            <p class="sec-sub">所有勾选与复盘笔记仅保存在浏览器本地（localStorage），支持一键导出/导入 JSON 跨设备备份。</p>
+          </div>
+          <div class="row-gap">
+            <button class="btn sm primary" id="track12Btn" type="button">12 周反内卷轨</button>
+            <button class="btn sm" id="track6Btn" type="button">6 个月强化轨</button>
+            <button class="btn sm" id="exportBtn" type="button">⬇ 导出进度</button>
+            <button class="btn sm" id="importBtn" type="button">⬆ 导入进度</button>
+            <input type="file" id="importFile" accept=".json" style="display:none" />
+          </div>
+        </div>
+        <div id="roadmapStage"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="./data.js"></script>
+  <script>
+  (function () {
+    const D = window.PEH_DATA;
+    if (!D) {
+      document.body.innerHTML = '<div style="padding:40px;font-family:sans-serif">未能加载 data.js，请确认在完整站点目录打开本页。</div>';
       return;
     }
-    if (flashIdx >= list.length) flashIdx = 0;
-    if (flashIdx < 0) flashIdx = list.length - 1;
-    const c = list[flashIdx];
-    const st = flashState[c.id];
-    const stTag = st === "known" ? `<span class="tag green">已掌握</span>` : st === "review" ? `<span class="tag amber">待复习</span>` : `<span class="tag">新卡片</span>`;
-    if (!flashFlipped) {
-      inner.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <div><span class="tag ${c.cat === "diff" ? "purple" : "blue"}">${c.cat === "diff" ? "近义词微差" : "Root & Flow 多义"}</span>${stTag}</div>
-          <span style="font-size:0.8rem;color:var(--muted);">${flashIdx + 1} / ${list.length}</span>
-        </div>
-        <div class="word-big">${c.word}</div>
-        <div style="font-size:0.88rem;color:var(--muted);margin-bottom:16px;">${c.ipa}</div>
-        <div class="root-box"><strong>先在脑中构想画面：</strong>${c.prompt}</div>
-        <p style="text-align:center;color:var(--muted);font-size:0.84rem;margin-top:26px;">点击卡片任意位置翻面，查看物理根画面与工程原句 ↻</p>
-      `;
-    } else {
-      inner.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-          <div><strong>${c.word}</strong> <span style="color:var(--muted);font-size:0.84rem;">${c.ipa}</span></div>
-          ${stTag}
-        </div>
-        <div class="root-box">${c.root}</div>
-        <p style="font-size:0.86rem;margin:8px 0;"><strong>简明英英释义：</strong>${c.en}</p>
-        <p style="font-size:0.84rem;margin:6px 0;color:var(--muted);"><strong>语义流动：</strong>${c.flow}</p>
-        <div class="ex-box">${c.ex}</div>
-      `;
-    }
-  };
-  document.getElementById("flashCard").onclick = () => {
-    flashFlipped = !flashFlipped;
-    if (flashFlipped) {
-      stats.flipped = (stats.flipped || 0) + 1;
-      save(LS.stats, stats);
+
+    const STORAGE_KEY = 'peh_v2_state';
+    const defaultState = {
+      theme: 'light',
+      tab: 'listen',
+      rate: 1,
+      loop: false,
+      cefr: {},
+      listenIdx: 0,
+      listenAccent: 'us',
+      listenSolved: {},
+      shadowIdx: 0,
+      shadowMarked: true,
+      shadowDone: {},
+      flashCat: 'all',
+      flashIdx: 0,
+      flashRating: {}, // id -> 'hard'|'mid'|'good'
+      clinicCat: '全部',
+      clinicIdx: 0,
+      clinicAns: {}, // id -> picked index
+      shellIdx: 0,
+      shellNotes: {},
+      shellDone: {},
+      chunkCat: '全部',
+      chunkFav: {},
+      chunkHeard: {},
+      roadmapTrack: '12w',
+      w12Checks: {},
+      w12Notes: {},
+      m6Checks: {}
+    };
+
+    let state = Object.assign({}, defaultState);
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      state = Object.assign({}, defaultState, saved);
+    } catch (_) {}
+
+    function save() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
       renderBadges();
     }
-    renderFlash();
-  };
-  document.getElementById("prevCard").onclick = () => { flashIdx--; flashFlipped = false; renderFlash(); };
-  document.getElementById("nextCard").onclick = () => { flashIdx++; flashFlipped = false; renderFlash(); };
-  document.getElementById("speakCard").onclick = () => {
-    const list = getFilteredCards();
-    if (list[flashIdx]) speak(list[flashIdx].ex);
-  };
-  document.getElementById("markKnown").onclick = () => {
-    const list = getFilteredCards();
-    if (!list[flashIdx]) return;
-    flashState[list[flashIdx].id] = "known";
-    save(LS.flash, flashState);
-    toast("已标记为掌握");
-    flashIdx++; flashFlipped = false; renderFlash();
-  };
-  document.getElementById("markReview").onclick = () => {
-    const list = getFilteredCards();
-    if (!list[flashIdx]) return;
-    flashState[list[flashIdx].id] = "review";
-    save(LS.flash, flashState);
-    toast("已加入待复习队列");
-    flashIdx++; flashFlipped = false; renderFlash();
-  };
-  document.querySelectorAll("[data-ffilter]").forEach((b) => {
-    b.onclick = () => { flashFilter = b.dataset.ffilter; flashIdx = 0; flashFlipped = false; renderFlash(); };
-  });
-  renderFlash();
 
-  // ==================== 3. SHELL SHEDDING DRILL ====================
-  const SHELLS = [
-    { id: "idem", term: "idempotent（幂等）", scene: "评审支付重试接口时，想表达“这个接口必须幂等，重试两次不能重复扣款”，但瞬间忘了 idempotent 怎么念。",
-      r1: "safe to retry / repeatable without side effects",
-      r2: "Running the same request twice should give the exact same result and never charge the user twice.",
-      r3: "We need retries to stay safe even if the client sends the request again.",
-      r4: "Make sure duplicate calls don't break anything on our side." },
-    { id: "cb", term: "circuit breaker（熔断器）", scene: "讨论下游雪崩防护时，突然想不起 circuit breaker 这个组合词。",
-      r1: "safety switch / automatic cut-off",
-      r2: "A safety switch that stops calling a failing service for a short time until it recovers.",
-      r3: "We should fail fast automatically whenever downstream errors spike above 5%.",
-      r4: "Let's put a guard in front of that dependency so it doesn't drag us down." },
-    { id: "throt", term: "throttling（限流）", scene: "突发流量把数据库打满，想提议给单用户加限流，却忘了 throttling / rate limiting。",
-      r1: "slow down / cap requests",
-      r2: "We should limit how many requests each user can send per second so the database stays healthy.",
-      r3: "Let's slow down noisy callers before they overload the shared cluster.",
-      r4: "We need some kind of speed cap on incoming traffic." },
-    { id: "obs", term: "observability（可观测性）", scene: "上线前检查监控日志链路，突然卡在 observability 怎么拼读。",
-      r1: "visibility / insight into the system",
-      r2: "We need enough logs, metrics, and traces to see what's actually going on inside the service.",
-      r3: "Right now we're flying blind when something slows down in production.",
-      r4: "Let's make sure we can easily see where requests get stuck." },
-    { id: "race", term: "race condition（竞态条件）", scene: "复盘一个偶发数据覆盖 Bug，忘了 race condition 怎么说。",
-      r1: "timing bug / ordering conflict",
-      r2: "Two requests update the same record at the exact same time, and whichever finishes last overwrites the other.",
-      r3: "The result depends on which thread happens to win first.",
-      r4: "It's a weird timing issue that only shows up under heavy concurrent writes." },
-    { id: "cold", term: "cold start（冷启动）", scene: "解释为什么 Serverless 函数或刚扩容节点首条请求特别慢。",
-      r1: "first-run delay / warm-up cost",
-      r2: "The very first request takes much longer because the instance has to boot up and load caches from scratch.",
-      r3: "Fresh containers need a few seconds to warm up before serving normal latency.",
-      r4: "That spike only happens when a brand-new instance spins up." },
-    { id: "deg", term: "graceful degradation（优雅降级）", scene: "讨论高峰期如果推荐服务挂了，主页面应该降级而不是整页白屏。",
-      r1: "safe fallback / partial mode",
-      r2: "Even if the recommendation service goes down, the page should still load with default items instead of crashing.",
-      r3: "We want the site to fall back cleanly to basic features under stress.",
-      r4: "Let's keep the core flow alive even when optional features fail." },
-    { id: "mig", term: "zero-downtime migration（零停机迁移）", scene: "给数据库加字段切表，想强调迁移过程中不能中断线上读写。",
-      r1: "live switch / seamless move",
-      r2: "We'll move the data over in steps while live traffic keeps running, with no service outage.",
-      r3: "Users shouldn't notice any interruption while we switch to the new table.",
-      r4: "We can migrate it online without taking the service down." },
-  ];
-  let shellIdx = 0;
-  let shellInputs = load(LS.shell, {});
-  let shellReveal = {};
-
-  const renderShell = () => {
-    const pills = document.getElementById("shellPills");
-    pills.innerHTML = SHELLS.map((s, i) => `
-      <button type="button" class="btn sm ${i === shellIdx ? "primary" : (stats.shellDone.includes(s.id) ? "green" : "")}" data-si="${i}">
-        ${stats.shellDone.includes(s.id) ? "✓ " : ""}${s.term.split("（")[0]}
-      </button>
-    `).join("");
-    pills.querySelectorAll("[data-si]").forEach((b) => {
-      b.onclick = () => { shellIdx = Number(b.dataset.si); renderShell(); };
-    });
-
-    const cur = SHELLS[shellIdx];
-    const revealed = !!shellReveal[cur.id];
-    document.getElementById("shellStage").innerHTML = `
-      <div class="q-box">
-        <div class="q-head">目标卡壳词：<span class="tag amber">${cur.term}</span></div>
-        <p style="margin:6px 0 0;font-size:0.88rem;">${cur.scene}</p>
-      </div>
-      <label style="display:block;font-size:0.84rem;font-weight:700;margin:10px 0 6px;">用你脑中现有的简单词，写出 1 句脱壳救场英文（不要查词典）：</label>
-      <textarea class="sketch-input" id="shellTa" rows="2" placeholder="例如：We should make sure running it twice...">${shellInputs[cur.id] || ""}</textarea>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
-        <button type="button" class="btn primary" id="revealShellBtn">${revealed ? "隐藏参考答案" : "查看脱壳四法参考改写"}</button>
-        <button type="button" class="btn" id="speakShellBtn">朗读推荐脱壳句</button>
-        <button type="button" class="btn" id="nextShellBtn">下一题 →</button>
-      </div>
-      ${revealed ? `
-        <div class="shell-grid">
-          <div class="shell-item"><strong>1. 找替身词（近义/功能替代）</strong>${cur.r1}</div>
-          <div class="shell-item"><strong>2. 词典式展开（定语从句描述）</strong>${cur.r2}</div>
-          <div class="shell-item"><strong>3. 转换词性（改用动词驱动）</strong>${cur.r3}</div>
-          <div class="shell-item"><strong>4. 战略性模糊（先保对话流）</strong>${cur.r4}</div>
-        </div>
-      ` : ""}
-    `;
-    document.getElementById("shellTa").oninput = (e) => {
-      shellInputs[cur.id] = e.target.value;
-      save(LS.shell, shellInputs);
-    };
-    document.getElementById("revealShellBtn").onclick = () => {
-      shellReveal[cur.id] = !shellReveal[cur.id];
-      if (shellReveal[cur.id] && !stats.shellDone.includes(cur.id)) {
-        stats.shellDone.push(cur.id);
-        save(LS.stats, stats);
-        renderBadges();
-      }
-      renderShell();
-    };
-    document.getElementById("speakShellBtn").onclick = () => speak(cur.r2);
-    document.getElementById("nextShellBtn").onclick = () => {
-      shellIdx = (shellIdx + 1) % SHELLS.length;
-      renderShell();
-    };
-  };
-  renderShell();
-
-  // ==================== 4. PROGRAMMER CHUNKS ====================
-  const CHUNKS = [
-    { cat: "会议与站会", en: "Let me quickly summarize the main point before we dive into details.", bad: "I want to say the most important thing first.", zh: "先用一句话定锚主线，防止讨论发散。" },
-    { cat: "会议与站会", en: "Yesterday I wrapped up the migration script; today I'm tackling the load test.", bad: "Yesterday I finished code, today I do test.", zh: "站会 15 秒极简同步（wrap up / tackle 地道高频）。" },
-    { cat: "会议与站会", en: "Sorry to jump in — could I add one quick point on latency?", bad: "Wait, stop talking, I have something to say.", zh: "快节奏英文会议礼貌抢气口切入。" },
-    { cat: "会议与站会", en: "That's a fair point, though I'm concerned about tail latency under peak load.", bad: "No, I think your design has a big problem.", zh: "先认可再亮技术顾虑，高情商反驳。" },
-    { cat: "会议与站会", en: "Can I take that offline and follow up with exact numbers by Friday?", bad: "I don't know now, I tell you later.", zh: "遇超纲追问时体面延后核实并承诺明确时间。" },
-    { cat: "会议与站会", en: "To make sure we're aligned: I'll own A, and Alex will follow up on B by Monday.", bad: "So we finish here, let's do it.", zh: "会议最后 30 秒收口落责，消除执行真空。" },
-    { cat: "听不清与故障", en: "Sorry, you broke up for a second — could you repeat that last part?", bad: "What? I cannot hear you clearly.", zh: "网络卡顿或口音太快时的自然重述请求。" },
-    { cat: "听不清与故障", en: "Just to make sure I caught that right: we're keeping v1 active until May, correct?", bad: "Do you mean we don't delete v1?", zh: "Paraphrase Check 复述确认，防假装听懂酿成大错。" },
-    { cat: "听不清与故障", en: "Could you drop that term in the chat so I don't miss it?", bad: "How do you spell that word?", zh: "遇到陌生缩写或专有名词时秒切文字信道兜底。" },
-    { cat: "听不清与故障", en: "Quick status check: 5xx rate is at 4% in US-East; rolling back to v1.42 now.", bad: "Our system has many errors now and we are trying to fix it.", zh: "故障桥接会标准航空管制式播报：影响 + 区域 + 动作。" },
-    { cat: "听不清与故障", en: "Copy, I'm draining Region B now and will report back in two minutes.", bad: "Okay, I will do it.", zh: "高压故障 Read-back 复读闭环，带人名动作与 ETA。" },
-    { cat: "听不清与故障", en: "Hold off on any config edits until we isolate the faulty shard.", bad: "Don't touch anything now!", zh: "故障止血期冻结变更的冷静专业指令。" },
-    { cat: "Code Review", en: "Nit: consider renaming `x` to `retryCount` for readability. Non-blocking.", bad: "Rename this variable, it's bad.", zh: "显式标明 Nit 与 Non-blocking，让作者安心不卡合入。" },
-    { cat: "Code Review", en: "What happens if `resp` is nil here? It looks like this branch might panic.", bad: "You forgot to check nil here.", zh: "用代码行为做主语代替指责 You，直指后果。" },
-    { cat: "Code Review", en: "Would a hash map simplify lookup here and avoid O(n) scans?", bad: "Why didn't you use a map?", zh: "以收益导向问句提替代方案，留出上下文解释空间。" },
-    { cat: "Code Review", en: "Could you help clarify why we skip validation on this path?", bad: "This logic makes no sense.", zh: "先问背景再下判断，避免漏看隐含业务约束。" },
-    { cat: "Code Review", en: "Good catch! Fixed in the latest commit and added a regression test.", bad: "Okay I changed it.", zh: "作者回应有效评审意见并给测试闭环信号。" },
-    { cat: "Code Review", en: "Clean refactor — the state transitions are much easier to follow now.", bad: "LGTM.", zh: "一句具体的正向认可，能显著降低长期协作摩擦。" },
-    { cat: "邮件与异步", en: "Hi Sam, hitting 502 on `/v2/orders`; already checked logs & retried — could you confirm if flag X is live?", bad: "Hi Sam, are you there?", zh: "反 No-Hello 完整异步提问，跨时区一轮拿结果。" },
-    { cat: "邮件与异步", en: "I would appreciate it if you could review the attached RFC by Thursday EOD.", bad: "I want you to check my doc before Thursday.", zh: "正式跨团队邮件的礼貌请求与明确期限。" },
-    { cat: "邮件与异步", en: "Gentle bump on this — any updates on the staging certificate?", bad: "Why haven't you replied to me?", zh: "不显催命的温和催进度，给对方留台阶。" },
-    { cat: "邮件与异步", en: "Heads up: migration is slipping by ~2 days due to schema locks; new ETA is Friday.", bad: "Sorry we cannot finish on time.", zh: "风险早报公式：预警 + 简短原因 + 新 ETA。" },
-    { cat: "邮件与异步", en: "We're at capacity this sprint — happy to slot this in next week or swap out Task X.", bad: "No, we don't have time.", zh: "守住排期边界的同时给出优先级置换选项。" },
-    { cat: "面试与演示", en: "Give me a quick moment to trace the pointer invariant before I start coding.", bad: "（沉默 90 秒一句话不说）", zh: "Coding 面试思考超过 15 秒时的自然打招呼缓冲。" },
-    { cat: "面试与演示", en: "A brute-force approach is O(n²); we can cut it to O(n) using a hash map.", bad: "I think we can use a map, it is faster.", zh: "先给暴力基线再切最优解，展示完整复杂度权衡。" },
-    { cat: "面试与演示", en: "To keep us on time, which component would you like me to dive deeper into?", bad: "（埋头单口相声讲完 40 分钟）", zh: "系统设计面试主动对齐面试官兴趣，掌控节奏。" },
-    { cat: "面试与演示", en: "I haven't benchmarked that directly, but from first principles I'd expect...", bad: "I don't know. / （现场胡编数据）", zh: "Q&A 被问住时坦诚边界并透明推演，反而加分。" },
-    { cat: "跨文化解码", en: "“That's an interesting approach.” → 追问：What trade-offs or risks jump out to you?", bad: "（误以为对方在夸自己有创意，直接跳下一题）", zh: "识破英美式礼貌软拒绝，温和引导对方亮出顾虑。" },
-    { cat: "跨文化解码", en: "“Let's circle back later.” → 确认：Should we set a date or park it for next quarter?", bad: "（傻等对方主动联系自己）", zh: "把礼貌搁置翻译成明确的排期或降级结论。" },
-    { cat: "跨文化解码", en: "I think we might be talking past each other — quick 10-min sync to align?", bad: "（在邮件里继续写千字长文逐句反驳）", zh: "书面出现火药味时的最高效降温降压阀。" },
-  ];
-
-  let activeCat = "全部";
-  const cats = ["全部", ...new Set(CHUNKS.map((c) => c.cat))];
-  const renderChunkCats = () => {
-    const box = document.getElementById("chunkCats");
-    box.innerHTML = cats.map((c) => `
-      <button type="button" class="btn sm ${c === activeCat ? "primary" : ""}" data-cat="${c}">${c}</button>
-    `).join("");
-    box.querySelectorAll("[data-cat]").forEach((b) => {
-      b.onclick = () => { activeCat = b.dataset.cat; renderChunkCats(); renderChunks(); };
-    });
-  };
-  const renderChunks = () => {
-    const kw = document.getElementById("chunkSearch").value.trim().toLowerCase();
-    const list = CHUNKS.filter((c) => {
-      if (activeCat !== "全部" && c.cat !== activeCat) return false;
-      if (!kw) return true;
-      return (c.en + " " + c.bad + " " + c.zh + " " + c.cat).toLowerCase().includes(kw);
-    });
-    const box = document.getElementById("chunkList");
-    if (!list.length) {
-      box.innerHTML = `<p class="sub">没有匹配的句块，试试清空关键词或切换分类。</p>`;
-      return;
+    // Toast
+    let toastTimer = null;
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
     }
-    box.innerHTML = list.map((c, idx) => `
-      <div class="chunk-card">
-        <div>
-          <span class="tag blue">${c.cat}</span>
-          <div class="chunk-en" style="margin-top:6px;">${c.en}</div>
-          <div class="chunk-bad" style="margin-top:6px;">踩坑反例：${c.bad}</div>
-          <div class="chunk-zh" style="margin-top:6px;">${c.zh}</div>
-        </div>
-        <div style="display:flex;gap:6px;margin-top:6px;">
-          <button type="button" class="btn sm" data-copy="${idx}">复制英文</button>
-          <button type="button" class="btn sm" data-say="${idx}">朗读跟读</button>
-        </div>
-      </div>
-    `).join("");
-    box.querySelectorAll("[data-copy]").forEach((b) => {
-      b.onclick = () => {
-        const text = list[Number(b.dataset.copy)].en;
-        if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
-        stats.chunkAct = (stats.chunkAct || 0) + 1;
-        save(LS.stats, stats);
-        renderBadges();
-        toast("已复制到剪贴板");
-      };
-    });
-    box.querySelectorAll("[data-say]").forEach((b) => {
-      b.onclick = () => speak(list[Number(b.dataset.say)].en);
-    });
-  };
-  document.getElementById("chunkSearch").oninput = renderChunks;
-  renderChunkCats();
-  renderChunks();
 
-  // ==================== 5. 12-WEEK TRACKER ====================
-  const WEEKS = [
-    { w: 1, phase: "阶段一 · 语音重启", goal: "YouGlish/ELSA 诊断 2 个最弱音素 + 每日 3min 独白基线" },
-    { w: 2, phase: "阶段一 · 语音校准", goal: "补齐 100 高频核心词，第 14 天回听对比第 1 天录音" },
-    { w: 3, phase: "阶段二 · 循环泛听", goal: "通勤锁定 1 段 15min 播客盲听循环，午休精听 5 段" },
-    { w: 4, phase: "阶段二 · 意群听力", goal: "累计 10 段三遍精听复述，VOA/BBC 盲听懂 60%+" },
-    { w: 5, phase: "阶段三 · 句块破冰", goal: "背熟前 25 条会议句块 + 每日 10min 影子跟读" },
-    { w: 6, phase: "阶段三 · AI 沙盒", goal: "凑满 50 句块 + 完成 8 次多轮 AI 语音/文本对话" },
-    { w: 7, phase: "阶段四 · 邮件与 PR", goal: "BLUF 仿写 5 封工程邮件 + 降噪改写 5 条 Code Review" },
-    { w: 8, phase: "阶段四 · 评审模拟", goal: "累计 10 封书面件 + 3 次跨国评审角色扮演 + 2 个演讲骨架" },
-    { w: 9, phase: "阶段五 · 跨文化语用", goal: "演练 3 组软拒绝解码与冲突降温 + 1 篇 300 词技术短评" },
-    { w: 10, phase: "阶段五 · 综合输出", goal: "累计 5 组跨文化模拟 + 3 篇短评 + 120min 场景英语" },
-    { w: 11, phase: "阶段六 · 全流程演练", goal: "完成 2 次端到端模拟（评审 → 5min 汇报 → 跟进邮件）" },
-    { w: 12, phase: "阶段六 · 固化巡航", goal: "完成第 3 次全流程演练 + 30 天纵向对比 + 定下季计划" },
-  ];
-  const DAYS = ["一", "二", "三", "四", "五", "六", "日"];
-  let track = load(LS.track, {}); // "w-d" -> 0 | 1(done) | 2(rest)
-
-  const renderTracker = () => {
-    let done = 0, rest = 0, weeksActive = 0;
-    WEEKS.forEach(({ w }) => {
-      let wHit = 0;
-      for (let d = 1; d <= 7; d++) {
-        const v = track[`${w}-${d}`] || 0;
-        if (v === 1) { done++; wHit++; }
-        else if (v === 2) rest++;
-      }
-      if (wHit >= 5) weeksActive++;
-    });
-    const pct = Math.round((done / 60) * 100); // 12w * 5 target days = 60
-    document.getElementById("trackKpis").innerHTML = `
-      <div class="kpi"><div class="num">${done}</div><div class="lbl">15 分钟通关天数</div></div>
-      <div class="kpi"><div class="num" style="color:var(--amber);">${rest}</div><div class="lbl">法定摆烂休整天</div></div>
-      <div class="kpi"><div class="num" style="color:var(--green);">${weeksActive} / 12</div><div class="lbl">达标周（≥5 天）</div></div>
-      <div class="kpi"><div class="num">${Math.min(100, pct)}%</div><div class="lbl">60 天核心目标进度</div></div>
-    `;
-    const grid = document.getElementById("weekGrid");
-    grid.innerHTML = WEEKS.map(({ w, phase, goal }) => `
-      <div class="week-card">
-        <div class="week-title">第 ${w} 周 · ${phase}</div>
-        <div class="week-goal">${goal}</div>
-        <div class="day-row">
-          ${DAYS.map((dn, idx) => {
-            const key = `${w}-${idx + 1}`;
-            const v = track[key] || 0;
-            const cls = v === 1 ? "done" : v === 2 ? "rest" : "";
-            const mark = v === 1 ? "✓" : v === 2 ? "休" : dn;
-            return `<button type="button" class="day-cell ${cls}" data-day="${key}" title="周${dn}：点击切换 通关 / 法定摆烂日 / 未打卡">${mark}</button>`;
-          }).join("")}
-        </div>
-      </div>
-    `).join("");
-    grid.querySelectorAll("[data-day]").forEach((b) => {
-      b.onclick = () => {
-        const k = b.dataset.day;
-        track[k] = ((track[k] || 0) + 1) % 3;
-        save(LS.track, track);
-        renderTracker();
-        renderBadges();
-      };
-    });
-  };
-  document.getElementById("exportTrack").onclick = () => {
-    const payload = JSON.stringify({ cefr: cefrAns, flash: flashState, shell: shellInputs, track }, null, 2);
-    if (navigator.clipboard) navigator.clipboard.writeText(payload).catch(() => {});
-    toast("全部练习记录 JSON 已复制到剪贴板");
-  };
-  document.getElementById("importTrack").onclick = () => {
-    const raw = window.prompt("粘贴之前导出的 JSON 备份：");
-    if (!raw) return;
-    try {
-      const parsed = JSON.parse(raw);
-      if (parsed.track) { track = parsed.track; save(LS.track, track); }
-      if (parsed.flash) { flashState = parsed.flash; save(LS.flash, flashState); }
-      if (parsed.cefr) { cefrAns = parsed.cefr; save(LS.cefr, cefrAns); }
-      if (parsed.shell) { shellInputs = parsed.shell; save(LS.shell, shellInputs); }
-      renderTracker(); renderFlash(); renderCefrQuiz(); renderShell(); renderBadges();
-      toast("备份已恢复");
-    } catch {
-      toast("JSON 格式无法解析");
+    function esc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
-  };
-  document.getElementById("resetTrack").onclick = () => {
-    if (!window.confirm("确定清空 12 周打卡记录吗？")) return;
-    track = {};
-    save(LS.track, track);
-    renderTracker();
-    renderBadges();
-    toast("打卡记录已重置");
-  };
-  renderTracker();
 
-  // ==================== BADGES ====================
-  function renderBadges() {
-    const doneDays = Object.values(track).filter((v) => v === 1).length;
-    document.getElementById("b-cefr").classList.toggle("unlocked", !!stats.cefrDone);
-    document.getElementById("b-flash").classList.toggle("unlocked", (stats.flipped || 0) >= 5);
-    document.getElementById("b-shell").classList.toggle("unlocked", (stats.shellDone || []).length >= 3);
-    document.getElementById("b-chunk").classList.toggle("unlocked", (stats.chunkAct || 0) >= 3);
-    document.getElementById("b-track").classList.toggle("unlocked", doneDays >= 7);
-  }
-  renderBadges();
-})();
-</script>
+    // Theme
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.getElementById('themeBtn').textContent = state.theme === 'dark' ? '☀️ 切换浅色' : '🌙 切换深色';
+    }
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      save();
+    });
+    applyTheme();
+
+    // Global Neural TTS Audio Engine
+    const audioEl = document.getElementById('globalAudio');
+    const waveDot = document.getElementById('waveDot');
+    const audioLabel = document.getElementById('audioLabel');
+    let currentSrc = '';
+
+    function applyAudioSettings() {
+      audioEl.playbackRate = state.rate;
+      audioEl.loop = !!state.loop;
+      document.querySelectorAll('#speedGroup .speed-btn').forEach(b => {
+        b.classList.toggle('on', parseFloat(b.dataset.rate) === state.rate);
+      });
+      const lb = document.getElementById('loopBtn');
+      lb.textContent = state.loop ? '🔁 循环：开' : '🔁 循环：关';
+      lb.classList.toggle('green', !!state.loop);
+    }
+
+    function playClip(relPath, label, fallbackText) {
+      if (!relPath) return;
+      if (currentSrc === relPath && !audioEl.paused) {
+        audioEl.pause();
+        return;
+      }
+      currentSrc = relPath;
+      audioEl.src = './' + relPath;
+      audioEl.playbackRate = state.rate;
+      audioEl.loop = !!state.loop;
+      audioLabel.innerHTML = '<strong>正在播放</strong>：' + esc(label || relPath);
+      const p = audioEl.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {
+          waveDot.classList.remove('playing');
+          if (fallbackText && 'speechSynthesis' in window) {
+            toast('MP3 未就绪，已临时降级浏览器朗读');
+            const u = new SpeechSynthesisUtterance(fallbackText);
+            u.lang = 'en-US';
+            u.rate = state.rate;
+            speechSynthesis.cancel();
+            speechSynthesis.speak(u);
+          } else {
+            toast('音频加载失败，请检查网络连接');
+          }
+        });
+      }
+    }
+
+    function stopAudio() {
+      audioEl.pause();
+      audioEl.currentTime = 0;
+      waveDot.classList.remove('playing');
+      audioLabel.innerHTML = '<strong>已停止</strong>：点击任意 🔊 按钮播放真人感神经语音';
+    }
+
+    audioEl.addEventListener('play', () => {
+      audioEl.playbackRate = state.rate;
+      waveDot.classList.add('playing');
+    });
+    audioEl.addEventListener('pause', () => waveDot.classList.remove('playing'));
+    audioEl.addEventListener('ended', () => {
+      if (!audioEl.loop) {
+        waveDot.classList.remove('playing');
+        audioLabel.innerHTML = '<strong>播放完成</strong>：可切换倍速、开启单句循环或对比下一口音';
+      }
+    });
+
+    document.querySelectorAll('#speedGroup .speed-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.rate = parseFloat(btn.dataset.rate);
+        applyAudioSettings();
+        save();
+      });
+    });
+    document.getElementById('loopBtn').addEventListener('click', () => {
+      state.loop = !state.loop;
+      applyAudioSettings();
+      save();
+    });
+    document.getElementById('stopAudioBtn').addEventListener('click', stopAudio);
+    applyAudioSettings();
+
+    // Achievement Badges
+    function renderBadges() {
+      const cefrDone = Object.keys(state.cefr).length >= D.CEFR_QS.length;
+      const listenCnt = Object.keys(state.listenSolved).length;
+      const shadowCnt = Object.keys(state.shadowDone).length;
+      const flashGood = Object.values(state.flashRating).filter(v => v === 'good').length;
+      const shellCnt = Object.keys(state.shellDone).length;
+      const clinicOk = D.CLINIC_ITEMS.filter(it => state.clinicAns[it.id] === it.ans).length;
+      const chunkTouch = new Set([...Object.keys(state.chunkFav), ...Object.keys(state.chunkHeard)]).size;
+      const weeksDone = D.WEEKS_12.filter(w => {
+        let c = 0;
+        for (let d = 1; d <= 5; d++) if (state.w12Checks[w.w + '-' + d]) c++;
+        return c >= 4;
+      }).length;
+
+      const list = [
+        { ok: cefrDone, t: '🎯 CEFR 定位完成' },
+        { ok: listenCnt >= 5, t: `🎧 盲听攻克 ${listenCnt}/5` },
+        { ok: shadowCnt >= 3, t: `🎙️ 影子跟读 ${shadowCnt}/3` },
+        { ok: flashGood >= 10, t: `🌊 画面词库 ${flashGood}/10` },
+        { ok: clinicOk >= 6, t: `🩺 语气排雷 ${clinicOk}/6` },
+        { ok: shellCnt >= 5, t: `🪜 脱壳演练 ${shellCnt}/5` },
+        { ok: chunkTouch >= 10, t: `⚡ 句块试听 ${chunkTouch}/10` },
+        { ok: weeksDone >= 3, t: `📅 稳态打卡 ${weeksDone}/3周` }
+      ];
+      const earned = list.filter(x => x.ok).length;
+      document.getElementById('badgesBar').innerHTML =
+        `<strong>学习徽章 (${earned}/${list.length})：</strong>` +
+        list.map(x => `<span class="badge-chip ${x.ok ? 'earned' : ''}">${x.ok ? '✓ ' : ''}${x.t}</span>`).join('');
+    }
+
+    // Tab Switcher
+    function setTab(tabId) {
+      state.tab = tabId;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tabId));
+      save();
+    }
+    document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+
+    // =========================================================
+    // TAB 1: LISTENING & MULTI-ACCENT CLOZE (20)
+    // =========================================================
+    function normAns(s) {
+      return String(s || '').toLowerCase().replace(/[^a-z0-9\s']/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+
+    let listenRevealed = false;
+    function renderListen() {
+      const items = D.LISTEN_ITEMS;
+      const idx = Math.max(0, Math.min(items.length - 1, state.listenIdx));
+      state.listenIdx = idx;
+      const it = items[idx];
+
+      document.getElementById('listenStat').textContent = `${Object.keys(state.listenSolved).length} / ${items.length} 已攻克`;
+      document.getElementById('listenGrid').innerHTML = items.map((x, i) =>
+        `<button class="num-dot ${i === idx ? 'cur' : ''} ${state.listenSolved[x.id] ? 'ok' : ''}" data-i="${i}" type="button">${i + 1}</button>`
+      ).join('');
+      document.querySelectorAll('#listenGrid .num-dot').forEach(b => b.addEventListener('click', () => {
+        state.listenIdx = parseInt(b.dataset.i, 10);
+        listenRevealed = false;
+        save();
+        renderListen();
+      }));
+
+      // Build blank sentence HTML
+      const parts = it.display.split('[____]');
+      let blankHtml = '';
+      parts.forEach((seg, i) => {
+        blankHtml += esc(seg);
+        if (i < it.blanks.length) {
+          const hint = it.blanks[i].split(' ').map(w => w[0] + '…').join(' ');
+          blankHtml += `<input type="text" class="blank-input" data-bi="${i}" placeholder="填空 ${i + 1} (${it.blanks[i].split(' ').length}词)" data-hint="${esc(hint)}" autocomplete="off" spellcheck="false" />`;
+        }
+      });
+
+      const accentLabels = { us: '🇺🇸 美式英语', uk: '🇬🇧 英式英语', in: '🇮🇳 印式英语' };
+      const multiControls = it.multi
+        ? `<div class="row-gap">
+             ${['us', 'uk', 'in'].map(ac => `<button class="btn sm ${state.listenAccent === ac ? 'primary' : ''}" data-ac="${ac}" type="button">🔊 ${accentLabels[ac]}</button>`).join('')}
+           </div>`
+        : `<button class="btn sm primary" id="listenPlaySingle" type="button">🔊 播放自然原声 (${esc(it.voice.includes('GB') ? '英式' : it.voice.includes('IN') ? '印式' : '美式')})</button>`;
+
+      document.getElementById('listenStage').innerHTML = `
+        <div class="card-soft">
+          <div class="row-between" style="margin-bottom:10px;">
+            <div class="row-gap">
+              <span class="pill blue">第 ${idx + 1} / ${items.length} 题</span>
+              <span class="pill">${esc(it.tag)}</span>
+              ${it.multi ? '<span class="pill purple">支持美/英/印三口音实时对比</span>' : ''}
+              ${state.listenSolved[it.id] ? '<span class="pill green">✓ 已攻克</span>' : ''}
+            </div>
+            ${multiControls}
+          </div>
+          <div style="font-size:1.05rem;line-height:2.2;padding:12px 14px;background:var(--card);border:1.8px solid var(--border);border-radius:12px;margin:10px 0;">
+            ${blankHtml}
+          </div>
+          <div class="row-gap" style="margin-top:12px;">
+            <button class="btn primary sm" id="listenCheck" type="button">✓ 核对答案</button>
+            <button class="btn sm" id="listenHint" type="button">💡 首字母提示</button>
+            <button class="btn sm amber" id="listenReveal" type="button">${listenRevealed ? '隐藏全文拆解' : '👁 揭晓全文与连读拆解'}</button>
+          </div>
+          <div id="listenFeedback" style="margin-top:12px;"></div>
+        </div>
+      `;
+
+      if (it.multi) {
+        document.querySelectorAll('#listenStage [data-ac]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.listenAccent = btn.dataset.ac;
+            save();
+            document.querySelectorAll('#listenStage [data-ac]').forEach(x => x.classList.toggle('primary', x.dataset.ac === state.listenAccent));
+            playClip(it.audios[state.listenAccent], `盲听 #${idx + 1} · ${accentLabels[state.listenAccent]}`, it.text);
+          });
+        });
+      } else {
+        document.getElementById('listenPlaySingle').addEventListener('click', () => {
+          playClip(it.audio, `盲听 #${idx + 1} · ${it.tag}`, it.text);
+        });
+      }
+
+      document.getElementById('listenHint').addEventListener('click', () => {
+        document.querySelectorAll('#listenStage .blank-input').forEach(inp => {
+          if (!inp.value.trim()) inp.placeholder = '提示: ' + inp.dataset.hint;
+        });
+        toast('已在空白框显示首字母提示');
+      });
+
+      function showRevealBox(extraMsg) {
+        document.getElementById('listenFeedback').innerHTML = `
+          ${extraMsg || ''}
+          <div class="kv-block en"><strong>原句全文：</strong>${esc(it.text)}</div>
+          <div class="kv-block root"><strong>声学连读拆解：</strong>${esc(it.decode)}</div>
+          <div class="kv-block ex"><strong>参考中文：</strong>${esc(it.zh)}</div>
+        `;
+      }
+
+      document.getElementById('listenCheck').addEventListener('click', () => {
+        const inputs = [...document.querySelectorAll('#listenStage .blank-input')];
+        let allRight = true;
+        inputs.forEach((inp, i) => {
+          const ok = normAns(inp.value) === normAns(it.blanks[i]);
+          inp.classList.toggle('good', ok);
+          inp.classList.toggle('bad', !ok);
+          if (!ok) allRight = false;
+        });
+        if (allRight) {
+          state.listenSolved[it.id] = true;
+          save();
+          listenRevealed = true;
+          showRevealBox('<div class="pill green" style="margin-bottom:8px;">🎉 全对！建议切换另一种口音再听一遍巩固连读反射。</div>');
+          document.getElementById('listenStat').textContent = `${Object.keys(state.listenSolved).length} / ${items.length} 已攻克`;
+          const curDot = document.querySelector(`#listenGrid .num-dot[data-i="${idx}"]`);
+          if (curDot) curDot.classList.add('ok');
+        } else {
+          const ansList = it.blanks.map((b, i) => `空${i + 1}: <code>${esc(b)}</code>`).join(' · ');
+          document.getElementById('listenFeedback').innerHTML =
+            `<div class="kv-block" style="background:var(--red-soft);border-left:4px solid var(--red);">还有未完全匹配的词块，再放慢到 0.75x 听一遍，或点「揭晓全文」对照。（目标词数：${it.blanks.map(b => b.split(' ').length + '词').join(' / ')}）</div>`;
+        }
+      });
+
+      document.getElementById('listenReveal').addEventListener('click', () => {
+        listenRevealed = !listenRevealed;
+        document.getElementById('listenReveal').textContent = listenRevealed ? '隐藏全文拆解' : '👁 揭晓全文与连读拆解';
+        if (listenRevealed) {
+          document.querySelectorAll('#listenStage .blank-input').forEach((inp, i) => {
+            if (!inp.value.trim()) inp.value = it.blanks[i];
+          });
+          showRevealBox();
+        } else {
+          document.getElementById('listenFeedback').innerHTML = '';
+        }
+      });
+    }
+
+    document.getElementById('listenPrev').addEventListener('click', () => {
+      state.listenIdx = (state.listenIdx - 1 + D.LISTEN_ITEMS.length) % D.LISTEN_ITEMS.length;
+      listenRevealed = false;
+      save(); renderListen();
+    });
+    document.getElementById('listenNext').addEventListener('click', () => {
+      state.listenIdx = (state.listenIdx + 1) % D.LISTEN_ITEMS.length;
+      listenRevealed = false;
+      save(); renderListen();
+    });
+
+    // =========================================================
+    // TAB 2: SHADOWING + MEDIARECORDER A/B COMPARISON (12)
+    // =========================================================
+    let mediaRecorder = null;
+    let recChunks = [];
+    let recUrlMap = {}; // id -> objectURL
+    let recInterval = null;
+    let recSeconds = 0;
+    const myAudio = new Audio();
+
+    function formatMarked(str) {
+      return esc(str)
+        .replace(/\//g, '<span class="slash-mark">/</span>')
+        .replace(/\b([A-Z][A-Z0-9'-]{1,})\b/g, '<span class="stress-word">$1</span>');
+    }
+
+    function renderShadow() {
+      const items = D.SHADOW_ITEMS;
+      const idx = Math.max(0, Math.min(items.length - 1, state.shadowIdx));
+      state.shadowIdx = idx;
+      const it = items[idx];
+      const hasRec = !!recUrlMap[it.id];
+
+      document.getElementById('shadowStat').textContent = `${Object.keys(state.shadowDone).length} / ${items.length} 已跟读`;
+      document.getElementById('shadowGrid').innerHTML = items.map((x, i) =>
+        `<button class="num-dot ${i === idx ? 'cur' : ''} ${state.shadowDone[x.id] ? 'ok' : ''}" data-i="${i}" type="button">${i + 1}</button>`
+      ).join('');
+      document.querySelectorAll('#shadowGrid .num-dot').forEach(b => b.addEventListener('click', () => {
+        state.shadowIdx = parseInt(b.dataset.i, 10);
+        save(); renderShadow();
+      }));
+
+      document.getElementById('shadowStage').innerHTML = `
+        <div class="card-soft">
+          <div class="row-between">
+            <div class="row-gap">
+              <span class="pill blue">${esc(it.title)}</span>
+              <span class="pill purple">口音：${esc(it.accent)}</span>
+              ${state.shadowDone[it.id] ? '<span class="pill green">✓ 已完成跟读</span>' : ''}
+            </div>
+            <div class="row-gap">
+              <button class="btn primary sm" id="shPlayOrig" type="button">🔊 播放真人原声</button>
+              <button class="btn sm" id="shToggleMark" type="button">${state.shadowMarked ? '切换纯净原文' : '高亮重音与 / 停顿'}</button>
+              <button class="btn sm ${state.shadowDone[it.id] ? 'green' : ''}" id="shMarkDone" type="button">${state.shadowDone[it.id] ? '✓ 已打卡' : '○ 标记已跟读'}</button>
+            </div>
+          </div>
+
+          <div class="shadow-box">
+            ${state.shadowMarked ? formatMarked(it.marked) : esc(it.text)}
+          </div>
+
+          <div class="kv-block root"><strong>声学节奏提示：</strong>${esc(it.tips)}</div>
+
+          <div class="rec-panel">
+            <button class="btn sm red" id="recStartBtn" type="button">🔴 开始跟读录音</button>
+            <button class="btn sm" id="recStopBtn" type="button" disabled>⏹ 停止录音</button>
+            <span id="recTimer" class="mono muted">00:00</span>
+            <button class="btn sm green" id="recPlayMine" type="button" ${hasRec ? '' : 'disabled'}>▶ 听我的录音</button>
+            <button class="btn sm purple" id="recABBtn" type="button" ${hasRec ? '' : 'disabled'}>🔁 A/B 对比（原声 → 我的）</button>
+            <span class="muted" id="recHint">${hasRec ? '已录好本段音频，可直接对比重音与语调曲线' : '点击红色按钮即可录音（仅在本地浏览器内存中保存，不上传服务器）'}</span>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('shPlayOrig').addEventListener('click', () => {
+        playClip(it.audio, `影子跟读 · ${it.title} (${it.accent})`, it.text);
+      });
+      document.getElementById('shToggleMark').addEventListener('click', () => {
+        state.shadowMarked = !state.shadowMarked;
+        save(); renderShadow();
+      });
+      document.getElementById('shMarkDone').addEventListener('click', () => {
+        if (state.shadowDone[it.id]) delete state.shadowDone[it.id];
+        else state.shadowDone[it.id] = true;
+        save(); renderShadow();
+      });
+
+      const startBtn = document.getElementById('recStartBtn');
+      const stopBtn = document.getElementById('recStopBtn');
+      const timerEl = document.getElementById('recTimer');
+      const hintEl = document.getElementById('recHint');
+
+      startBtn.addEventListener('click', async () => {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          hintEl.textContent = '当前浏览器不支持麦克风录制，请在 Chrome / Safari / Edge 的 HTTPS 页面打开。';
+          toast('当前环境不支持麦克风 API');
+          return;
+        }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          recChunks = [];
+          mediaRecorder = new MediaRecorder(stream);
+          mediaRecorder.ondataavailable = e => { if (e.data && e.data.size > 0) recChunks.push(e.data); };
+          mediaRecorder.onstop = () => {
+            stream.getTracks().forEach(t => t.stop());
+            clearInterval(recInterval);
+            const blob = new Blob(recChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+            if (recUrlMap[it.id]) URL.revokeObjectURL(recUrlMap[it.id]);
+            recUrlMap[it.id] = URL.createObjectURL(blob);
+            state.shadowDone[it.id] = true;
+            save();
+            toast('录音已保存，点「A/B 对比」听听差距');
+            renderShadow();
+          };
+          mediaRecorder.start();
+          recSeconds = 0;
+          startBtn.disabled = true;
+          stopBtn.disabled = false;
+          timerEl.innerHTML = '<span class="rec-dot"></span> 00:00';
+          hintEl.textContent = '录音中…可同时点上方播放原声做 0.5 秒滞后影子跟读';
+          recInterval = setInterval(() => {
+            recSeconds++;
+            const mm = String(Math.floor(recSeconds / 60)).padStart(2, '0');
+            const ss = String(recSeconds % 60).padStart(2, '0');
+            timerEl.innerHTML = `<span class="rec-dot"></span> ${mm}:${ss}`;
+          }, 1000);
+        } catch (err) {
+          hintEl.textContent = '麦克风权限被拒绝或未检测到麦克风设备，请检查浏览器权限设置。';
+          toast('无法访问麦克风');
+        }
+      });
+
+      stopBtn.addEventListener('click', () => {
+        if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+          mediaRecorder.stop();
+        }
+      });
+
+      document.getElementById('recPlayMine').addEventListener('click', () => {
+        if (!recUrlMap[it.id]) return;
+        stopAudio();
+        myAudio.src = recUrlMap[it.id];
+        myAudio.play();
+        toast('正在播放你的跟读录音');
+      });
+
+      document.getElementById('recABBtn').addEventListener('click', () => {
+        if (!recUrlMap[it.id]) return;
+        const prevLoop = state.loop;
+        if (prevLoop) {
+          state.loop = false;
+          applyAudioSettings();
+        }
+        toast('A/B 对比：先播放原声，结束后自动播你的录音');
+        const onEndedOnce = () => {
+          audioEl.removeEventListener('ended', onEndedOnce);
+          myAudio.src = recUrlMap[it.id];
+          myAudio.play();
+          audioLabel.innerHTML = '<strong>A/B 对比 (B)</strong>：正在播放你的跟读录音…';
+        };
+        audioEl.addEventListener('ended', onEndedOnce);
+        playClip(it.audio, `A/B 对比 (A 原声) · ${it.title}`, it.text);
+      });
+    }
+
+    document.getElementById('shadowPrev').addEventListener('click', () => {
+      state.shadowIdx = (state.shadowIdx - 1 + D.SHADOW_ITEMS.length) % D.SHADOW_ITEMS.length;
+      save(); renderShadow();
+    });
+    document.getElementById('shadowNext').addEventListener('click', () => {
+      state.shadowIdx = (state.shadowIdx + 1) % D.SHADOW_ITEMS.length;
+      save(); renderShadow();
+    });
+
+    // =========================================================
+    // TAB 3: ROOT & FLOW FLASHCARDS (50)
+    // =========================================================
+    let flashFlipped = false;
+    function getFilteredCards() {
+      const q = (document.getElementById('flashSearch').value || '').trim().toLowerCase();
+      return D.FLASH_CARDS.filter(c => {
+        if (state.flashCat === 'poly' && c.cat !== 'poly') return false;
+        if (state.flashCat === 'diff' && c.cat !== 'diff') return false;
+        if (state.flashCat === 'todo' && state.flashRating[c.id] === 'good') return false;
+        if (q) {
+          const hay = (c.word + ' ' + c.prompt + ' ' + c.root + ' ' + c.en + ' ' + c.flow).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderFlash() {
+      const goodCnt = Object.values(state.flashRating).filter(v => v === 'good').length;
+      document.getElementById('flashStat').textContent = `${goodCnt} / ${D.FLASH_CARDS.length} 已掌握`;
+      document.querySelectorAll('#flashFilters button').forEach(b => b.classList.toggle('active', b.dataset.cat === state.flashCat));
+
+      const list = getFilteredCards();
+      const stage = document.getElementById('flashStage');
+      if (!list.length) {
+        stage.innerHTML = '<div class="card-soft">当前筛选条件下没有卡片，可切换「全部 (50)」或清空搜索词。</div>';
+        return;
+      }
+      const idx = Math.max(0, Math.min(list.length - 1, state.flashIdx));
+      state.flashIdx = idx;
+      const c = list[idx];
+      const rating = state.flashRating[c.id];
+      const ratingBadge = rating === 'good'
+        ? '<span class="pill green">🟢 已掌握</span>'
+        : rating === 'mid'
+          ? '<span class="pill amber">🟡 有点模糊</span>'
+          : rating === 'hard'
+            ? '<span class="pill red">🔴 需复习</span>'
+            : '<span class="pill">未评分</span>';
+
+      stage.innerHTML = `
+        <div class="row-between" style="margin-bottom:10px;">
+          <div class="row-gap">
+            <span class="pill blue">第 ${idx + 1} / ${list.length} 张</span>
+            <span class="pill purple">${c.cat === 'poly' ? '核心多义词' : '易混词微差'}</span>
+            ${ratingBadge}
+          </div>
+          <div class="row-gap">
+            <button class="btn sm" id="fcPrev" type="button">← 上一张</button>
+            <button class="btn sm" id="fcNext" type="button">下一张 →</button>
+            <button class="btn sm" id="fcRand" type="button">🎲 随机抽卡</button>
+          </div>
+        </div>
+
+        <div class="flash-stage" id="fcCard">
+          <div class="row-between">
+            <div>
+              <div class="flash-word">${esc(c.word)}</div>
+              <div class="flash-ipa">${esc(c.ipa)}</div>
+            </div>
+            <button class="btn primary sm" id="fcAudio" type="button">🔊 听原声例句</button>
+          </div>
+          <p style="font-size:1rem;margin:14px 0 6px;font-weight:600;">💭 ${esc(c.prompt)}</p>
+          ${flashFlipped ? `
+            <div class="flash-back">
+              <div class="kv-block root">${esc(c.root)}</div>
+              <div class="kv-block en"><strong>English Definition：</strong>${esc(c.en)}</div>
+              <div class="kv-block flow"><strong>语义流动（Flow）：</strong>${esc(c.flow)}</div>
+              <div class="kv-block ex"><strong>工程原声例句：</strong>${esc(c.ex)}</div>
+            </div>
+          ` : `
+            <div style="margin-top:26px;padding:14px;border:1.5px dashed var(--border-soft);border-radius:10px;text-align:center;color:var(--muted);">
+              👆 点击卡片任意空白处（或按空格键）翻面查看物理根画面与英英释义
+            </div>
+          `}
+        </div>
+
+        <div class="row-between" style="margin-top:12px;">
+          <div class="row-gap">
+            <span class="muted">自评掌握度（记录间隔复习状态）：</span>
+            <button class="btn sm red" data-rate="hard" type="button">🔴 没记住</button>
+            <button class="btn sm amber" data-rate="mid" type="button">🟡 有点模糊</button>
+            <button class="btn sm green" data-rate="good" type="button">🟢 已掌握 → 下一张</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('fcAudio').addEventListener('click', e => {
+        e.stopPropagation();
+        playClip(c.audio, `闪卡例句 · ${c.word}`, c.ex);
+      });
+      document.getElementById('fcCard').addEventListener('click', () => {
+        flashFlipped = !flashFlipped;
+        renderFlash();
+      });
+      document.getElementById('fcPrev').addEventListener('click', () => {
+        state.flashIdx = (idx - 1 + list.length) % list.length;
+        flashFlipped = false;
+        save(); renderFlash();
+      });
+      document.getElementById('fcNext').addEventListener('click', () => {
+        state.flashIdx = (idx + 1) % list.length;
+        flashFlipped = false;
+        save(); renderFlash();
+      });
+      document.getElementById('fcRand').addEventListener('click', () => {
+        state.flashIdx = Math.floor(Math.random() * list.length);
+        flashFlipped = false;
+        save(); renderFlash();
+      });
+      stage.querySelectorAll('[data-rate]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.flashRating[c.id] = btn.dataset.rate;
+          if (btn.dataset.rate === 'good' && list.length > 1) {
+            state.flashIdx = (idx + 1) % list.length;
+            flashFlipped = false;
+          }
+          save(); renderFlash();
+        });
+      });
+    }
+
+    document.querySelectorAll('#flashFilters button').forEach(b => b.addEventListener('click', () => {
+      state.flashCat = b.dataset.cat;
+      state.flashIdx = 0;
+      flashFlipped = false;
+      save(); renderFlash();
+    }));
+    document.getElementById('flashSearch').addEventListener('input', () => {
+      state.flashIdx = 0;
+      flashFlipped = false;
+      renderFlash();
+    });
+
+    // Keyboard shortcuts when on flashcard tab
+    document.addEventListener('keydown', e => {
+      if (state.tab !== 'flash') return;
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+      const list = getFilteredCards();
+      if (!list.length) return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        flashFlipped = !flashFlipped;
+        renderFlash();
+      } else if (e.code === 'ArrowRight') {
+        state.flashIdx = (state.flashIdx + 1) % list.length;
+        flashFlipped = false;
+        save(); renderFlash();
+      } else if (e.code === 'ArrowLeft') {
+        state.flashIdx = (state.flashIdx - 1 + list.length) % list.length;
+        flashFlipped = false;
+        save(); renderFlash();
+      }
+    });
+
+    // =========================================================
+    // TAB 4: TONE & PRAGMATICS CLINIC (20)
+    // =========================================================
+    function getClinicList() {
+      if (state.clinicCat === '全部') return D.CLINIC_ITEMS;
+      return D.CLINIC_ITEMS.filter(x => x.cat === state.clinicCat);
+    }
+
+    function renderClinic() {
+      const cats = ['全部', ...Array.from(new Set(D.CLINIC_ITEMS.map(x => x.cat)))];
+      document.getElementById('clinicFilters').innerHTML = cats.map(cat =>
+        `<button class="btn xs ${state.clinicCat === cat ? 'active' : ''}" data-cc="${esc(cat)}" type="button">${esc(cat)}</button>`
+      ).join('');
+      document.querySelectorAll('#clinicFilters button').forEach(b => b.addEventListener('click', () => {
+        state.clinicCat = b.dataset.cc;
+        state.clinicIdx = 0;
+        save(); renderClinic();
+      }));
+
+      const okTotal = D.CLINIC_ITEMS.filter(x => state.clinicAns[x.id] === x.ans).length;
+      document.getElementById('clinicStat').textContent = `${okTotal} / ${D.CLINIC_ITEMS.length} 已答对`;
+
+      const list = getClinicList();
+      const idx = Math.max(0, Math.min(list.length - 1, state.clinicIdx));
+      state.clinicIdx = idx;
+      const it = list[idx];
+      const picked = state.clinicAns[it.id];
+      const answered = picked !== undefined;
+
+      document.getElementById('clinicGrid').innerHTML = list.map((x, i) => {
+        const right = state.clinicAns[x.id] === x.ans;
+        return `<button class="num-dot ${i === idx ? 'cur' : ''} ${right ? 'ok' : ''}" data-i="${i}" type="button">${i + 1}</button>`;
+      }).join('');
+      document.querySelectorAll('#clinicGrid .num-dot').forEach(b => b.addEventListener('click', () => {
+        state.clinicIdx = parseInt(b.dataset.i, 10);
+        save(); renderClinic();
+      }));
+
+      document.getElementById('clinicStage').innerHTML = `
+        <div class="card-soft">
+          <div class="row-between" style="margin-bottom:8px;">
+            <div class="row-gap">
+              <span class="pill blue">第 ${idx + 1} / ${list.length} 题</span>
+              <span class="pill amber">${esc(it.cat)}</span>
+            </div>
+            ${answered ? `<button class="btn sm primary" id="clinicAudioBtn" type="button">🔊 听高分原声</button>` : '<span class="muted">选出最佳选项后解锁语用拆解与原声</span>'}
+          </div>
+          <p style="font-weight:700;font-size:0.96rem;margin:6px 0 10px;">${esc(it.prompt)}</p>
+          <div class="kv-block" style="background:var(--red-soft);border-left:4px solid var(--red);">
+            <strong>❌ 常见踩坑原句：</strong><span class="mono">${esc(it.bad)}</span>
+          </div>
+          <div class="opt-list" style="margin-top:10px;">
+            ${it.opts.map((o, oi) => {
+              let cls = 'opt-label';
+              if (answered) {
+                if (oi === it.ans) cls += ' correct';
+                else if (oi === picked) cls += ' wrong';
+              }
+              return `<div class="${cls}" data-oi="${oi}">
+                <strong>${['A', 'B', 'C', 'D'][oi]}.</strong>
+                <span>${esc(o)}</span>
+              </div>`;
+            }).join('')}
+          </div>
+          ${answered ? `
+            <div class="kv-block ${picked === it.ans ? 'ex' : 'root'}" style="margin-top:12px;">
+              <strong>${picked === it.ans ? '✅ 判断精准！' : '💡 解析复盘：'}</strong>${esc(it.explain)}
+            </div>
+            <div class="kv-block en">
+              <strong>🎙️ 可直接朗读/复用的高分句：</strong>${esc(it.audio_text)}
+            </div>
+          ` : ''}
+        </div>
+      `;
+
+      document.querySelectorAll('#clinicStage [data-oi]').forEach(el => {
+        el.addEventListener('click', () => {
+          state.clinicAns[it.id] = parseInt(el.dataset.oi, 10);
+          save(); renderClinic();
+        });
+      });
+      const ab = document.getElementById('clinicAudioBtn');
+      if (ab) ab.addEventListener('click', () => playClip(it.audio, `语气诊所 · ${it.cat}`, it.audio_text));
+    }
+
+    document.getElementById('clinicPrev').addEventListener('click', () => {
+      const list = getClinicList();
+      state.clinicIdx = (state.clinicIdx - 1 + list.length) % list.length;
+      save(); renderClinic();
+    });
+    document.getElementById('clinicNext').addEventListener('click', () => {
+      const list = getClinicList();
+      state.clinicIdx = (state.clinicIdx + 1) % list.length;
+      save(); renderClinic();
+    });
+
+    // =========================================================
+    // TAB 5: SHELL SHEDDING 4-METHOD DRILL (20)
+    // =========================================================
+    let shellRevealed = false;
+    function renderShell() {
+      const items = D.SHELL_ITEMS;
+      const idx = Math.max(0, Math.min(items.length - 1, state.shellIdx));
+      state.shellIdx = idx;
+      const it = items[idx];
+
+      document.getElementById('shellStat').textContent = `${Object.keys(state.shellDone).length} / ${items.length} 已练过`;
+      document.getElementById('shellGrid').innerHTML = items.map((x, i) =>
+        `<button class="num-dot ${i === idx ? 'cur' : ''} ${state.shellDone[x.id] ? 'ok' : ''}" data-i="${i}" type="button">${i + 1}</button>`
+      ).join('');
+      document.querySelectorAll('#shellGrid .num-dot').forEach(b => b.addEventListener('click', () => {
+        state.shellIdx = parseInt(b.dataset.i, 10);
+        shellRevealed = false;
+        save(); renderShell();
+      }));
+
+      const myNote = state.shellNotes[it.id] || '';
+      document.getElementById('shellStage').innerHTML = `
+        <div class="card-soft">
+          <div class="row-between" style="margin-bottom:8px;">
+            <div class="row-gap">
+              <span class="pill blue">第 ${idx + 1} / ${items.length} 题</span>
+              <span class="pill red">卡壳黑词：${esc(it.term)}</span>
+            </div>
+            <button class="btn sm primary" id="shellAudioBtn" type="button">🔊 听推荐脱壳句原声</button>
+          </div>
+          <p style="font-weight:700;margin:8px 0 10px;">🎬 场景：${esc(it.scene)}</p>
+          <textarea id="shellInput" rows="3" style="width:100%;" placeholder="先不要查词典！试着用初高中 3000 词写出你的脱壳表达（例如不用 ${esc(it.term.split('（')[0])} 怎么把意思讲清楚）...">${esc(myNote)}</textarea>
+          <div class="row-gap" style="margin-top:10px;">
+            <button class="btn primary sm" id="shellToggle" type="button">${shellRevealed ? '收起四法参考答案' : '👁 揭晓脱壳四法参考答案'}</button>
+            <button class="btn sm ${state.shellDone[it.id] ? 'green' : ''}" id="shellMark" type="button">${state.shellDone[it.id] ? '✓ 已练过' : '○ 标记已掌握'}</button>
+          </div>
+          ${shellRevealed ? `
+            <div style="margin-top:12px;">
+              <div class="kv-block en"><strong>① 同义降级（Plain Equivalent）：</strong>${esc(it.r1)}</div>
+              <div class="kv-block ex"><strong>② 物理画面 / 因果解释（推荐原声句）：</strong>${esc(it.r2)}</div>
+              <div class="kv-block root"><strong>③ 业务场景举例（Concrete Scenario）：</strong>${esc(it.r3)}</div>
+              <div class="kv-block flow"><strong>④ 万能小词重构（Small Verbs）：</strong>${esc(it.r4)}</div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+
+      document.getElementById('shellInput').addEventListener('input', e => {
+        state.shellNotes[it.id] = e.target.value;
+        if (e.target.value.trim().length >= 12) state.shellDone[it.id] = true;
+        save();
+      });
+      document.getElementById('shellToggle').addEventListener('click', () => {
+        shellRevealed = !shellRevealed;
+        if (shellRevealed) state.shellDone[it.id] = true;
+        save(); renderShell();
+      });
+      document.getElementById('shellMark').addEventListener('click', () => {
+        if (state.shellDone[it.id]) delete state.shellDone[it.id];
+        else state.shellDone[it.id] = true;
+        save(); renderShell();
+      });
+      document.getElementById('shellAudioBtn').addEventListener('click', () => {
+        playClip(it.audio, `脱壳推荐句 · ${it.term}`, it.r2);
+      });
+    }
+
+    document.getElementById('shellPrev').addEventListener('click', () => {
+      state.shellIdx = (state.shellIdx - 1 + D.SHELL_ITEMS.length) % D.SHELL_ITEMS.length;
+      shellRevealed = false;
+      save(); renderShell();
+    });
+    document.getElementById('shellNext').addEventListener('click', () => {
+      state.shellIdx = (state.shellIdx + 1) % D.SHELL_ITEMS.length;
+      shellRevealed = false;
+      save(); renderShell();
+    });
+
+    // =========================================================
+    // TAB 6: 80 HIGH-FREQUENCY ENGINEERING CHUNKS
+    // =========================================================
+    function renderChunks() {
+      const cats = ['全部', '⭐ 我的收藏', ...Array.from(new Set(D.CHUNKS.map(x => x.cat)))];
+      document.getElementById('chunkCats').innerHTML = cats.map(c =>
+        `<button class="btn xs ${state.chunkCat === c ? 'active' : ''}" data-cat="${esc(c)}" type="button">${esc(c)}</button>`
+      ).join('');
+      document.querySelectorAll('#chunkCats button').forEach(b => b.addEventListener('click', () => {
+        state.chunkCat = b.dataset.cat;
+        save(); renderChunks();
+      }));
+
+      const q = (document.getElementById('chunkSearch').value || '').trim().toLowerCase();
+      const filtered = D.CHUNKS.filter(k => {
+        if (state.chunkCat === '⭐ 我的收藏' && !state.chunkFav[k.id]) return false;
+        else if (state.chunkCat !== '全部' && state.chunkCat !== '⭐ 我的收藏' && k.cat !== state.chunkCat) return false;
+        if (q) {
+          const hay = (k.cat + ' ' + k.en + ' ' + k.bad + ' ' + k.zh).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('chunkCount').textContent = `显示 ${filtered.length} / ${D.CHUNKS.length} 条`;
+      document.getElementById('chunkGrid').innerHTML = filtered.length
+        ? filtered.map(k => `
+          <article class="chunk-card">
+            <div>
+              <div class="row-between" style="margin-bottom:6px;">
+                <span class="pill blue">${esc(k.cat)}</span>
+                <span class="muted mono">${esc(k.id)}</span>
+              </div>
+              <p class="chunk-en">${esc(k.en)}</p>
+            </div>
+            <p class="chunk-bad">❌ 中式避坑：${esc(k.bad)}</p>
+            <p class="chunk-zh">💡 ${esc(k.zh)}</p>
+            <div class="row-gap">
+              <button class="btn xs primary" data-play="${esc(k.id)}" type="button">🔊 真人朗读</button>
+              <button class="btn xs" data-copy="${esc(k.id)}" type="button">📋 复制</button>
+              <button class="btn xs ${state.chunkFav[k.id] ? 'amber' : ''}" data-fav="${esc(k.id)}" type="button">${state.chunkFav[k.id] ? '★ 已收藏' : '☆ 收藏'}</button>
+            </div>
+          </article>
+        `).join('')
+        : '<div class="card-soft">没有匹配的句块，试试换个关键词或切回「全部」。</div>';
+
+      const byId = Object.fromEntries(D.CHUNKS.map(k => [k.id, k]));
+      document.querySelectorAll('#chunkGrid [data-play]').forEach(btn => btn.addEventListener('click', () => {
+        const k = byId[btn.dataset.play];
+        state.chunkHeard[k.id] = true;
+        save();
+        playClip(k.audio, `句块 · ${k.cat}`, k.en);
+      }));
+      document.querySelectorAll('#chunkGrid [data-copy]').forEach(btn => btn.addEventListener('click', () => {
+        const k = byId[btn.dataset.copy];
+        if (navigator.clipboard) navigator.clipboard.writeText(k.en).then(() => toast('已复制英文句块'));
+        else toast('请手动复制文本');
+      }));
+      document.querySelectorAll('#chunkGrid [data-fav]').forEach(btn => btn.addEventListener('click', () => {
+        const id = btn.dataset.fav;
+        if (state.chunkFav[id]) delete state.chunkFav[id];
+        else state.chunkFav[id] = true;
+        save(); renderChunks();
+      }));
+    }
+    document.getElementById('chunkSearch').addEventListener('input', renderChunks);
+
+    // =========================================================
+    // TAB 7: CEFR 16-QUESTION ASSESSMENT
+    // =========================================================
+    function renderCefr() {
+      const answered = Object.keys(state.cefr).length;
+      const total = D.CEFR_QS.length;
+      document.getElementById('cefrProg').textContent = `已答 ${answered} / ${total}`;
+      document.getElementById('cefrBar').style.width = `${Math.round((answered / total) * 100)}%`;
+
+      // Render diagnostic report when >= 4 or all 16 answered
+      const resBox = document.getElementById('cefrResult');
+      if (answered === total) {
+        const dims = ['听力', '口语', '阅读', '写作'];
+        const dimScores = {};
+        dims.forEach(d => {
+          const qs = D.CEFR_QS.map((q, i) => ({ q, i })).filter(x => x.q.dim === d);
+          dimScores[d] = qs.reduce((acc, x) => acc + (state.cefr[x.i] || 0), 0); // max 16
+        });
+        const sum = Object.values(dimScores).reduce((a, b) => a + b, 0); // 16..64
+        const weakest = dims.slice().sort((a, b) => dimScores[a] - dimScores[b])[0];
+        let band = 'A2+ 起步期', advice = '优先从 ENG-01 ~ ENG-05 重建语音通道与 15 分钟微习惯，选择 12 周反内卷轨。';
+        if (sum >= 54) { band = 'B2.2 ~ C1 跨国骨干级'; advice = '重点精进 ENG-12 / ENG-14 / ENG-15 的架构说服力、高压评审控场与跨文化语用微差。'; }
+        else if (sum >= 44) { band = 'B2.1 独立工程协作级'; advice = '主攻 ENG-06 影子跟读提速、ENG-10/11 书面降噪与 ENG-13 会议即兴插话，配合 6 个月轨冲刺 B2.2。'; }
+        else if (sum >= 32) { band = 'B1.2 读写强、听说弱典型程序员画像'; advice = '直奔 ENG-04 连读解码 + ENG-05 通勤循环泛听 + ENG-07 脱壳四法，把被动阅读词库激活为听说反射。'; }
+        else if (sum >= 24) { band = 'B1.1 断续重启期'; advice = '用 ENG-03 锁定每日 15 分钟最小启动量 + 每周 1 天法定摆烂日，先把 1000–3000 高频词块听熟。'; }
+
+        resBox.innerHTML = `
+          <div class="card-soft" style="border-color:var(--green);background:var(--green-soft);">
+            <h3 style="margin:0 0 6px;">📊 你的工程英语诊断报告：<span style="color:var(--blue);">${band}</span>（总分 ${sum} / 64）</h3>
+            <p style="margin:0 0 10px;font-size:0.88rem;"><strong>最优先突破短板：</strong>${weakest}（${dimScores[weakest]}/16） · <strong>行动建议：</strong>${advice}</p>
+            <div class="grid-2">
+              ${dims.map(d => `
+                <div style="background:var(--card);padding:8px 12px;border-radius:10px;border:1.5px solid var(--border-soft);">
+                  <div class="row-between"><strong>${d}</strong><span>${dimScores[d]} / 16</span></div>
+                  <div class="progress-track" style="margin-top:6px;"><div class="progress-fill" style="width:${Math.round((dimScores[d] / 16) * 100)}%;background:${d === weakest ? 'var(--red)' : 'var(--green)'};"></div></div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        resBox.innerHTML = '';
+      }
+
+      document.getElementById('cefrList').innerHTML = D.CEFR_QS.map((q, qi) => `
+        <div class="q-box">
+          <p class="q-title"><span class="pill blue" style="margin-right:6px;">${esc(q.dim)}</span>${esc(q.q)}</p>
+          <div class="opt-list">
+            ${q.opts.map(([score, text]) => `
+              <div class="opt-label ${state.cefr[qi] === score ? 'picked' : ''}" data-qi="${qi}" data-sc="${score}">
+                <span class="pill">${score}分</span>
+                <span>${esc(text)}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('#cefrList [data-qi]').forEach(el => {
+        el.addEventListener('click', () => {
+          state.cefr[parseInt(el.dataset.qi, 10)] = parseInt(el.dataset.sc, 10);
+          save(); renderCefr();
+        });
+      });
+    }
+
+    document.getElementById('cefrReset').addEventListener('click', () => {
+      state.cefr = {};
+      save(); renderCefr();
+      toast('已清空 CEFR 自测记录');
+    });
+
+    // =========================================================
+    // TAB 8: 12-WEEK & 6-MONTH DUAL-TRACK ROADMAP
+    // =========================================================
+    function renderRoadmap() {
+      const is12 = state.roadmapTrack === '12w';
+      document.getElementById('track12Btn').classList.toggle('primary', is12);
+      document.getElementById('track6Btn').classList.toggle('primary', !is12);
+      const stage = document.getElementById('roadmapStage');
+
+      if (is12) {
+        const dayNames = ['周一', '周二', '周三', '周四', '周五', '周六(选修)', '周日(法定摆烂日)'];
+        let totalDone = 0;
+        D.WEEKS_12.forEach(w => { for (let d = 1; d <= 5; d++) if (state.w12Checks[w.w + '-' + d]) totalDone++; });
+        stage.innerHTML = `
+          <div class="card-soft">
+            <div class="row-between">
+              <strong>12 周反内卷微习惯总进度（工作日最小启动 15min）</strong>
+              <span class="pill green">${totalDone} / 60 工作日已完成</span>
+            </div>
+            <div class="progress-track" style="margin-top:8px;"><div class="progress-fill" style="width:${Math.round((totalDone / 60) * 100)}%;background:var(--green);"></div></div>
+          </div>
+          ${D.WEEKS_12.map(w => `
+            <div class="week-row">
+              <div class="row-between">
+                <div><strong>Week ${w.w}</strong> · <span class="pill blue">${esc(w.phase)}</span></div>
+                <span class="muted">${esc(w.goal)}</span>
+              </div>
+              <div class="day-pills">
+                ${dayNames.map((dn, di) => {
+                  const key = w.w + '-' + (di + 1);
+                  const done = !!state.w12Checks[key];
+                  return `<button class="day-pill ${done ? 'done' : ''} ${di === 6 ? 'rest' : ''}" data-wk="${key}" type="button">${done ? '✓ ' : ''}${dn}</button>`;
+                }).join('')}
+              </div>
+              <input type="text" data-wnote="${w.w}" value="${esc(state.w12Notes[w.w] || '')}" placeholder="本周一句话复盘（如：本周最卡的连读/最顺手的一个句块）..." style="width:100%;margin-top:8px;font-size:0.83rem;" />
+            </div>
+          `).join('')}
+        `;
+        stage.querySelectorAll('[data-wk]').forEach(b => b.addEventListener('click', () => {
+          const k = b.dataset.wk;
+          if (state.w12Checks[k]) delete state.w12Checks[k];
+          else state.w12Checks[k] = true;
+          save(); renderRoadmap();
+        }));
+        stage.querySelectorAll('[data-wnote]').forEach(inp => inp.addEventListener('input', () => {
+          state.w12Notes[inp.dataset.wnote] = inp.value;
+          save();
+        }));
+      } else {
+        const doneCnt = Object.keys(state.m6Checks).length;
+        stage.innerHTML = `
+          <div class="card-soft">
+            <div class="row-between">
+              <strong>6 个月 B1.2 → B2.2 系统强化轨（面向英文面试 / 跨国研发团队）</strong>
+              <span class="pill purple">${doneCnt} / ${D.MONTHS_6.length * 4} 周里程碑已完成</span>
+            </div>
+            <div class="progress-track" style="margin-top:8px;"><div class="progress-fill" style="width:${Math.round((doneCnt / (D.MONTHS_6.length * 4)) * 100)}%;background:var(--purple);"></div></div>
+          </div>
+          ${D.MONTHS_6.map(m => `
+            <div class="week-row">
+              <div class="row-between">
+                <div><strong>Month ${m.m} · ${esc(m.level)}</strong> <span class="pill amber">投入基线 ${esc(m.hours)}</span></div>
+              </div>
+              <p style="margin:6px 0 8px;font-size:0.87rem;">${esc(m.goal)}</p>
+              <div class="day-pills">
+                ${[1, 2, 3, 4].map(wk => {
+                  const key = `m${m.m}-w${wk}`;
+                  const done = !!state.m6Checks[key];
+                  return `<button class="day-pill ${done ? 'done' : ''}" data-mk="${key}" type="button">${done ? '✓ ' : ''}第 ${wk} 周达标</button>`;
+                }).join('')}
+              </div>
+            </div>
+          `).join('')}
+        `;
+        stage.querySelectorAll('[data-mk]').forEach(b => b.addEventListener('click', () => {
+          const k = b.dataset.mk;
+          if (state.m6Checks[k]) delete state.m6Checks[k];
+          else state.m6Checks[k] = true;
+          save(); renderRoadmap();
+        }));
+      }
+    }
+
+    document.getElementById('track12Btn').addEventListener('click', () => { state.roadmapTrack = '12w'; save(); renderRoadmap(); });
+    document.getElementById('track6Btn').addEventListener('click', () => { state.roadmapTrack = '6m'; save(); renderRoadmap(); });
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'programmer-english-progress.json';
+      a.click();
+      toast('已导出学习进度 JSON');
+    });
+    document.getElementById('importBtn').addEventListener('click', () => document.getElementById('importFile').click());
+    document.getElementById('importFile').addEventListener('change', e => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const obj = JSON.parse(String(reader.result));
+          state = Object.assign({}, defaultState, obj);
+          save();
+          initAll();
+          toast('学习进度已导入恢复');
+        } catch (_) {
+          toast('JSON 格式无效，导入失败');
+        }
+      };
+      reader.readAsText(f);
+    });
+
+    function initAll() {
+      applyTheme();
+      applyAudioSettings();
+      setTab(state.tab || 'listen');
+      renderListen();
+      renderShadow();
+      renderFlash();
+      renderClinic();
+      renderShell();
+      renderChunks();
+      renderCefr();
+      renderRoadmap();
+      renderBadges();
+    }
+    initAll();
+  })();
+  </script>
 </body>
 </html>

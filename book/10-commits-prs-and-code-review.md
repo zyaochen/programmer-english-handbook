@@ -220,6 +220,328 @@ We seem to be talking past each other in text — mind jumping on a quick
 summary of the decision back on this thread afterward.
 ```
 
+## 深度工程实战 Case Study
+
+规则背得再熟，一碰上赶发版、跨时差与技术分歧仍易走样。下面四个脱敏案例，逐轮对照真实仓库里的翻车现场与专业收敛写法。
+
+### Case 1：一场差点演变成跨国骂战的 Code Review 8 轮拉锯——翻车版 vs 降噪专业版
+
+场景设定：东八区工程师提交 Go 并发缓存刷新 Diff，美西评审者把关。代码暗藏两处线上隐患（持写锁发 RPC 卡死读请求、吞错用空表覆盖缓存）、一处历史兼容分支（`legacyItems`），以及两处非阻塞细节（map 未预分配容量、变量名偏短）。
+
+```diff
+ func (c *PolicyCache) Refresh(ctx context.Context) error {
+-	return c.loadOnce(ctx)
++	c.mu.Lock()
++	defer c.mu.Unlock()
++	rows, _ := c.fetcher.FetchAll(ctx)
++	m := make(map[string]Policy)
++	for _, r := range rows { m[r.Key] = r.ToPolicy() }
++	c.legacyItems, c.items, c.updatedAt = c.items, m, time.Now()
++	return nil
+ }
++func (c *PolicyCache) GetWithFallback(key string) (Policy, bool) {
++	c.mu.RLock()
++	defer c.mu.RUnlock()
++	if p, ok := c.items[key]; ok { return p, true }
++	if time.Since(c.updatedAt) < c.graceWindow {
++		p, ok := c.legacyItems[key]; return p, ok
++	}
++	return Policy{}, false
++}
+```
+
+#### 翻车版：8 轮情绪升级的拉锯战
+
+```text
+[R1 Reviewer] You put FetchAll inside c.mu.Lock(). Obviously wrong — you're
+blocking every reader on network I/O. Why didn't you fetch first?
+[R2 Author] I locked the whole method to stop concurrent refreshes from
+racing. FetchAll takes 20ms in staging, so it looked fine.
+[R3 Reviewer] 20ms in staging means nothing when prod stalls for 5s. Also,
+you forgot to check err — on failure you wipe the cache. Seriously?
+[R4 Author] I'll fix err. No need to be sarcastic. The old loadOnce already
+used a coarse lock, I just followed existing style.
+[R5 Reviewer] Keeping legacyItems makes no sense — either a key exists or it
+doesn't. You also didn't pre-size `m` and picked a bad name. Clean up.
+[R6 Author] You clearly didn't read the rollout doc. Legacy v1 clients need
+those keys during upgrades. Calling out local var `m` is nitpicking.
+[R7 Reviewer] I'm not hunting docs when code has zero comments. Until we
+agree on basic concurrency hygiene, I won't approve this PR.
+[R8 Author] Fine. Let's pull in the tech lead tomorrow to arbitrate.
+```
+
+评审者技术判断全对，却连踩 `obviously wrong`、`Why didn't you`、`you forgot ... Seriously?`、`makes no sense` 四个雷区，把作者逼入自卫反击，20 分钟的缺陷拖成升级仲裁。
+
+#### 降噪专业版：8 轮和平收敛的评论线程
+
+```text
+[R1 Reviewer] Blocking: holding `c.mu.Lock()` across `FetchAll` stalls all
+`Get` calls if upstream slows down. Could we fetch first and serialize
+refreshes with a separate `refreshMu`?
+[R2 Reviewer] Blocking: ignoring `FetchAll`'s error replaces `c.items` with
+an empty map on RPC failure. Should we return early and keep the last good
+snapshot?
+[R3 Reviewer] Question: could you clarify `legacyItems` and `graceWindow`?
+Without context, stale keys look like they could mask intentional deletes.
+[R4 Reviewer] Suggestion: `make(map[string]Policy, len(rows))` avoids rehash
+on large sets. Nit: consider renaming `m` to `nextByKey` (optional).
+[R5 Author] Good catches — fixed in f3c91a2: moved `FetchAll` out of
+`c.mu.Lock()`, added `refreshMu`, preserved `c.items` on error with `-race`
+tests, and applied both capacity hint and `nextByKey` rename.
+[R6 Author] Good question on `legacyItems`: v1 clients still query old keys
+during the 14-day rollout. Added an inline comment and cleanup issue #519.
+[R7 Reviewer] Makes sense — the inline comment and EOL ticket make intent
+clear. Clean lock split and solid `-race` coverage.
+[R8 Reviewer] LGTM — ready to merge once CI turns green.
+```
+
+#### 6 行语用解剖表
+
+| 对比维度 | 翻车版触发点 | 专业版降噪手法 | 语用机制 |
+| --- | --- | --- | --- |
+| 缺陷主语 | `You put...` / `you forgot` | `holding c.mu.Lock() stalls...` | 主语转为代码后果，消除审讯感 |
+| 严重度边界 | P0 缺陷与命名混在一起催改 | 标明 `Blocking:` / `Suggestion:` / `Nit:` | 显式划分必改与自选，零猜测 |
+| 情绪放大词 | `Obviously wrong` / `Seriously?` | 全部删净，改用因果推演 | 消除隐含贬损，防文本放大敌意 |
+| 陌生分支 | 断言 `makes no sense` 促删 | `Question: could you clarify...` | 先问后判，避免误杀兼容逻辑 |
+| 作者回应 | 甩锅旧代码并反刺没看文档 | `Good catches` + SHA + 补注释 | 用事实与提交闭环，不情绪互怼 |
+| 合入收口 | 拒签并升级 Tech Lead 仲裁 | 肯定锁拆分与测试后直接 `LGTM` | 具体正向认可沉淀长期信任 |
+
+---
+
+### Case 2：同一份跨时区数据库索引迁移 PR——“两行敷衍描述” vs “四段自包含 PR”
+
+场景设定：东八区工程师为 PostgreSQL 4800 万行（26 GiB）`payment_events` 表建复合索引 `(tenant_id, status, created_at DESC)`，压降 640 ms P99 慢查询。迁移用 `CREATE INDEX CONCURRENTLY` 与 `-- +goose NO TRANSACTION`。审核者位于美西（UTC-7），时差 15 小时。
+
+#### 翻车实录：两行敷衍描述拖了四天（5 轮追问）
+
+```markdown
+Add composite index on `payment_events` to fix slow dashboard query.
+Please review ASAP, needed for this week's release.
+```
+
+```text
+D1 Mon 18:10 UTC+8 | Author opens 2-line PR.
+D1 Mon 10:30 UTC-7 | Reviewer (R1): "Why NO TRANSACTION? Prod row count?
+  Does this take an ACCESS EXCLUSIVE lock?"
+D2 Tue 10:05 UTC+8 | Author (R2): "Required by CONCURRENTLY so writes stay
+  unblocked. Table has ~48M rows."
+D2 Tue 11:15 UTC-7 | Reviewer (R3): "Share before/after EXPLAIN ANALYZE,
+  build time on prod-like data, disk headroom, and write-TPS impact?"
+D3 Wed 09:40 UTC+8 | Author (R4): "Much faster on staging. Build took ~10m,
+  disk looks fine."
+D3 Wed 14:00 UTC-7 | Reviewer (R5): "Need real numbers, not 'looks fine'.
+  If CONCURRENTLY aborts, Postgres leaves an INVALID index — what's the
+  cleanup and rollback runbook?"
+D4 Thu 10:20 UTC+8 | Author benchmarks 48M-row clone, adds lock_timeout and
+  INVALID cleanup SQL.
+D4 Thu 09:50 UTC-7 | Reviewer approves. Total: 88 hours, release missed.
+```
+
+#### 高分版：四段自包含英文 PR 描述正文
+
+```markdown
+## Why
+Queries on `payment_events` filtering `(tenant_id, status)` ordered by
+`created_at DESC` hit bitmap heap scans at 640 ms P99 (incident #312).
+A partial composite index drops P99 below 15 ms. Fixes #318.
+
+## What
+- Added `20260412_add_payment_events_idx.sql` with `CREATE INDEX CONCURRENTLY`
+  on `(tenant_id, status, created_at DESC) WHERE archived_at IS NULL` (covers
+  96% of active queries, 34% smaller index).
+- Enabled `-- +goose NO TRANSACTION` (required for concurrent index builds).
+- Set session `lock_timeout = '5s'` and `statement_timeout = '30min'` to fail
+  fast instead of queuing behind long queries.
+
+## How Tested
+Benchmarked on an anonymized 48.2M-row clone (PG 16.4, 26.4 GiB heap, 600 TPS
+synthetic writes during build):
+
+| Metric | Before | After | Delta |
+| --- | --- | --- | --- |
+| Query P50 / P99 | 184 ms / 642 ms | 4.2 ms / 11.8 ms | -97.7% / -98.2% |
+| Shared buffers read | 41,820 | 19 | -99.9% |
+| Build wall time | N/A | 8 min 40 s | Online, 0 blocked writes |
+| Index disk footprint | N/A | 3.1 GiB (412 GiB free) | Primary + 2 replicas |
+| Write throughput | 600 TPS | 584 TPS | -2.7% transient |
+
+- `EXPLAIN (ANALYZE, BUFFERS)` uses `Index Scan` with zero `Sort`.
+- Tested lock conflict with an open txn; aborted cleanly at 5 s.
+
+## Risk & Rollback
+- Lock profile: `SHARE UPDATE EXCLUSIVE` only (reads/writes stay unblocked).
+- `INVALID` recovery: check `pg_index.indisvalid = false`, run
+  `DROP INDEX CONCURRENTLY IF EXISTS idx_payment_events_tenant_status_created;`,
+  then re-run off-peak.
+- Rollback: run down migration (`DROP INDEX CONCURRENTLY`); queries fall back
+  to the existing `tenant_id` index with no app changes.
+```
+
+#### 隔夜一轮 Approve 互动记录
+
+```text
+[Mon 10:45 UTC-7 - Reviewer]
+Thanks for the benchmark table and `INVALID` cleanup steps — super clear.
+Nit: consider `SET maintenance_work_mem = '512MB'` for predictable replica
+build times (optional, 8m40s is already safe). Approving with one minor nit.
+
+[Tue 09:15 UTC+8 - Author]
+Good tip — added in 7d2e4b1 (staging build dropped to 6m10s). Merging now.
+--> Total elapsed: 15 hours, 1 overnight cycle, zero schedule slip.
+```
+
+跨时区 PR 少给一条证据就罚时 16 小时。多花 10 分钟写齐压测表、锁级别与回滚手册，直接把 88 小时压成 15 小时。
+
+---
+
+### Case 3：如何体面拒绝评审者提出的“过度设计（Over-engineering）”要求，并保住团队善意
+
+场景设定：作者提交 PR `#738`，为导出服务新增 Parquet 格式（3 个文件、185 行）。海外 Staff Engineer 建议引入通用插件注册表（`FormatPluginRegistry` + YAML Schema 校验 + 生命周期钩子），并迁入旧模块 `audit_exporter`。照办会让小改动膨胀为 1,500 行高风险重构；硬顶 `over-engineering` 又易伤协作。
+
+#### 6 轮完整英文攻防对话
+
+```text
+[Turn 1 - Reviewer]
+Suggestion: instead of branching on CSV/Parquet in `exportHandler`, should we
+build a `FormatPluginRegistry` with lifecycle hooks and YAML schema mapping,
+and migrate `audit_exporter` onto it to unify both pipelines?
+
+[Turn 2 - Author]
+Appreciate you thinking ahead on extensibility — unifying pipelines makes
+sense long-term. For PR #738, I lean toward keeping scope on Parquet:
+1. Only 2 formats exist today, with none scheduled on the Q1–Q2 roadmap.
+2. `audit_exporter` uses chunked streaming with 14 callers; migrating it turns
+   a 185-line fix into a cross-service refactor with wide blast radius.
+3. This SLA fix needs to make Thursday's release cut.
+Open to shipping Parquet now and tracking the registry in a dedicated issue?
+
+[Turn 3 - Reviewer]
+Fair on Thursday's cut and leaving `audit_exporter` out. My worry is that
+baking CSV/Parquet branches into `exportHandler` locks in a rigid signature
+that gets painful once Arrow or JSONL arrives.
+
+[Turn 4 - Author]
+Good point — avoiding a rigid signature is the real risk. `exportHandler` has
+only 3 internal call sites. How about a reversible middle ground:
+- Extract a 2-method `Exporter` interface (`ContentType`, `Write`) in this PR
+  (~12 lines) behind a tiny static map `exporters[format]`.
+- Defer dynamic registry, hooks, and YAML mapping to #742 with an explicit
+  trigger: build the registry when we hit 4 formats or external plugins.
+That protects the seam today and keeps a future registry a 1-day drop-in.
+Does that work?
+
+[Turn 5 - Reviewer]
+Nice balance — the `Exporter` seam addresses my core concern without dragging
+config complexity into a release PR. Tiny nit: return typed
+`ErrUnsupportedFormat` for clean HTTP 400 mapping. Approving now.
+
+[Turn 6 - Author]
+Done in 9c41b08 — added `Exporter`, `ErrUnsupportedFormat` + test, and filed
+#742 with the 4-format trigger and `audit_exporter` notes. Thanks for the
+pragmatic review.
+```
+
+作者全程避开 `over-engineering`、`out of scope` 等对抗词，用数字界定范围，精准接住对方真正的架构担忧（防接口僵化），靠 12 行 `Exporter` 接缝加量化触发 Issue `#742` 体面双赢。
+
+#### 拒绝过度设计的 6 组核心英文句型拆解表
+
+| 沟通阶段 | 易踩雷硬顶写法 | 专业体面英文句型 | 协作心法 |
+| --- | --- | --- | --- |
+| 承接远见 | `That's over-engineering.` | `Appreciate you thinking ahead on X — makes sense long-term.` | 先肯定动机，把对立转为时机权衡 |
+| 界定范围 | `This is out of scope.` | `I lean toward keeping this PR focused on X for three reasons:` | `lean toward` 留余地，靠数字定界 |
+| 量化风险 | `Migrating that is risky.` | `Migrating Y turns a 185-line fix into a cross-service refactor.` | 对比代码量与调用面，量化风险 |
+| 回应担忧 | `We won't need Arrow soon.` | `Good point — avoiding a rigid signature is the real risk.` | 直击深层演进成本，不争表层方案 |
+| 最小接缝 | `Let's skip abstraction.` | `How about a reversible middle ground: extract a 2-method seam.` | 可逆决策加最小接口给足台阶 |
+| 延期锚点 | `We can refactor later.` | `Defer to #742 with an explicit trigger: revisit at 4 formats.` | 用量化阈值替代空头支票 `later` |
+
+---
+
+### Case 4：12 条真实混乱的英文 Git Commit 历史重构手术
+
+场景设定：功能分支 `feat/webhook-retry-v2` 开发两周，完成了退避重试、破坏性签名升级（`X-Sig-V1` → `X-Signature-V2`）、DLQ 批量清理与文档补齐，提 PR 前却积攒了 12 条混乱提交：
+
+```text
+4f0d3e5 final fix          | e58c9f0 temp debug logs
+3e8a1c9 review comments    | d31a6b4 change header format
+2b6f8d1 lint fix           | c09d4e2 oops forgot error file
+19c5e7b update test        | b7e2f81 fix bug
+08a4d2c modify dlq cleanup | a4d3c10 add backoff
+f12b7a3 revert temp debug  | 91f0a2b wip
+```
+
+直接合入会让 `git bisect` 中途编译失败、`release-please` 漏识主版本破坏性变更，`git blame` 全指向 `final fix`。通过交互式变基逐条手术，洗成 7 条原子提交：
+
+#### 12 条提交重构手术对照表
+
+| 原始混乱 Commit | 缺陷诊断 | 动作 | 重构后标准 Conventional Commit 标题（或归并去向） |
+| --- | --- | --- | --- |
+| `91f0a2b wip` | 半成品占位符，无法编译 | Squash | 归并入 `feat(webhook): add exponential backoff with jitter` |
+| `a4d3c10 add backoff` | 缺类型与作用域，未写抖动 | Rewrite | `feat(webhook): add exponential backoff with jitter` |
+| `b7e2f81 fix bug` | 零信息量，缺根因与边界 | Rewrite | `fix(webhook): guard against nil response on dial timeout` |
+| `c09d4e2 oops forgot error file` | 漏交文件破坏原子性 | Squash | 归并入 `fix(webhook): guard against nil response on dial timeout` |
+| `d31a6b4 change header format` | 隐瞒破坏性协议升级 | Rewrite | `feat(webhook)!: replace X-Sig-V1 with timestamped X-Signature-V2` |
+| `e58c9f0 temp debug logs` | 临时打印污染日志 | Drop | 直接丢弃（与下一条完全抵消） |
+| `f12b7a3 revert temp debug` | 撤销打印的二次噪音 | Drop | 直接丢弃（随上一条清除） |
+| `08a4d2c modify dlq cleanup` | `modify` 掩盖批量优化 | Rewrite | `perf(dlq): batch expired message deletes in 500-row chunks` |
+| `19c5e7b update test` | `update` 含糊，缺场景 | Rewrite | `test(webhook): cover replay window expiry and retry races` |
+| `2b6f8d1 lint fix` | 独立格式补丁扰乱溯源 | Squash | 归并入对应功能提交，确保每条过 lint |
+| `3e8a1c9 review comments` | 把评审修改打包成黑盒 | Rewrite | `refactor(webhook): extract signer interface from dispatcher` |
+| `4f0d3e5 final fix` | 隐瞒配套升级文档更新 | Rewrite | `docs(webhook): document X-Signature-V2 migration and grace period` |
+
+#### 三条关键 Commit 的完整 Why 正文示例
+
+缺陷修复（`fix`，讲清旧触发路径与为何拒绝 `recover` 兜底）：
+
+```text
+fix(webhook): guard against nil response on dial timeout
+
+On TCP dial timeout, `http.Do` returned a nil `*http.Response` with a
+non-nil error. The retry classifier read `resp.StatusCode` first,
+panicking the worker and dropping the in-flight batch.
+
+Inspect `err` before touching `resp` and classify dial/TLS timeouts as
+retryable. A top-level recover middleware was rejected because it would
+mask unrelated bugs rather than fixing the contract violation.
+
+Fixes #612
+```
+
+量化优化（`perf`，给齐实测收益与分批阈值取舍）：
+
+```text
+perf(dlq): batch expired message deletes in 500-row chunks
+
+Row-by-row deletion issued 40,000 transactions per hourly sweep, stalling
+autovacuum and pushing replica lag above 12 s at peak load.
+
+Delete in 500-row `ctid` chunks with a 50 ms pause. On a 2M-row staging
+table, sweep time dropped from 18 min to 2 min 15 s with replica lag
+under 400 ms; 5,000-row chunks increased lock contention on inserts.
+
+Refs #615
+```
+
+破坏性变更（`feat!`，用 `BREAKING CHANGE:` 驱动自动升 MAJOR 与 Changelog）：
+
+```text
+feat(webhook)!: replace X-Sig-V1 with timestamped X-Signature-V2
+
+`X-Sig-V1` signed only the JSON body without a timestamp, leaving
+receivers exposed to replay attacks from captured payloads.
+
+Sign `<unix_ts>.<raw_body>` with HMAC-SHA256 in `X-Signature-V2`. Dual-
+sending both headers was rejected to avoid leaking legacy signatures into
+third-party audit logs.
+
+BREAKING CHANGE: Outbound webhooks no longer emit `X-Sig-V1`. Receivers
+must verify `X-Signature-V2` and reject timestamps older than 5 min
+before upgrading to v3.0.0. See `docs/webhook-v2-migration.md`.
+
+Closes #608
+```
+
+洗净后的 7 条提交每条均可独立编译与回滚，直接喂给 `git-cliff` 或 `release-please` 即可自动生成带破坏性预警、新特性与性能收益分组的正式 Changelog。
+
 ## 工程英语落地 Runbook
 
 按顺序勾选以下 9 项动作，本周即可把规范化英文 Commit、PR、Issue 与评审接入日常工作流：

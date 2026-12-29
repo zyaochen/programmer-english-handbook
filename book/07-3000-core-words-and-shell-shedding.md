@@ -170,6 +170,145 @@ $$
 
 在浏览器地址栏给 Oxford、Longman、Cambridge 分别绑定自定义搜索引擎短码（如 `ox`、`ld`、`cam`），单次查询耗时能压到 1 秒以内。坚持一个月，你会发现沉睡在脑海里的 3000 老熟词开始经由英英释义彼此联通、真正流动起来——下一篇会顺着这条线索，展开用画面直觉与间隔复习重构整座词库的方法。
 
+## 深度工程实战 Case Study
+
+下面四个脱敏【示意】实战案例，展示 3000 核心词、万能小词与脱壳四法在会议评审、异步同步、跨职能对齐与日常查词里的完整动作。
+
+### Case 1：全英文线上架构讨论连续忘掉 4 个高级术语——用脱壳四法零冷场救完 12 轮对话实录
+
+【示意】大促前两周，某订单团队召开全英文评审会，讨论 `OrderQuery` 数据库读写分离方案。工程师 Lin（非母语者）与驻伦敦架构师 Maya（母语者）在 12 轮交锋里，Lin 接连在 `cache stampede`、`eventual consistency`、`backpressure`、`canary rollout` 四个术语上断片，每次 0.5 秒内触发脱壳四法无缝接话，并自然诱导 Maya 补出原词：
+
+```text
+T01 Maya: Moving order reads off primary makes sense. First worry: what if a hot Redis key expires at peak?
+T02 Lin:  [cache stampede -> 路由二：词典展开] If a hot key expires and thousands of requests hit the DB at once, primary falls over fast. So we put a short local lock on rebuild—one request fetches, others wait a few ms.
+T03 Maya: Right, singleflight to stop a cache stampede—clean fix. Next: replica lag jumps a few hundred ms under heavy writes. Can the order page live with stale reads?
+T04 Lin:  [eventual consistency -> 路由一：替身词+否定] For order history, yes. It doesn't have to be up to date that exact ms—half a second behind is fine as long as it catches up right after. Payment stays on primary.
+T05 Maya: Got it, eventual consistency for history, strong reads for payment. What about the async search worker? If writes triple, won't its queue blow up memory?
+T06 Lin:  [backpressure -> 路由三：词性转换] We capped the queue. Once it gets over 80% full, the worker tells the upstream service to slow down and batch writes instead of pushing faster than we drain.
+T07 Maya: Good, proper backpressure before OOM kicks in. How are you rolling this out Tuesday? No 100% flip in one shot.
+T08 Lin:  [canary rollout -> 路由四：战略模糊+量化] Never all at once. We'll do that staged release thing where we only send 5% of read traffic to new replicas first, watch p99 and errors for an hour, then step up to 25% and 50%.
+T09 Maya: Nice, standard canary rollout with clear checkpoints. Do you have a kill switch if lag crosses two seconds?
+T10 Lin:  [信念感控场] Yes. We have a feature flag in place. If lag stays above two seconds for three minutes, our alert job flips it back and routes all reads to primary in under thirty seconds.
+T11 Maya: Love how concrete that is. Anything else blocking Tuesday's dry run?
+T12 Lin:  [Recast 当场复用] One small thing—I'll add the exact backpressure threshold and 5% canary rollout checklist to the doc today, and share it before your standup.
+```
+
+6 行解剖表：
+
+| 轮次 | 卡壳目标 / 节点 | 触发路由 | 现场救场原句 | 同事补词 | 可复用骨架 |
+| --- | --- | --- | --- | --- | --- |
+| T02 | `cache stampede` | 路由二：词典展开 | hot key expires and thousands of requests hit the DB at once | cache stampede | `If [X] happens and [Y] hits [Z] at once` |
+| T04 | `eventual consistency` | 路由一：反义否定 | doesn't have to be up to date; half a second behind is fine | eventual consistency | `doesn't have to be [exact]; [gap] behind is fine` |
+| T06 | `backpressure` | 路由三：名转动 | Once over 80% full, worker tells upstream to slow down | backpressure | `Once [queue] gets full, [A] tells [B] to slow down` |
+| T08 | `canary rollout` | 路由四：战略模糊 | staged release thing sending 5% of read traffic first | canary rollout | `that [simple] thing where we send [small %] first` |
+| T10 | 风险收口 | 信念感控场 | feature flag in place... flips back in under 30 seconds | Love how concrete | `We have [guard] in place; if [metric] crosses [N], it flips` |
+| T12 | 互动吸收 | Recast 复用 | add backpressure threshold and 5% canary rollout checklist | 对齐零返工 | `I'll add the [recast term] checklist to the doc today` |
+
+复盘：T02 用白描同时讲清触发条件与本地短锁，省去两轮追问；T03–T09 借互动假说重铸[[7]](https://en.wikipedia.org/wiki/Interaction_hypothesis)回收原词并于 T12 复读锚定；全程零道歉、稳语速压低情感过滤[[8]](https://www.sdkrashen.com/content/books/principles_and_practice.pdf)。
+
+---
+
+### Case 2：把一篇“满纸书面大词”的中式技术同步稿，全量重构成“母语小词版”
+
+【示意】写英文周报或站会稿时，许多程序员习惯堆砌拉丁语源大词。下面是一段精确 160 词的事件摄入延迟治理初稿，密集塞入 `utilize`、`encounter`、`commence`、`ameliorate`、`terminate`、`facilitate`、`suboptimal`、`alleviate`、`ascertain`、`compromise`、`necessitate`、`disseminate`：
+
+```text
+[改造前：书面大词中式同步稿（160 词）]
+Hello team, I would like to disseminate a concise status update regarding our event ingestion pipeline. Earlier this week, we encountered an anomalous latency degradation during the 3x traffic surge, where the primary consumer exhibited suboptimal performance and rapidly exceeded the database CPU threshold. To ascertain the underlying root cause, we utilized our profiling suite and discovered that a legacy reporting query consistently necessitated a full table scan. Subsequently, we commenced an online index migration on Wednesday night to ameliorate p99 latency, which successfully diminished response time from 840 ms to 290 ms without compromising write availability or data durability. In addition, we terminated three redundant background cron jobs that were consuming excessive memory during peak operating hours. This cleanup significantly alleviated downstream queue pressure and facilitated a smoother regional failover rehearsal on Thursday afternoon. Moving forward, we intend to implement stricter alert thresholds and collaborate with platform engineers to synchronize our capacity baseline before next month's major customer release.
+```
+
+按简明语言与 Google 技术写作原则[[9]](https://www.plainlanguage.gov/guidelines/)[[10]](https://developers.google.com/tech-writing)做全量小词重构，保留全部工程指标（3 倍洪峰、840 ms 降至 290 ms、3 个旧任务、周三索引迁移、周四演练），把每个长动词降维成 `use`、`run into`、`kick off`、`cut`、`kill`、`help`、`hit`、`break`、`get`：
+
+```text
+[改造后：母语小词口语版（132 词）]
+Hi team, quick update on the ingestion pipeline. Earlier this week, we ran into a weird latency spike during the 3x traffic surge. The consumer got slow and hit the DB CPU limit. To find the root cause, we used our profiler and saw a legacy query doing a full table scan. So we kicked off an online index migration Wednesday night to cut p99 latency. It brought response time down from 840 ms to 290 ms without breaking writes or risking data loss. We also killed three old cron jobs eating too much memory at peak. That cleanup took load off downstream queues and helped us run a clean failover drill Thursday. Next, we'll tighten alert rules and get on the same page with platform on capacity before next month's release.
+```
+
+对照效果：词数从 160 词压到 132 词（减少 17%），三音节以上长词从 33 个降至 8 个，站会朗读耗时从 68 秒缩至 45 秒，且彻底拆掉了 `latency degradation` 等名词化堵车。
+
+下表汇总 8 组小词动词在研发场景的一词多用矩阵，供发消息与写 PR 直接对照替换：
+
+| 小词动词 | 替掉书面大词 | 开发排障 | 评审协作 | 发布运维 |
+| --- | --- | --- | --- | --- |
+| `use` | utilize / employ | We used the profiler to spot the loop. | Let's use a flag for this rollout. | Does the new cluster use the same cert? |
+| `run` | encounter / submit | We ran into a deadlock at peak load. | Let me run this schema by DBA. | We'll run the backfill after midnight. |
+| `kick off` | commence / initiate | That hook kicks off the retry worker. | Let's kick off with our goals. | We kicked off canary deploy at 10 AM. |
+| `cut` | ameliorate / diminish | That index cut p99 latency in half. | Can we cut scope to ship v1? | Ready to cut over to standby region. |
+| `kill` | terminate / abort | We killed the runaway query fast. | Let's kill that unused endpoint. | Watchdog killed the stuck pod in 60 s. |
+| `help` | facilitate / assist | Structured logs helped trace the lag. | Can you help review this auth PR? | Pre-warming helps smooth traffic spikes. |
+| `hit` | exceed / collide | The job hit the upstream rate limit. | We hit a snag on the API spec. | Traffic hit 3x normal after deploy. |
+| `get` | synchronize / remove | I got stuck on OAuth token refresh. | Let's get on the same page first. | Let's get rid of dead flags today. |
+
+---
+
+### Case 3：用 3000 核心词向非技术业务方（PM/客户）讲透“为什么不能直接删旧表字段”
+
+【示意】订单计费模块已在前端隐藏两个旧字段，周五是大客户发版日。产品经理 Claire 与客户代表 David 希望今天直接删掉数据库旧列；工程师 Chen 需解释零停机两步迁移，避免直接 `DROP COLUMN` 拖垮在线下单。
+
+先看黑话轰炸引发对立的翻车版 6 轮对话：
+
+```text
+[翻车版：黑话轰炸，业务方一脸懵（6 轮）]
+F01 Claire: We hid those two old fields in the UI. Can engineering drop those DB columns today before Friday?
+F02 Chen:   No, we can't run destructive DDL now. It'll cause schema incompatibility and ORM deserialization exceptions in the rolling deployment race window.
+F03 David:  Nobody sees those fields anymore. Why would deleting unused data break Friday's launch?
+F04 Chen:   Active pods hold cached query plans expecting those columns. Also, ALTER TABLE DROP grabs a metadata lock and we lose atomic rollback.
+F05 Claire: I'm lost. Every simple cleanup gets buried under ten acronyms. Just say if you won't prioritize it.
+F06 Chen:   It's a backward-incompatible migration. Let's take it offline and I'll write an RFC.
+```
+
+改用 Oxford 3000 基础词 + 两个生活类比（“过桥抽桥板”讲滚动发布窗口，“先拉电闸再拆墙线”讲两步停读留退路）后的高分 10 轮对话：
+
+```text
+[高分版：Oxford 3000 + 生活类比，10 轮赢得排期同意]
+H01 Claire: Since we hid those two old fields in the UI, can engineering delete them from the DB today?
+H02 Chen:   I totally agree we should clean them up—dead fields hurt everyone. The only catch is timing: deleting them in one step today could make live customer orders fail during the update.
+H03 David:  Why would live orders fail if nobody sees those fields on screen?
+H04 Chen:   Even though the screen hides them, running servers still ask the DB for the full order row when a buyer clicks Pay. It's like pulling boards out of a bridge while cars are still crossing—once a board is gone, the next car drops.
+H05 Claire: So the old server code still expects those two fields to be there?
+H06 Chen:   Exactly. During a deploy, old and new servers run side by side for ten minutes. Delete the fields now, and old servers crash the second they look for them. Worse, if a hidden CSV export still needs the old tax code on Friday, the data is gone and we can't undo it fast.
+H07 David:  That makes total sense. We can't risk checkout errors or broken exports on Friday. What's the safe way?
+H08 Chen:   Two small steps—like turning off the power switch first and waiting a day before pulling wires out of the wall. Step one today: ship a tiny change so servers stop reading both fields, while the data stays as a safety net.
+H09 Claire: And if Friday stays quiet, when do we do step two?
+H10 Chen:   Monday morning. After 48 hours with zero reads, we know nothing touches them. Then we delete both columns cleanly with zero downtime and zero risk to Friday. Does Monday work for both of you?
+            [Claire & David 当场同意：Super clean—let's lock in Monday.]
+```
+
+逐句解剖表：
+
+| 轮次 | 底层工程真相 | 翻车黑话 | 高分 3000 词 + 类比原句 | 说服机理 |
+| --- | --- | --- | --- | --- |
+| H02 | 不可直接执行破坏性 DDL | can't run destructive DDL | I totally agree we should clean them up... live orders could fail | 先站同侧再讲业务后果，拆掉对抗感 |
+| H04 | 存量查询强依赖列存在 | cached query plans expecting columns | pulling boards out of a bridge while cars are still crossing | 3 秒建立具象画面，打破“隐藏即无用”误区 |
+| H06 | 滚动发布新旧并存窗口 | rolling deployment race window | old and new servers run side by side for ten minutes | 日常时间表达替代术语，零成本讲清并发窗口 |
+| H06 | 丧失原子回滚能力 | lose atomic rollback | hidden CSV export needs the old tax code... can't undo it fast | 锚定客户最痛的报表回退场景 |
+| H08 | Expand-and-Contract 迁移 | backward-compatible schema evolution | turning off the power switch first... before pulling wires out | 生活常识让两步方案显得顺理成章 |
+| H08 | 停读留列作回退兜底 | decouple read path, retain storage | servers stop reading both fields, while data stays as a safety net | 用 `safety net` 把留旧列转化为上线保护伞 |
+| H10 | 观测验证零访问并定排期 | take it offline and write an RFC | After 48 hours with zero reads... Does Monday work? | 量化窗口 + 封闭式问句，一锤定音锁排期 |
+
+---
+
+### Case 4：30 天英英词典查词习惯迁移实录——如何把 10 个日常查词瞬间变成脱壳定语从句弹药
+
+【示意】后端工程师 Leo 用 30 天将查词习惯从中文划词迁移至 Oxford[[1]](https://www.oxfordlearnersdictionaries.com/wordlist/american_english/oxford3000/)、Longman[[3]](https://www.ldoceonline.com/) 与 Cambridge[[5]](https://dictionary.cambridge.org/) 英英学习词典：第 1–7 天断奶阵痛（42 次查词，中文回查率 64%）；第 8–18 天觉察核心词定义骨架（回查率降至 30%）；第 19–30 天反哺口语脱壳（累计 180 次，第四周回查率 14%，跨国会议实战用出 7 次词典改写救场句）。
+
+三条 5 秒转换法则：名词去壳（换成 `a step / extra cost / leftover item that...`）、形容词动词化（挂在对象后改为 `only lasts...` / `never changes once built`）、动词画流向（拆为 `passes X from A to B`）。下表整理 10 个程序员高频中高级词的英英释义、脱壳定语从句与真实造句对照：
+
+| 目标词 | 简洁英英释义 | 口语脱壳改造句 | 工作造句对照（精准 / 脱壳） |
+| --- | --- | --- | --- |
+| `idempotent` | same result even if done more than once | running the same request twice gives the same result with no side effects | 精准：Keep payment callbacks idempotent. / 脱壳：If the callback runs twice, it charges once and returns the same result. |
+| `deterministic` | same output for the same input, no random parts | not random; always gives the exact same output for the same input | 精准：Our build must be deterministic. / 脱壳：Feeding the same code always builds the exact same binary with zero random diff. |
+| `ephemeral` | lasting only a very short time before disposal | a temp disk or node that lives for one job and goes away after | 精准：Scratch files sit on ephemeral volumes. / 脱壳：Temp files stay on short-lived disks wiped right after the job ends. |
+| `immutable` | never changing once created | an image you can't edit once built—to fix it, build a fresh one | 精准：We treat images as immutable. / 脱壳：Once we build an image, we never patch it in place; we build a new one per fix. |
+| `orphan` | left behind after its parent object is gone | a leftover process or lock whose owner is gone, so nothing cleans it | 精准：The crash left orphan locks. / 脱壳：After the crash, leftover locks stayed whose owner process is already gone. |
+| `bottleneck` | narrow spot or slow step holding back the flow | the one slow step that makes all other requests line up and wait | 精准：JSON parsing is the bottleneck. / 脱壳：Parsing JSON is the slowest step holding up the whole request chain. |
+| `redundant` | more than needed: spare backup or extra duplicate | a backup copy if one node dies（容错）；extra duplicate work（冗余） | 精准：Keep redundant power, cut redundant queries. / 脱壳：Keep a backup path if one fails, and cut queries fetching the same row twice. |
+| `transient` | lasting only a short time, then clearing itself | a brief glitch that clears on its own if you retry right away | 精准：Retry transient network errors. / 脱壳：Retry short network glitches that go away on their own after a second. |
+| `overhead` | extra time or CPU spent managing work, not doing it | extra CPU or time we pay to manage a feature beyond the real work | 精准：Tracing adds little overhead. / 脱壳：Tracing only adds a tiny extra CPU cost on top of handling the real request. |
+| `propagate` | spread a change, signal, or error to other places | when an update or error spreads from one node to downstream services | 精准：DNS updates take 10 min to propagate. / 脱壳：It takes 10 min for a DNS update to spread so every region sees the new IP. |
+
+每天查词多花 5 秒把英英释义念成一句 `something that ...` 或 `when X happens, Y ...`，既吃透高阶词本身，也不断往脱壳工具箱里补充永不冷场的 3000 词弹药。
+
 ## 工程英语落地 Runbook
 
 按顺序执行以下 8 项练习，在 1 到 2 周内把 3000 核心词与脱壳路由练进肌肉记忆：

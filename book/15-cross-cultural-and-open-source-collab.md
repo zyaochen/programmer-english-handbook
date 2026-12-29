@@ -245,6 +245,295 @@ if there are other edge cases we should capture.
 
 同时严守三条红线：不突然抄送双方老板打书面口水仗；不用全大写词（等同大吼）与连续感叹号；禁用被动攻击套话（把 `Per my last email...` 改为中性的 `Sharing Tuesday's link here for easy reference:`）。
 
+## 深度工程实战 Case Study
+
+下面四个脱敏实战案例把礼貌软拒绝解码、低语境文化降温、开源协作礼仪与会前 90 秒 Small Talk 落进完整英文对话与邮件原件，可直接跟读或改写复用。
+
+### Case 1：读懂英美评审委员会的“四连礼貌软拒绝”——从误以为过审到用温和探针问出真实硬风险的 10 轮实录
+
+场景：东八区后端工程师 Lin（UTC+8）向伦敦 Principal SRE Oliver（UTC+0）与旧金山平台工程师 Rachel（UTC-8）评审 `LocalCache-v2`（进程内 LRU + 自研 Gossip 失效网格，替代目录服务 180k QPS 托管 Redis）。
+
+先看按字面意思开心收工的翻车后果：若 Lin 把 `interesting approach` 当夸奖、把 `I might suggest` 和 `It's worth considering` 当可选点子、把 `circle back later` 当下周走流程签字，会后发一封 `Starting Phase 1 rollout next Monday` 并闭门编码两周，上线前 48 小时就会被 SRE 挂 `Request Changes` 拦停——伦敦值班组拒绝接手无演练手册的自研 Gossip 网格，两周工时直接返工。
+
+再看 Lin 逐句识别四连软拒绝、抛出四句温和探针、挖出运维硬顾虑并当场达成妥协的 10 轮完整实录：
+
+```text
+[T1 Proposal] Lin: RFC-118 moves hot catalog reads to LocalCache-v2 (in-process LRU +
+peer gossip), cutting p99 from 14 ms to 1.8 ms and Redis read spend by 60%.
+[T2 Soft Reject #1] Oliver (London): Thanks, Lin. That's an interesting approach —
+definitely quite ambitious for a tier-1 path.
+[T3 Probe #1] Lin: Appreciate that, Oliver — what concerns or trade-offs jump out to
+you most on the tier-1 path?
+[T4 Risk + Soft Reject #2] Oliver: I'm a bit concerned about custom gossip. Under an
+AZ partition, stale prices could breach our 30s SLA. I might suggest keeping Redis
+pub/sub for invalidation instead of building peer gossip.
+[T5 Probe #2] Lin: Good catch on split-brain staleness. To calibrate scope: is dropping
+custom gossip a hard blocker for v1, or would a 10s TTL cap suffice for non-price data?
+[T6 Soft Reject #3] Rachel (SF): It's worth considering cold-start blast radius too. If
+120 pods roll at once with empty caches, fallback reads hit 3x normal DB load.
+[T7 Probe #3] Lin: Fair point, Rachel. Would pre-warming top 10k keys plus per-pod
+singleflight address the surge, or do we also need a dynamic kill-switch?
+[T8 Soft Reject #4] Oliver: A kill-switch helps, though London SRE has zero runbooks
+for in-process cache drift. We're stretched this month, so let's circle back later.
+[T9 Probe #4] Lin: Fair — we shouldn't hand SRE an undocumented service. Should we park
+this for Q3, or check in Thu May 14 at 15:00 UTC on a narrowed v1: read-only product
+descriptions, Redis pub/sub invalidation, kill-switch, and my team on primary on-call
+for 30 days?
+[T10 Compromise] Oliver: Not bad at all — dropping custom gossip and keeping your team
+on primary on-call clears my main blocker. Book Thu May 14, 15:00 UTC and run a
+kill-switch drill before sign-off. | Rachel: Works for me — add singleflight numbers to
+RFC-118 by Tuesday and I'll sign off.
+```
+
+对照 6 行潜台词解码表，锁定每句礼貌包装对应的真实信号与应对探针：
+
+| 评审原话 | 字面误判陷阱 | 真实语用信号 | 温和探针与落地结果 |
+| --- | --- | --- | --- |
+| `That's an interesting approach — quite ambitious.` | 方案有创意、格局大 | 方案太激进，对核心链路有保留 | 问 `what concerns jump out most?` 逼出脑裂风险 |
+| `I'm a bit concerned about custom gossip.` | 只是轻微顾虑 | 高概率投反对票的核心阻塞项 | 按 P0 硬风险对齐 30 秒业务 SLA |
+| `I might suggest keeping Redis pub/sub...` | 随口提个可选思路 | 高阶评审人用虚拟语气提强修改要求 | 问清是否 `hard blocker`，果断砍掉自研 Gossip |
+| `It's worth considering cold-start blast radius...` | 以后再说的发散想法 | 指出漏掉滚动发布击穿 DB 的关键边界 | 承认漏项，补预热 + `singleflight` + 熔断开关 |
+| `Let's circle back later.` | 对方过两天会主动跟进 | 因运维负担过重准备无限期搁置 | 二选一逼出定时复议日与缩小版试点范围 |
+| `Not bad at all — clears my main blocker.` | 勉强及格、态度冷淡 | 英式降调下的高度认可，核心顾虑已清 | 顺势锁死 UTC 复议日历、补数节点与演练验收 |
+
+### Case 2：荷兰/德国低语境直率批评 vs 北美三明治反馈——一次险些升级为投诉邮件的跨文化碰撞复盘
+
+场景：东八区后端 Chen（UTC+8）发出分布式限流器 `RFC-204`，慕尼黑后端 Lukas（UTC+1，德国低语境直给）与西雅图经理 Maya（UTC-8，北美三明治风格）同在线程。
+
+看到 Lukas 首句直球 `This design won't scale and the locking model is broken`，Chen 情绪上头，差点发出反模式反击信并向 Maya 投诉对方粗暴：
+
+```text
+[未发出的情绪草稿 — 反模式]
+Hi Lukas, With all due respect, you skipped Section 4 (6 ms p99). Calling our model
+"broken" without checking the benchmark is disrespectful. @Maya FYI.
+```
+
+Chen 把草稿锁进本地记事本强制冷却 30 分钟，用善意假设切换文化视角：德国/荷兰工程文化默认对事不对人，直指硬伤即专业尊重；剥离情绪后只剩两条硬约束——120k RPS 单租户突发打穿全局锁，以及 15 秒租约在节点宕机时卡死租户。冷却后的 6 轮邮件与 10 分钟短会实录如下：
+
+```text
+[Round 1 — Email | Lukas (Munich, Direct)]
+Hi Chen, I read RFC-204. This design won't scale and the locking model is broken. A
+per-tenant mutex serializes hot-key traffic; a 120k RPS flash-sale burst blows past our
+50 ms p99 budget, and a 15s lease stalls the tenant if a pod crashes. We cannot ship
+this as written. — Lukas
+
+[Round 2 — Email | Chen (Post 30-Min Cooldown)]
+Hi Lukas, Thanks for catching the hot-key risk early — holding p99 under 50 ms on flash
+sales is our top priority too. Section 4 modeled steady load (8k RPS/tenant, 6 ms p99)
+and missed a 120k RPS single-tenant spike. Are both the burst ceiling and the 15s crash
+stall blockers on your side? — Chen
+
+[Round 3 — Email | Lukas (Assumptions Diverging)]
+Both. Averaging across tenants hides top-5 spikes — one merchant hit 110k RPS last
+November. A global mutex cannot handle that, period. Use local token buckets with async
+sync, not global locks. — Lukas
+
+[Round 4 — Email | Chen Valve + Maya Bridge (US Sandwich)]
+Chen: Thanks for the November data — that explains the gap. I think we might be talking
+past each other on burst overshoot tolerance (exact count vs 2–3% soft cap). Quick
+10-min sync today at 09:00 UTC to align?
+Maya (Seattle): Love how fast you both dug into November peaks! Awesome teamwork. A
+10-min sync sounds great — one small ask: capture the final tolerance in RFC-204.
+
+[Round 5 — 10-Min Video Sync (09:00–09:10 UTC)]
+Chen: Hey Lukas, looking at that 110k RPS spike, you're right — a global mutex queues
+out in seconds.
+Lukas: Yeah, that promo bit us last year. Glad we caught it pre-coding.
+Chen: Local token buckets + 200 ms async Redis delta sync drop the 15s mutex, with 2–3%
+overshoot for one window. Does abuse-ops accept that?
+Lukas: Totally fine on promo traffic — latency spikes hurt far more than 3% extra
+requests. Local buckets plus a Redis circuit breaker solve both issues.
+Chen: Great, I'll benchmark 120k RPS and update Section 4 by Thu 12:00 UTC.
+Lukas: Much cleaner. Appreciate you bringing data instead of guessing — ping me and
+I'll approve today.
+
+[Round 6 — Email | Explicit Written Contract Recap]
+Recap — RFC-204 Alignment:
+- Decision: Local token buckets + 200 ms async Redis sync (<= 3% overshoot; drops 15s
+  mutex).
+- [Blocker] @Chen: Add 120k RPS benchmark to RFC-204 by Thu May 21, 12:00 UTC.
+- [Suggestion] @Lukas: Share November traffic fixture by Wed May 20, 16:00 UTC.
+- [Nit] @Chen: Note in FAQ why exact global counting was rejected.
+No objections by Fri May 22, 16:00 UTC -> implementation starts Monday.
+```
+
+三种文化协议在本次碰撞中的对接对照：
+
+| 文化默认协议 | 原件典型表达 | 跨文化误读雷区 | 显式书面契约解法 |
+| --- | --- | --- | --- |
+| 德国/荷兰直率（Lukas） | `won't scale... broken... period.` | 误读为人身攻击 | 冷却 30 分钟脱敏，提取 110k RPS 与 15 秒卡死硬事实 |
+| 北美三明治（Maya） | `Awesome teamwork... one small ask:` | 只听夸奖漏掉要求 | 接住善意，把 `small ask` 写入带 UTC 期限的纪要 |
+| 多文化兜底（Chen） | `talking past each other` + 分级标签 | 两轮拉锯滑向对抗 | 拉 10 分钟视频，散会发 `Blocker`/`Suggestion`/`Nit` 闭环 |
+
+### Case 3：知名开源基础设施仓库从提 Issue、过 3 轮严苛 Maintainer 评审到成功合入的完整英文协作全纪录
+
+场景：向 Go 云原生反向代理仓库 `edgeproxy/edgeproxy` 贡献修复。文档称 `server.drain_timeout: 0s` 在 `SIGHUP` 热重载时无限等待活跃 gRPC 长流，但源码传零值进 `context.WithTimeout` 导致立即发 `RST_STREAM` 踢断连接。
+
+#### 1. 高复现 Bug Issue 原件（`#4812`）
+
+````markdown
+### Summary
+`SIGHUP` with `server.drain_timeout: 0s` immediately cancels active gRPC streams with
+`RST_STREAM`, contradicting `docs/configuration.md#drain-timeout`.
+
+### Environment & MRE
+- `v2.6.3` (`main` `9f3c2a1`), Go 1.24.2, Linux 6.8 (amd64)
+- Save `proxy.yaml` with `server: { listen: ":8443", drain_timeout: 0s }`, start proxy,
+  open one streaming gRPC call, run `kill -HUP $(pidof edgeproxy)`.
+
+### Expected vs Actual
+- Expected: Old listener stops accepting new conns and waits for active streams.
+- Actual: `reload/manager.go:204` calls `context.WithTimeout(ctx, 0)`, resetting the
+  stream in 2 ms.
+
+### Notes
+Searched open/closed issues — no duplicate. Happy to open a focused PR with race tests
+once expected behavior is confirmed.
+````
+
+#### 2. 首次 PR 说明（附 Benchmark 与测试，`PR #4839`）
+
+````markdown
+### Summary
+Fixes #4812: handle unbounded drain explicitly on `SIGHUP` instead of passing zero to
+`context.WithTimeout` (138 lines across `config/server.go`, `reload/manager.go`, and
+`reload/manager_test.go`; zero unrelated formatting).
+
+### Verification
+- `go test -race ./config/... ./reload/...` — 42/42 green (positive, zero, `SIGTERM`).
+- `benchstat old.txt new.txt`:
+  `ProxyForward-8  18.4us +- 1%  18.5us +- 1%  ~ (p=0.612, 0 allocs/op delta)`
+````
+
+#### 3. 过 3 轮严苛 Maintainer 评审的 6 轮英文回复
+
+```text
+[R1 Maintainer @elena-k — API Surface]
+Thanks for the clean repro and benchmark! Blocker: `ServerConfig` is exported under our
+v2 stability guarantee. Adding exported `DrainForever` leaks YAML quirks into Go
+callers. Can we avoid expanding the exported struct?
+
+[R1 Contributor]
+Good point, @elena-k. What if we keep `ServerConfig` unchanged and parse
+`drain_timeout` into an unexported helper (`cfg.drainPolicy()`) backed by an internal
+negative sentinel? Happy to push if that direction works.
+
+[R2 Maintainer @elena-k — Backward Compatibility]
+Unexported helper works. Catch: production user scripts set `drain_timeout: 0s`
+intentionally for immediate teardown. Silently flipping zero to wait forever would hang
+their deploys despite ambiguous docs. How should we handle compatibility?
+
+[R2 Contributor]
+Glad you caught that — checked v1.12–v2.6 changelogs, and zero has canceled immediately
+since v1.14. To stay 100% backward-compatible:
+1. Keep `drain_timeout: 0s` as immediate teardown and fix `docs/configuration.md`.
+2. Add explicit `drain_timeout: unbounded` (internal `-1`) for wait-forever draining.
+3. Log one startup info line when zero is paired with gRPC listeners.
+Does that balance compatibility and clarity?
+
+[R3 Maintainer @elena-k — Concurrency Edge Case]
+Yes, `unbounded` is clear and safe. Final check: if two `SIGHUP` signals arrive 50 ms
+apart during an unbounded drain, could repeated reloads leak draining listeners?
+
+[R3 Contributor]
+Great catch. Updated in `4b8d19e`: capped `maxDrainingGenerations = 4` (canceling oldest
+generation with a warning log) and added `TestReloadRapidSIGHUPNoLeak` firing 20 reloads
+10 ms apart. `go test -race -count=10 ./reload/...` passes with 0 races, 0 leaks (3.4s).
+Ready for another look whenever you have bandwidth.
+```
+
+#### 4. 两周无回复后温和 `ping` 与合入致谢
+
+```markdown
+<!-- 第 14 天：先 Rebase 跑绿再轻敲 -->
+Hi @elena-k — gentle ping on #4839 once post-v2.7 dust settles. Rebased cleanly onto
+`main` (`c71e802`) and CI is green. No rush at all, happy to adjust anything needed.
+
+<!-- 第 16 天：Maintainer 合入 -->
+@elena-k: Sorry for the delay — v2.7 release week was hectic. Rapid-SIGHUP leak test is
+a nice touch. LGTM, merging now!
+
+<!-- 贡献者致谢与独立文档拆单 -->
+Thanks a ton for the reviews and catching the backward-compat trap, @elena-k. Opened a
+tiny follow-up (#4891) to add an `unbounded` cookbook example outside this diff.
+```
+
+三条开源协作要点：用 MRE、小 Diff 与竞态基准压缩评审成本；遇 API 冻结与兼容否决果断给零破坏方案；静默两周先 Rebase 跑绿再无压 `ping`，额外文档拆独立小 PR。
+
+### Case 4：5 组跨国视频会议前 90 秒 Small Talk 真实破冰完整微对话（含自然切入正式议程的转场句）
+
+开场 90 秒守住“简短回应 + 1 个生活小细节 + 抛回对方”三拍公式，再接一句自然转场句，就能低耗破冰。以下 5 组场景全用基础词写成，可直接跟读。
+
+#### 场景 1：周一早跨时差寒暄（东八区晚间 vs 旧金山周一早）
+
+```text
+[T1] Hannah (SF, Mon 08:30): Morning, Lin — or evening for you! How was your weekend?
+[T2] Lin (UTC+8, Mon 23:30): Evening, Hannah! Pretty relaxing — took a bike ride by the
+river Saturday and caught up on sleep. How was yours?
+[T3] Hannah: Sounds recharging. We hiked in Marin, though my legs feel it today.
+[T4] Lin: Nice — sipping decaf tea here so I can still sleep after this call.
+[Transition] Lin: Looks like Ben just joined — shall we dive into the sprint triage?
+```
+
+#### 场景 2：新同事首次 1v1 认识
+
+```text
+[T1] Lin: Hi Priya, welcome to the team! Glad to put a face to the name. How's week one?
+[T2] Priya (Toronto): Thanks, Lin! A whirlwind of laptop setup and docs, but everyone's
+been super kind. How long have you been on platform?
+[T3] Lin: Just over two years — I remember that doc overload, so ping me anytime.
+[T4] Priya: Will do! Cool keyboard behind you — is that a split ergonomic one?
+[T5] Lin: Good eye — switched last winter to save my wrists; took two weeks to adjust.
+[Transition] Lin: Really nice meeting you — to be mindful of your first-week schedule,
+let's walk through the service ownership map.
+```
+
+#### 场景 3：聊开源工具与咖啡小兴趣
+
+```text
+[T1] Tom (Berlin): Hey Lin, early as usual. How's your Wednesday going?
+[T2] Lin: Pretty solid — tried a new light-roast pour-over this morning, so energy is
+high. How's your week treating you?
+[T3] Tom: Big pour-over fan too, still dialing in my hand grinder. Any fun dev tools?
+[T4] Lin: Tested `lazygit` inside tmux last night — cut my rebase time in half. Tried it?
+[T5] Tom: Still typing raw git commands — drop your config link in chat after!
+[Transition] Lin: Will do — Sam just hopped on, so let's jump into RFC-302.
+```
+
+#### 场景 4：遇对方国家刚过假期（英国 Bank Holiday / 长周末）
+
+```text
+[T1] Lin: Morning, Oliver! Welcome back from the bank holiday — get a chance to unplug?
+[T2] Oliver (London): Morning! Shut my laptop for three full days and drove to the
+coast with family. Inbox looks scary now — quiet week on your side?
+[T3] Lin: Three laptop-free days is a win. Quiet here, wrapped up integration tests.
+[T4] Oliver: Appreciate you keeping CI green while London was out.
+[Transition] Lin: Zero fires on the board — whenever you're ready, let's pull up
+Thursday's cutover checklist.
+```
+
+#### 场景 5：对方吐槽本地恶劣天气（都柏林暴雨 / 暴雪）
+
+```text
+[T1] Claire (Dublin): Hi Lin — sorry for any noise, sideways rain is rattling my window.
+[T2] Lin: No worries, your audio is crystal clear. Rough weather — great excuse to stay
+indoors with hot coffee. Still storming tonight?
+[T3] Claire: Rain straight through Thursday. How's it on your end?
+[T4] Lin: Much calmer — dry and 18 degrees today after a sticky humid stretch.
+[Transition] Lin: Stay warm over there — let's switch gears and check last night's p99
+load-test numbers.
+```
+
+用 5 行速查表把上述破冰节拍存成会前提示卡：
+
+| 高频场景 | 第 1 拍接住 | 第 2 拍安全细节钩子 | 第 3 拍抛回与顺滑转场 |
+| --- | --- | --- | --- |
+| 周一跨时差寒暄 | `Pretty relaxing —` | 骑行/补觉 + 无咖啡因茶照顾时差 | `How was yours?` → `shall we dive into...` |
+| 新同事首次 1v1 | `Welcome to the team!` | 共情首周文档过载 + 聊桌面键盘 | 抛回入职体验 → `to be mindful of your schedule...` |
+| 聊工具与咖啡 | `Pretty solid —` | 手冲咖啡 + 轻量开源 CLI 提效 | `Tried it?` → `Will do — let's jump into...` |
+| 对方刚过假期 | `Welcome back!` | 肯定彻底离线休假，顺手报平安 | `Get a chance to unplug?` → `whenever you're ready...` |
+| 对方吐槽坏天气 | `No worries,` | 先确认收音清晰再共情，报本地气温 | `Still storming tonight?` → `Stay warm — let's switch gears...` |
+
 ## 工程英语落地 Runbook
 
 按顺序执行以下 8 项清单，把跨文化语用学与开源社区礼仪接入日常工程协作：

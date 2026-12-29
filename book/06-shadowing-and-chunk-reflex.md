@@ -236,6 +236,237 @@ $$
 
 连续三周跑通“10 分钟四步跟读 + 5 分钟即兴速答”，中文翻译的内心旁白会明显退潮，高频词块会在语法意识介入之前抢先滑出嘴唇。打通流畅反射通道后，下一篇 ENG-07 将解决“遇到冷门专业词卡壳怎么绕过去”的表达韧性——用 3000 核心词、小词活用与口语脱壳四法，把有限词库撬出成倍的工程表达力。
 
+## 深度工程实战 Case Study
+
+掌握 0.5 秒延迟机制与六大词块家族后，落地难点往往藏在真实语流与临场博弈里。下面四个脱敏【示意】工程案例，完整示范四步标音精练、10 轮需求范围博弈、21 天口腔提速曲线与 5 分钟即兴速答复盘。
+
+### Case 1：一段 90 秒硅谷工程复盘分享的完整影子跟读四步精练稿
+
+【示意】结清服务团队因配置发布误清缓存引发主库连接池打满。周例会上，负责排障的后端工程师做了一段约 90 秒、共 160 词的英文复盘口述（语速约 110 词每分钟），兼顾因果、止损与长效防线。
+
+完整 160 词原声口述稿：
+
+```text
+Quick context on Tuesday's checkout outage before we walk through action items.
+At 14:10 UTC, we pushed a routing config change that accidentally invalidated our hot product cache across every edge node at once.
+Looking at the trace logs, that single flush triggered a classic cache stampede straight into the primary database.
+Within forty seconds, database CPU hit ninety-five percent and our service connection pools ended up saturating across twelve pods.
+Honestly, the blast radius kind of caught us off guard because our staging benchmarks never simulated a cold-cache burst at peak traffic.
+We rolled back the config within six minutes and shed non-critical traffic, which brought P99 latency back under two hundred milliseconds.
+That said, manual rollback isn't a long-term fix.
+Going forward, we've wired single-flight request coalescing into the cache layer and added jittered TTLs so keys never expire together.
+To wrap up, I'll own the chaos drill next Thursday and drop the results in the engineering channel.
+```
+
+按第 2 节四步精练：
+
+- **第 1 步（盲跟 2 遍，3 分钟）**：单耳盲跟，暴露 3 处高频连读黑洞——`ended up saturating` 缩成 `en-dɪ-dʌp sæ-tʃə-reɪ-tɪŋ`，`kind of caught us off guard` 粘成 `kain-də kɔː-ɾə-sɒf GUARD`，`we've wired` 弱读成 `wɪv WIRED`。不停顿，含糊滑过后立刻咬住下一个重读实词。
+- **第 2 步（看稿手标气口/重音/连读跟 2 遍，4 分钟）**：`/` 标半拍意群气口，`//` 标句间换气，大写标核重音，`‿` 标连读弧线：
+
+```text
+QUICK CONtext / on TUESday's CHECKout OUTage // beFORE we WALK‿through / ACtion‿items. //
+At FOURteen TEN‿UTC, // we PUSHED‿a ROUTing CONfig change / that acciDENtally‿inVAlidated / our HOT PROduct cache / aCROSS‿every EDGE node / at‿ONCE. //
+LOOKing‿at the TRACE logs, // that SINgle FLUSH / TRIGgered‿a CLASsic CACHE stamPEDE / STRAIGHT‿into the PRImary DAtaBASE. //
+WithIN FORty SEconds, // DAtaBASE CPU / HIT NINEty-FIVE perCENT // and‿our SERvice conNECtion pools / ENded‿up SAturating / aCROSS TWELVE PODS. //
+HOnestly, // the BLAST RAdius / kind‿of CAUGHT‿us‿off GUARD // beCAUSE our STAGing BENCHmarks / NEver SImulated / a COLD-cache BURST / at PEAK TRAFfic. //
+We ROLLED‿BACK the CONfig / withIN SIX MInutes // and SHED non-CRItical TRAFfic, // which BROUGHT P-nine-nine LAtency / BACK‿under TWO HUNdred MIlliseconds. //
+That SAID, // MAnual ROLLback / ISn't‿a LONG-term FIX. //
+GOing FORward, // we've WIRED SINgle-flight reQUEST coaLEScing / INto the CACHE LAyer // and‿ADded JITtered T-T-Ls / so KEYS NEver‿exPIRE toGEther. //
+To WRAP‿UP, // I'll OWN the CHAos drill / next THURSday // and DROP the reSULTS / in the engiNEERing CHAnnel. //
+```
+
+- **第 3 步（合稿 1.0x 原速配音 3 遍，4 分钟）**：锁屏复刻语调包络——`Honestly,` 停半拍压低音高体现坦诚归因；`That SAID,` 尾音微扬预告转折，`ISn't a LONG-term FIX` 果断降调收住；结尾重读 `OWN` 与 `DROP` 传递担责笃定感。
+- **第 4 步（榨出 5 个黄金词块改写当日后端新句，3 分钟）**：
+
+| 序号 | 黄金词块（含槽位） | 标音锚点 | 当日后端改写新句 |
+| --- | --- | --- | --- |
+| 1 | Quick context on [event] before we walk through [topic]. | `QUICK CONtext / WALK‿through` | Quick context on yesterday's retry storm before we walk through the rate-limiter PR. |
+| 2 | [subject] ended up [V-ing] across [scope]. | `ENded‿up` 滑成 `en-dɪ-dʌp` | The unindexed query ended up locking hot rows across three shards. |
+| 3 | [factor] kind of caught us off guard because [gap]. | `kind‿of CAUGHT‿us‿off GUARD` | The memory spike kind of caught us off guard because soak tests used tiny payloads. |
+| 4 | That said, [workaround] isn't a long-term fix. | `That SAID↗ // LONG-term FIX↘` | That said, bumping pod replicas manually isn't a long-term fix. |
+| 5 | Going forward, we've wired [guardrail] into [layer] so [invariant]. | `GOing FORward // we've WIRED` | Going forward, we've wired circuit breakers into the client so timeouts never stall checkout. |
+
+### Case 2：同一场跨国需求范围博弈会——“脑内逐词中译英”翻车稿 vs “L1 词块预取”流畅接招稿（10 轮完整对照）
+
+【示意】周五代码冻结前两天，PM Maya 临时想把“多币种导出”与“Webhook 重试通知”一起塞进本周迭代；工程师 Lin 需推回第二项、守住压测并给分期方案。以下对照同一事实的 10 轮对话。
+
+脑内逐词中译英翻车实录（括号为真实停顿秒数）：
+
+```text
+Turn 1 [Maya]: Hey Lin, can we squeeze multi-currency export and webhook retries into Friday's release?
+Turn 2 [Lin]:  Uh... (2.6s) wait a minute. Two features before Friday? Um... impossible for this sprint.
+Turn 3 [Maya]: Come on, just one currency field and a webhook call, right? Why so long?
+Turn 4 [Lin]:  No, your idea is too simple. (2.2s) Webhook needs retry queue and DB table. You didn't tell us before.
+Turn 5 [Maya]: We have a client demo Monday. What if we skip load testing to save two days?
+Turn 6 [Lin]:  (3.1s) Uh... skip load test? No, cannot skip. System will have bug and I will be blamed.
+Turn 7 [Maya]: Nobody is blaming you. I just need to know what I can promise the client Monday.
+Turn 8 [Lin]:  Um... (2.5s) maybe only export first? For webhook, you should wait next week, I have no time.
+Turn 9 [Maya]: Wait, so multi-currency export IS ready Monday, or only USD? I'm confused what's shipping.
+Turn 10 [Lin]: (2.4s) Export with currency... maybe. Not sure about edge cases yet. I'll message you later.
+```
+
+逐词翻译占满算力后，出口只剩直译硬词（`impossible / too simple / wait next week`），2–3 秒沉默又持续放大防御与摩擦。
+
+同一技术底线、切换 L1 词块预取后的 10 轮高分接招稿：
+
+```text
+Turn 1 [Maya]: Hey Lin, can we squeeze multi-currency export and webhook retries into Friday's release?
+Turn 2 [Lin]:  Great question — let me quickly frame what's realistic before Friday's cut. Multi-currency export is doable, though adding webhook retries now carries too much risk.
+Turn 3 [Maya]: Come on, just one currency field and a webhook call, right? Why so long?
+Turn 4 [Lin]:  I see where you're coming from. To put that in concrete terms, reliable webhooks need a retry queue, dead-letter tracking, and schema changes — roughly four dev days.
+Turn 5 [Maya]: Fair enough, I have a client demo Monday. What if we skip load testing to save two days?
+Turn 6 [Lin]:  That's a fair trade-off to ask about, though I'm slightly concerned skipping load tests could hurt the demo. Based on staging metrics, large exports push memory to eighty percent.
+Turn 7 [Maya]: Crashing mid-demo would be worse. What can I reliably promise the client for Monday?
+Turn 8 [Lin]:  We have two clean phases on the table. Phase one ships load-tested multi-currency export Friday for your demo; Phase two lands webhook retries next Thursday after schema review.
+Turn 9 [Maya]: That works — they mainly need EUR and GBP downloads Monday and can poll status a few days.
+Turn 10 [Lin]: To make sure we're aligned, I'll own Phase one sign-off by Friday 4 PM UTC and drop the Phase two RFC in the channel right after this call. Sounds solid?
+```
+
+6 个关键回合逐句解剖：
+
+| 轮次 | 翻车句 | 卡壳与摩擦根因 | L1 词块高分句 | 命中家族与收益 |
+| --- | --- | --- | --- | --- |
+| Turn 2 | Uh... wait a minute... impossible. | 零缓冲泼冷水，2.6s 冷场引对抗 | Great question — let me quickly frame... carries too much risk. | Buying Time + Framing；先滑出缓冲块争取 1.5s 排结论 |
+| Turn 4 | Your idea is too simple... didn't tell us before. | `too simple` 显否定且指责对方 | I see where you're coming from. To put that in concrete terms... | Pushback + Bridging；肯定表象后列 3 项具象工作量 |
+| Turn 6 | Cannot skip... I will be blamed. | 陷入个人防御，缺客观数据 | That's a fair trade-off... Based on staging metrics... | Pushback + Evidence；对齐“保演示”并亮 80% 内存实测 |
+| Turn 8 | You should wait next week, no time. | 祈使句生硬，缺明确排期 | We have two clean phases on the table. Phase one... Phase two... | Framing；把拒绝转成可选项与双阶段交付承诺 |
+| Turn 10a | Export... maybe. Not sure yet. | `maybe` 让 PM 无法对外承诺 | To make sure we're aligned, I'll own Phase one sign-off by Friday 4 PM UTC... | Action Items；锁定交付边界与时区截止点 |
+| Turn 10b | I'll message you later. | 缺公开载体与跟进节奏 | ...drop the Phase two RFC in the channel right after this call. Sounds solid? | Action Items；绑定公开频道并当场确认闭环 |
+
+### Case 3：从 0.85x 舌头打结到 1.0x 原速流畅——一位工程师 21 天攻克高频连接词块与语调起伏的实录
+
+【示意】后端工程师陈明（B1 水平）选定一段 75 秒、142 词每分钟的微服务迁移讲稿，坚持 21 天每天 15 分钟定靶精磨。核心卡壳 5 句如下：
+
+```text
+As traffic persists across peak windows, those legacy monolith tasks create strict deployment risks.
+We would have been able to split the billing module earlier, though backwards compatibility kept stalling our attempts.
+With the new gateway in place, this path then routes requests through those stateless services asynchronously.
+Whereas read endpoints scaled smoothly, write paths still struggled whenever downstream caches warmed up.
+If we had rushed the cutover without observability guardrails, debugging those cascading timeouts would have taken hours.
+```
+
+第 1 天 1.0x 盲跟完整度仅 45%，按 5.1 节调参降至 0.85x 后，仍暴露出 5 类典型口腔卡顿点：
+
+1. **`-sts / -sks / -pts` 词尾辅音丛打结**：`persists / tasks / risks / attempts / requests` 舌尖回弹不及，频频插元音读成 `re-ques-tə-s` 或吞掉复数。
+2. **功能词连滑弱读与多音节重音漂移**：`would have been able to` 原声 0.7 秒滑成 `wʊ-dəv-bɪn-eɪ-bəl-tə`，逐词重读必掉两拍；`asynchronously (SYN)`、`compatibility (BI)`、`observability (BI)` 提速即重音错位。
+3. **齿间音 `/θ, ð/` 与 `/s, z/` 紧邻切换**：`With the / this path then / through those services` 舌尖反复伸缩打滑，糊成 `tru-zose`。
+4. **意群断句错位导致半句断气**：习惯在主语后或 `whenever` 前硬停，与原声气口反向错拍，越追越喘。
+5. **句末平调与转折重音失衡**：`though / Whereas` 等高平铺，听不出对比主次。
+
+陈明从第 2 天起在跟读前加练 4 分钟拆拍慢练脚本（先 0.85x 拆拍，再 0.92x 串句，最后 1.0x 回接原声）：
+
+```text
+[瓶颈 1：辅音丛失爆拆拍 — /t, k/ 只成阻不补 /ə/，立刻滑回 /s/]
+  tasks -> tas(k)-s -> legacy monolith tas(k)-s (5 遍)
+  risks -> ris(k)-s -> strict deployment ris(k)-s
+  persists -> per-SIS(t)-s  |  requests -> re-QUES(t)-s through those services
+
+[瓶颈 2：长连滑词块倒推串链（Back-chaining）]
+  able to -> EI-bəl-tə  ->  been able to -> bɪn-EI-bəl-tə
+  would have been able to -> wʊ-dəv-bɪn-EI-bəl-tə (全块仅重读 EI)
+  would have taken hours  -> wʊ-dəv-TEI-kən-AU-ərz
+
+[瓶颈 3：/θ, ð/ 与 /s, z/ 减速借位操]
+  this PATH / then ROUTES / reQUESTS / through THOSE / SERvices
+  要点：PATH 尾舌尖抵齿缘后直接停原位顺发 then 的 /ð/，省去回缩
+
+[瓶颈 4 & 5：锁死气口 + 转折高低对比]
+  WhereAS READ‿end-points / SCALED SMOOTHly↗, // WRITE paths / STILL STRUGgled↘ / whenEVer DOWNstream CAches / WARMED‿UP↘.
+```
+
+21 天提速与验收实录：
+
+| 节点 | 稳定倍速 | 跟读完整度 | 5 类卡顿残余 | 换气错位（75 秒内） | 录音复盘实况与调参动作 |
+| --- | --- | --- | --- | --- | --- |
+| Day 1 | 0.85x | 62%（1.0x 仅 45%） | 5/5 全暴露 | 9 次 | 辅音丛插元音，`would have been able to` 漏跟；锁 0.85x + 每日 4 分钟拆拍脚本 |
+| Day 10 | 0.92x | 88% | 2/5（剩瓶颈 3、5） | 2 次 | `-sts/-sks` 与 `wʊ-dəv-bɪn-EI-bəl-tə` 首次顺滑滑出；升 0.92x 并录双轨抓平调 |
+| Day 15 | 1.0x | 86% | 1/5（剩起伏偏弱） | 1 次 | 切回 1.0x 原速，`through those services` 偶有发紧；合稿配音 3 遍强化 `Whereas` 音高差 |
+| Day 21 | 1.0x | 96% | 0/5（零掉拍） | 0 次 | 与原声声学包络重合；新换容器排障盲测 1.0x 首遍完整度跃升至 78% |
+
+三周跨过的真正门槛在于：口腔固化了词尾失爆、弱读连滑与按意群换气的底层运动惯性，换到全新技术播客也能直接复用。
+
+### Case 4：5 分钟即兴速答如何把被动词块打成肌肉反射——3 道真实工程随机题的完整“初答卡壳版 → 复盘升级版”对照
+
+【示意】每日跟读后衔接 5 分钟无稿速答（90 秒盲录 → 2 分钟补词块 → 90 秒二次录音），把被动词块打成反射。以下为 3 道高频题的双版本实录。
+
+#### 题目 A：为什么放弃重写旧单体
+
+90 秒初答稿（`uh/um` 7 次，超 2s 停顿 3 处）：
+
+```text
+Uh... last year we talked about rewriting the old monolith, because code is very old and... (2.5s) um... hard to change.
+Engineers wanted a new Go service. Our lead said... uh... (2.3s) if we rewrite all, no new business features for six months.
+Also the old system has... um... hidden rules without doc. (2.8s) Uh... so we split one small part every month and keep the old one running.
+```
+
+暴露的 3 个中文盲区：1) “耦合重、拖慢发版”退化成 `very old`；2) “半年需求冻结成本”卡顿 2.3s；3) “渐进式绞杀重构”卡顿 2.8s，缺动宾搭配被迫拆碎。
+
+词块重构后二次录音稿（`uh/um` 0 次，超 2s 停顿 0 处）：
+
+```text
+Quick context on why we walked away from a full monolith rewrite.
+On paper, starting fresh in Go looked appealing because legacy coupling slows releases.
+That said, the numbers pointed to six months of feature freeze, and years of undocumented pricing rules carry too much regression risk.
+Instead of a big-bang rewrite, we aligned on an incremental strangler pattern.
+To put that in concrete terms, we moved high-churn checkout endpoints behind a gateway and shifted traffic five percent at a time, doubling deploy frequency without halting product work.
+```
+
+#### 题目 B：怎么看过度微服务化
+
+90 秒初答稿（`uh/um` 8 次，超 2s 停顿 3 处）：
+
+```text
+Um... microservices are good when team is big. But... uh... (2.4s) too many services make system complex.
+Before we had one DB join, now... uh... five RPC calls. Latency is slower and... (2.7s) um...
+when it fails, you don't know which service is wrong. Deploy is hard because... uh... (2.2s) many repos.
+So we should not split too early. Keep it simple first.
+```
+
+暴露的 3 个中文盲区：1) “按独立团队发布节奏拆分”只说出 `team is big`；2) “进程内调用变网络跳跃与排障税”卡顿 2.7s；3) “先模块化单体、触及瓶颈再拆”收尾流于口号。
+
+词块重构后二次录音稿（`uh/um` 1 次，超 2s 停顿 0 处）：
+
+```text
+I see where the enthusiasm for microservices comes from when teams need independent deploy cadences.
+That said, splitting too early trades code complexity for distributed complexity.
+To put that in concrete terms, one in-process call turns into five network hops needing timeouts, retries, and tracing.
+From what we observed last quarter, splitting three coupled modules tripled on-call debugging time.
+My rule of thumb is starting with a modular monolith and extracting a service only when real scaling or ownership boundaries justify the operational tax.
+```
+
+#### 题目 C：线上内存泄漏怎么排查
+
+90 秒初答稿（`uh/um` 6 次，超 2s 停顿 3 处）：
+
+```text
+Uh... for a memory leak, first I check dashboard to see if memory is... (2.3s) always going up after GC.
+Then... um... check recent deploy and rollback first to stop OOM kill.
+Next, uh... (2.9s) take a heap dump from one pod and compare two times to see which object grows.
+Finally... um... (2.1s) check cache or goroutine leak, fix it and test in staging.
+```
+
+暴露的 3 个中文盲区：1) “GC 后锯齿基线抬升”卡顿 2.3s，只会重复 `always going up`；2) “止损与隔离单实例留现场”逻辑粘连缺过渡词块；3) “隔 15 分钟取双快照做 diff”卡顿 2.9s。
+
+词块重构后二次录音稿（`uh/um` 0 次，超 2s 停顿 0 处）：
+
+```text
+Let me walk you through my three-step playbook for narrowing down a memory leak.
+First priority is protecting uptime over live debugging.
+Based on container metrics, once a sawtooth RSS baseline creeps up across GC cycles, I pull one leaking pod out of the load balancer to preserve evidence and roll back the fleet to stop OOM kills.
+Second, I take two heap profiles fifteen minutes apart; looking at the allocation diff usually points straight to an unbounded cache, unclosed response body, or leaked goroutines.
+Finally, before closing the loop, I verify flat heap usage in a staging soak test and add a memory-slope alert.
+```
+
+三题 5 分钟闭环量化对比：
+
+| 随机题 | 初答 `uh/um` | 初答超 2s 停顿 | 二次 `uh/um` | 二次超 2s 停顿 | 命中核心词块 |
+| --- | --- | --- | --- | --- | --- |
+| A：放弃重写旧单体 | 7 次 | 3 处（最长 2.8s） | 0 次 | 0 处 | 5 个（Framing / Evidence / Bridging） |
+| B：过度微服务化 | 8 次 | 3 处（最长 2.7s） | 1 次 | 0 处 | 4 个（Pushback / Bridging / Evidence） |
+| C：线上内存泄漏排查 | 6 次 | 3 处（最长 2.9s） | 0 次 | 0 处 | 4 个（Framing / Evidence / Action） |
+
+每次复盘只修最刺耳的 2–3 处盲区并当场重录，就能把“痛点意图 → 整块英文”焊进反射弧，在真实会议里先于中文翻译脱口而出。
+
 ## 工程英语落地 Runbook
 
 - [ ] **备好单耳跟读环境与首段 90 秒靶材**：按 5.1 节选定 1 集匹配当前水平的公开播客或视频，裁出语速清晰的 90 秒片段并备好原文稿。

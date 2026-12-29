@@ -250,6 +250,266 @@ $$T_{\min} = 5 \text{ 天/周} \times 0.25 \text{ 小时/天} \times 24 \text{ �
 
 ---
 
+## 深度工程实战 Case Study
+
+前五节拆解了微习惯状态机、三段碎片调度、四阶脱敏、弹性 SLA 与桌面浸润的架构原理。以下四个脱敏实战案例还原了一线工程师在真实研发周中的执行日志与英文原稿，可直接作为日常对照模板。
+
+### Case 1：社恐程序员 8 周渐进暴露完整演进日记——从第 1 周 3 分钟结巴独白到第 8 周真人 1v1 讨论
+
+林屿是一名有 5 年经验的 Go 后端工程师，维护订单与库存服务。他能看懂七成英文技术文档，却一开麦面对真人就心跳飙升，曾买过 30 节一对一外教课，第 2 节因紧张频频沉默，剩下 28 节直接过期。这一次他严格按四阶渐进暴露推进，每阶停留 2 周，下面完整记录他围绕「高并发缓存与限流」主题在第 1、3、5、8 周的原始语料。
+
+#### 第 1 周（第 1 阶：手机录音独白）—— 0 观众结巴逐字稿
+
+周二晚 21:20，林屿关上书房门打开录音机，套用「今日排障复盘」框架复述排查 Redis 热点 Key 过期触发数据库飙升的过程：
+
+```text
+[Week 1 | Solo Voice Memo | 2m 54s]
+Uh, today I ran into a... cache issue in our order service.
+At first I thought MySQL was slow because of... [pause 4s] high traffic.
+Then I checked the dashboard and saw QPS jumped five times in one minute.
+I checked Redis, and... [pause 5s] sorry, how to say "缓存击穿"?
+Okay, one hot key expired, so many requests went directly to the database.
+In the end, I fixed it by... using Go singleflight, so only one request hits
+the DB, and others wait for the result.
+Tomorrow I will... [pause 3s] add a random TTL to avoid keys expire together.
+```
+
+回听前 60 秒虽觉生硬，但因零观众压力，他只记下 2 个卡壳点（`cache breakdown` 与 `keys expiring together`）录入 Anki 即收工，全程 7 分钟。第 2 周末，独白已不再出现 5 秒级空白。
+
+#### 第 3 周（第 2 阶：AI 沙盒陪练）—— 8 轮受控追问逐字稿
+
+第 3 周，林屿给语音沙盒设定角色：「扮演 Go 后端 Tech Lead，就缓存防击穿追问 4 个边界问题，每轮不超 2 句，末尾仅纠 2 处最影响理解的表达。」真实 8 轮如下：
+
+```text
+Turn 1 (AI): Using singleflight protects MySQL, but what if that single DB query hangs for 10s?
+Turn 2 (Lin): Then all waiting goroutines block too and API latency spikes, so we must set a strict context timeout on the DB call.
+Turn 3 (AI): What if the hot key is missing from MySQL—won't requests still hammer the DB?
+Turn 4 (Lin): Yes, that is cache penetration. We cache an empty placeholder with a 30s TTL so repeated lookups hit Redis instead.
+Turn 5 (AI): Singleflight is per-process. How do you handle 20 pods querying the same expired key?
+Turn 6 (Lin): 20 pods means at most 20 queries hitting MySQL at once, which our primary DB handles easily. A distributed lock adds extra failure modes we do not need.
+Turn 7 (AI): How did you verify this fix before full rollout?
+Turn 8 (Lin): We replayed peak traffic in staging, expired the hot key manually, and verified DB CPU stayed under 25 percent.
+```
+
+AI 收尾只给 2 条微调：将 `cache an empty placeholder` 换为高频术语 `negative caching / cache a null value`，并将 `adds extra failure modes` 记为架构权衡万能句。
+
+#### 第 5 周（第 3 阶：异步开源社区）—— GitHub Issue 英文回帖原文
+
+第 5 周，林屿排查某开源 Go Redis 客户端连接池耗尽问题时，花 8 分钟草拟并在对应 Issue 下发出英文回复：
+
+```text
+We reproduced this pool exhaustion on v9.5.1 (Go 1.22) after a brief network blip dropped idle connections.
+- Setting `ConnMaxIdleTime` below the NAT idle timeout stopped stale sockets from piling up.
+- `PoolTimeout` metrics showed goroutines waiting 3s before failing with `redis: connection pool timeout`.
+Lowering `ConnMaxIdleTime` to 60s stopped our production alerts as a workaround. Happy to share a minimal repro if helpful.
+```
+
+次日维护者回复 `Thanks for the clear breakdown, lowering ConnMaxIdleTime matches what we suspected.` 真实异步正反馈击碎了他「语法不完美会被嘲笑」的预设。
+
+#### 第 8 周（第 4 阶：真人语伴 1v1）—— 8 轮真实英文对话逐字稿
+
+第 8 周周六上午，林屿与一位波兰后端工程师约了 20 分钟非考评技术交流，手边备一张写有 3 个关键词的便签：
+
+```text
+Turn 1 (Partner): Thanks for hopping on. What has been your trickiest scaling issue on order APIs lately?
+Turn 2 (Lin): Glad to chat. Recently a single expired hot key during a flash sale almost took down our primary DB.
+Turn 3 (Partner): Classic thundering herd. Did you use distributed locking or something lighter?
+Turn 4 (Lin): Lighter—Go singleflight per pod plus randomized TTL. A distributed lock felt too heavy for our traffic shape.
+Turn 5 (Partner): Makes sense, locks can stall during failovers. How do you handle on-call latency spikes?
+Turn 6 (Lin): Well, let me put it another way... we degrade non-critical features like recommendations first so checkout stays fast.
+Turn 7 (Partner): Smart move. Do you run load tests regularly?
+Turn 8 (Lin): Mostly before major launches, though we are automating a weekly smoke load test in staging now.
+```
+
+第 6 轮想表达「核心链路降级保底」一时卡壳，林屿直接抛出缓冲句 `let me put it another way...` 并用简单词绕行，对话毫无中断。
+
+#### 四阶流利度与心率/停顿演变解剖表
+
+| 阶段与周次 | 社交压力梯度 | 平均语速（WPM） | 单次超 3 秒卡壳 | 主观心率/焦虑（1–10） | 核心脱敏突破点 |
+|---|---|---|---|---|---|
+| 第 1 阶（第 1–2 周） | 0%（纯独白） | 72 → 91 | 4–6 次 | 3 / 10（尴尬） | 适应自身英文声线，跑通排障框架 |
+| 第 2 阶（第 3–4 周） | 25%（AI 追问） | 95 → 112 | 2–3 次 | 4 / 10（轻度紧张） | 突发追问下 5 秒内用简单句回应 |
+| 第 3 阶（第 5–6 周） | 60%（真实社区） | 异步文本 | 写 5 行耗时 8 分钟 | 3 / 10（可控） | 获维护者正向回复，破除完美主义 |
+| 第 4 阶（第 7–8 周） | 100%（真人 1v1） | 108 → 121 | 0–1 次 | 5 / 10（3 分钟后平稳） | 卡壳时切入缓冲句绕行，完成意义协商 |
+
+---
+
+### Case 2：上线通宵高压周的「降级保活」实录——为什么一个法定摆烂日救活了一整年的学习系统
+
+核心网关灰度切换周，同一团队的后端工程师 A 君与 B 君同时遭遇连续三天线上排障：周一灰度异常至 23:30、周二下游连接池雪崩至凌晨 01:40、周三压测回滚演练至 22:15。起点相近的两人，在这一周走出了截然相反的半年轨迹。
+
+#### 高压周 7 天日程与状态对照日志
+
+| 日期与研发负载 | A 君（刚性全勤计划：每日 60 分钟） | B 君（弹性 SLA：周日晚已切「降级保活」） |
+|---|---|---|
+| 周日晚（规划） | 不调计划，仍定每日 1 小时精听加 50 新词 | 花 3 分钟贴「高压保活」标签，定周四法定摆烂日，缓存 2 期 10 分钟音频 |
+| 周一（23:30 收工） | 地铁看告警未学；午夜硬背 15 分钟困到反胃，打卡失败 | 早间地铁泛听 10 分钟；午饭排队刷 5 张到期 Anki（4 分钟），14 分钟即判定通关 |
+| 周二（01:40 通宵） | 彻底断签；App 弹出「连胜清零」红标，自责并立誓明晚补 2 小时 | 早上打车补觉未听；下午等 CI 构建刷完 5 张 Anki（3 分钟），晚间按保活规则放行缺口 |
+| 周三（22:15 收工） | 见 150 张积压卡与 2 小时欠课心生厌恶，直接关掉全部通知 | 午休散步泛听 10 分钟加 5 张 Anki（4 分钟）；跟读与写作全停，零自责 |
+| 周四（19:30 下班） | 极度疲惫却想「还债」，精听 5 分钟走神挫败，卸载打卡软件 | 严格执行「法定摆烂日」：全天不碰英语，早睡恢复神经疲劳 |
+| 周五（18:45 下班） | 滑入「断了一周不如等下月再说」的彻底停摆态 | 午休按 15 分钟闹钟跑完精听跟读，晚间录 3 分钟故障独白，平滑重启 |
+| 周末（恢复） | 彻底弃坑，随后 4 个月未再打开学习工具 | 周六正常巡航 35 分钟；周日法定休整，晚 21:00 将下周切回「常规巡航」 |
+
+#### 心理话术对照与周五 15 分钟重启实录
+
+周一通宵本身不会摧毁学习系统，真正让两条路径分叉的是断签当晚大脑运行的内部对话脚本：
+
+| 触发节点 | A 君的内耗话术（诱发情感过滤拉满） | B 君的工程化话术（维持低摩擦在线） |
+|---|---|---|
+| 周二晚通宵断签 | 「连胜断了，明天必须补双倍才算没白费。」 | 「今晚是生产 P0 故障，按降级预案允许 3 分钟闪卡保活，绝不补课。」 |
+| 周四疲劳恢复日 | 「已经欠了三天，不学点东西心里发虚。」 | 「周四是提前写进日历的维护窗口，今天零接触是为了明天零阻力重启。」 |
+| 周五午休重启 | 「积压了 180 张卡，根本刷不完，算了。」 | 「先设 15 分钟硬超时，只清 10 张卡加 1 段跟读，完成即 100% 通关。」 |
+
+B 君在周日晚写进备忘录的容量记录只有 5 行，提前剥离了高压期临场做决策与自我评判的内耗：
+
+```text
+[Weekly Capacity Plan | Week 12]
+Mode: Degraded Keep-Alive (Gateway Cutover Week)
+Daily Floor: 10m passive audio + 5 Anki cards (cap 15m; 0 new cards)
+Legal Slacking Day: Thursday (all reminders muted, zero guilt)
+Restart Trigger: Friday 12:35 15m timer -> Monday back to Cruise Mode
+```
+
+经过周四一整天完全合法的放空与补觉，B 君在周五午休 12:35 按下了「平滑重启」倒计时。他没有去翻周二周三落下的任何听力，也没有试图一口气清空 Anki 积压，只做了三件低摩擦动作：先用 5 分钟回听周一通勤听过的半分钟播客片段并轻声跟读两遍，再用 10 分钟按 FSRS 优先级刷完 10 张到期旧卡；12:50 闹钟一响立刻收尾。当晚下班散步时，他顺手录了一段 3 分钟英文独白，直接拿本周刚扛过的网关连接池故障做素材（`This week we rolled out a gateway cutover, and a connection pool leak hit our downstream service on Tuesday night...`）。
+
+半年后复盘两人的真实记录极具说服力：A 君在 3 月崩盘后停摆 4 个月，全年两次热启动累计有效时长仅 19 小时；B 君在 26 周内经历 4 个高压保活周与 22 个常规周，累计 124 个活跃日、总计 76 小时。周四那一天彻底放空的法定摆烂日，表面少学了 15 分钟，实际保住了后面 72 小时的长期复利不断链。
+
+---
+
+### Case 3：通勤 + 午休 + 晚间 45 分钟碎片流水线的一天实录（带完整英文练习原文）
+
+后端工程师周禾在一个普通周二完整跑通了三段碎片流水线，总耗时 45 分钟，未侵占任何晚间大块编码或休息时段。
+
+#### 08:20 地铁车厢（20 分钟，低专注泛听）
+
+周禾戴上降噪耳机盲听 3 遍关于微服务重试风暴的 120 词英文播客片段（外加同节目其余段落随听），全程不看字幕、不查词，只抓重音节拍与主干语义：
+
+```text
+When a downstream payment API slows down under load, naive client retries
+often turn a minor hiccup into a full-blown outage. Every failed request
+immediately fires back at the same second, which multiplies incoming traffic
+and triggers a retry storm. To break that synchronization, engineers combine
+exponential backoff with randomized jitter. Instead of retrying after a fixed
+two-second delay, each client backs off longer after each failure and spreads
+out its next attempt across a random window. That simple tweak buys the
+downstream service time to drain its queue and recover. On top of that, you
+still need a hard retry budget so clients stop hammering an endpoint that is
+already completely down.
+```
+
+第 1 遍他抓到了支付接口变慢后客户端重试导致雪崩的大意，第 3 遍标记出耳朵发糊的两处连读位置留待午休拆解。
+
+#### 12:35 午休工位与楼梯间（15 分钟硬超时，高专注精练）
+
+午睡 15 分钟后，周禾按下 15 分钟倒计时：前 3 分钟把早晨发糊的 3 处连读（`‿`）、弱读与重音（大写）手标出来：
+
+```text
+1. "Each client BACKS‿OFF LONGER after‿each FAILURE"
+   - backs off 连读 /bæk.sɔːf/；after each 出现 r 连读 /ˈæf.tə.riːtʃ/
+2. "and SPREADS‿OUT‿its NEXT‿attempt across‿a RANDOM WINDOW"
+   - spreads out its 连成 /spred.zaʊ.tɪts/；a 弱读为轻快的 /ə/
+3. "That SIMPLE TWEAK BUYS the DOWNSTREAM SERVICE TIME to DRAIN‿its QUEUE"
+   - buys...time 跨长宾语呼应，重音在 BUYS 和 TIME；drain its 连读 /dreɪ.nɪts/
+```
+
+第 4–8 分钟，他在楼梯间用低音量影子跟读 120 词三遍，重点训练口腔对 `spreads out its` 的连续爆破；第 9–15 分钟打开 FSRS Anki 清空 8 张到期旧卡，并沉淀当日 3 条情景词块新卡：
+
+```text
+[Card 1]
+Front: Naive retries can multiply traffic and [___ a ___ ___] during partial degradation.
+Back:  trigger a retry storm
+Note:  高频搭配 trigger / cause a retry storm，复盘时替代笼统的 "make traffic too high"。
+
+[Card 2]
+Front: Combine exponential backoff with [___ ___] so clients do not retry in lockstep.
+Back:  randomized jitter
+Note:  重音在 JIT-ter；常配动词 add / introduce randomized jitter（随机抖动）。
+
+[Card 3]
+Front: Adding a short delay [___ the downstream service ___] to drain its queue.
+Back:  buys ... time (buys the downstream service time)
+Note:  地道词块 buy <sb/sth> time to <do>，比 "give more time" 更利落。
+```
+
+12:50 闹钟响起立即收工，把下午精力完整交还主业。
+
+#### 21:10 晚间散步（10 分钟，轻量主动输出）
+
+晚饭后散步时，周禾利用测试效应把白天的 3 个词块直接融入当天给 Webhook 回调服务改退避策略的 PR 复盘，录完 3 分钟英文独白全文（约 135 词）：
+
+```text
+[21:10 | Evening Walk Monologue | 3m 06s]
+Today I updated the webhook worker in our notification service. Previously,
+when a merchant endpoint timed out, our worker retried five times every
+second. Last week a brief merchant slowdown almost triggered a retry storm
+against their gateway.
+In this pull request, I replaced the fixed delay with exponential backoff
+starting at two seconds, and added randomized jitter so failed jobs spread
+out instead of firing back together. This change buys the downstream service
+time to recover under heavy load. I also capped total retries at three and
+routed permanent failures to a dead-letter queue.
+I verified the backoff curve using unit tests with a fake clock, and the
+distribution looked clean. Tomorrow I will roll it out to ten percent of
+traffic first.
+```
+
+跨越 13 小时的「早听—午拆—晚说」让三个词块在当天就从被动认得跨进了主动开口。
+
+---
+
+### Case 4：戒断「一键全页中文机翻」后的两周英文工作台实战对照
+
+云原生后端工程师陈默长期开启浏览器全页自动机翻插件，直到连续在排查 Kubernetes Pod `OOMKilled` 与 Go `context deadline exceeded` 时因译文失真白绕数小时弯路，才严格按第五节执行「关自动触发 + 30 秒裸读 + 单词点查」的两周戒断。
+
+#### 过去依赖自动机翻踩过的 3 个术语失真坑
+
+| 排障场景 | 官方英文原句摘录 | 自动机翻失真译文 | 排查弯路与真实工程含义 |
+|---|---|---|---|
+| Pod `OOMKilled`（Exit Code 137） | `The kubelet uses memory.working_set_bytes to decide eviction, while the kernel OOM killer terminates containers exceeding cgroup memory limits.` | 「kubelet 使用内存工作集字节决定驱逐，内核内存不足杀手终止超过控制组限制的容器。」 | 机翻把 `eviction` 与内核 OOM 混作一谈，导致他在节点磁盘驱逐阈值里空转；裸读原文立刻分清：Exit Code 137 是容器超 cgroup `limits.memory` 被内核杀掉，而 `eviction` 是节点整机告急触发的驱逐。 |
+| Go `context deadline exceeded` | `Canceling a parent context propagates cancellation to all derived contexts and aborts in-flight HTTP requests sharing the same transport.` | 「取消父上下文会将取消传播到派生上下文，并中止共享同一传输的飞行中请求。」 | 「飞行中请求」遮蔽了在途链路因果，他起初只调大下游 RPC 超时毫无效果；看原句一眼定位：需查上游入口传入的 parent context 总预算是否已提前耗尽。 |
+| 滚动发布偶发 502（RFC 语义） | `Pods SHOULD drain in-flight connections during graceful shutdown; endpoints MUST NOT accept new traffic once SIGTERM is received.` | 「Pod 应该在优雅关闭期间排空飞行中连接；收到终止信号后端点绝不能接受新流量。」 | 机翻常弱化 RFC 2119 的 `SHOULD` / `MUST NOT` 强约束，且易漏读 `preStop` 与 Endpoints 异步摘除的竞态，导致旧 Pod 过早关闭端口触发 502。 |
+
+#### 英文原生检索词与 30 秒裸读精读摘录
+
+戒断后，陈默改用「完整报错原文 + 组件名 + 机制词」直搜英文官方文档与 GitHub Issues：
+
+```text
+[Before: Vague Chinese Queries]
+- k8s pod 137 内存 驱逐 怎么解决
+- golang context 超时 下游报错 原因
+
+[After: Precision English Queries]
+- "OOMKilled" "exit code 137" kubernetes "working_set_bytes" vs "rss" cgroup v2
+- kubernetes pod "graceful shutdown" "preStop" endpoints race condition 502
+- golang "context deadline exceeded" "Client.Timeout exceeded while awaiting headers"
+- "net/http" "parent context" canceled propagate in-flight request go
+```
+
+排查 Go HTTP 客户端超时报错时，他在高赞 GitHub Issue 评论前强制执行 30 秒裸读，不开整页翻译：
+
+```text
+[Issue Excerpt — 30s Raw Read]
+"Make sure you are not reusing a request context from an incoming HTTP handler
+for background async work. As soon as the client disconnects or the handler
+returns, the server cancels that context, and any goroutine holding it will
+fail with context canceled or deadline exceeded even if the DB is healthy."
+```
+
+顺着英文主谓宾扫完，逻辑一目了然：`reusing a request context` -> `server cancels that context` -> `any goroutine holding it will fail`。全程仅划词点查了 `derived` 一词（2 秒），当场揪出业务代码里把 HTTP 请求上下文传给后台异步 goroutine 的真凶。
+
+#### 两周戒断前后排障与阅读效率对照表
+
+| 观测维度 | 戒断前（自动全页机翻常开） | 戒断第 1 周（30 秒裸读 + 点查） | 戒断第 2 周（纯英文文档与检索） |
+|---|---|---|---|
+| 同类报错定位根因耗时 | 55–90 分钟（常误入过时二手译站） | 40–55 分钟（前三天略有摩擦） | 20–35 分钟（直达官方文档与一手 Issue） |
+| 单日触发整页机翻次数 | 15–20 次（默认全自动） | 2–3 次（仅限嵌套超长单句） | 0 次（仅点查 3–5 个关键实词） |
+| 排障顺手留存工程词块 | 几乎为 0（眼睛只扫中文） | 每周自然留存 6–8 个 | 每周自然留存 10–12 个（入 Anki） |
+| 英文 API 文档阅读阻力 | 高（离开翻译不敢继续） | 中（能抓取八成主干） | 低（代码示例加原文成默认态） |
+
+忍过前四天轻微的阅读摩擦后，英文文档扫读速度与底层排障准确率同步抬升，每天 8 小时编码本身成了零额外耗时的后台英语输入源。
+
+---
+
 ## 工程英语落地 Runbook
 
 - [ ] **锁定 15 分钟通关底线与法定摆烂日**：现在打开个人日历，把未来 4 周的每周 1–2 天（如周三、周日）标为「英语法定摆烂日」并设为免打扰；把其余 5 天的每日通关下限写死为 15 分钟，明确写下「超额不加码，次日照旧重置 15 分钟」。
