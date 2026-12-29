@@ -13,7 +13,9 @@
 
 程序员做性能优化时，总是先盯热点路径和缓存命中率，不会一上来就为极低频长尾请求堆资源。英语词汇的使用分布同样服从长尾规律：极少数高频词承载了日常对话与工程讨论里九成以上的表达流量，排在词频表尾部的数万生僻词，可能整个季度在评审会里都听不到一次。
 
-想验证“2000 到 3000 词到底够不够用”，最直接的证据就写在权威英英学习词典的编纂原则里。牛津学习词典体系构建了著名的 Oxford 3000 核心词表[[1]](https://www.oxfordlearnersdictionaries.com/wordlist/american_english/oxford3000/)，官方明确指出这份经语料库频次与专家筛选出的 3000 词清单，正是全书撰写释义与例句的骨架[[2]](https://www.oxfordlearnersdictionaries.com/about/wordlists/oxford3000-5000)。朗文当代高级词典（LDOCE）甚至更克制：仅靠一份约 2000 词的朗文释义词汇表（Longman Defining Vocabulary），就清晰解释了全书几十万词条[[3]](https://www.ldoceonline.com/)。
+想验证“2000 到 3000 词到底够不够用”，最直接的证据就写在权威英英学习词典的编纂原则里。牛津学习词典体系构建了著名的 Oxford 3000 核心词表[[1]](https://www.oxfordlearnersdictionaries.com/wordlist/american_english/oxford3000/)，官方明确指出这份经语料库频次与专家筛选出的 3000 词清单，正是全书撰写释义与例句的骨架[[2]](https://www.oxfordlearnersdictionaries.com/about/wordlists/oxford3000-5000)。
+
+朗文当代高级词典（LDOCE）甚至更克制：仅靠一份约 2000 词的朗文释义词汇表（Longman Defining Vocabulary），就清晰解释了全书几十万词条[[3]](https://www.ldoceonline.com/)。
 
 随手翻开词典里工程师高频接触的三个词，就能看出基础核心词的组合表达力：
 
@@ -23,7 +25,9 @@
 
 既然 2000 到 3000 词就能解释整个英文世界，能不能把词表再砍一半、压到 1000 词以内？语言学史上真有人做过这场极限实验，结果成了最好的边界反例。
 
-20 世纪 30 年代，英国语言学家 Charles Kay Ogden 提出 Basic English（基础英语），试图用严格限制在 850 词以内的极简词表覆盖全部日常与科普表达[[4]](https://simple.wikipedia.org/wiki/Wikipedia:BASIC_English_alphabetical_wordlist)，全表甚至只留了 18 个基础动词算子。理论上讲，这套最小指令集像图灵完备的汇编语言一样能描述万物，可一旦进入真实沟通，表达立刻滑向怪异费解。语言学界常引用的演示，是把丘吉尔 1940 年的名言 *"I have nothing to offer but blood, toil, tears, and sweat"* 硬压进 850 词框架：由于 `toil`、`tears`、`sweat` 全在词表之外，名句被迫改写成 *"blood, hard work, drops from eyes, and body water"*。把眼泪说成“眼睛里掉的水滴”、把汗水说成“身体里的水”，虽然勉强能猜出意思，却充满了滑稽违和感。
+20 世纪 30 年代，英国语言学家 Charles Kay Ogden 提出 Basic English（基础英语），试图用严格限制在 850 词以内的极简词表覆盖全部日常与科普表达[[4]](https://simple.wikipedia.org/wiki/Wikipedia:BASIC_English_alphabetical_wordlist)，全表甚至只留了 18 个基础动词算子。
+
+理论上讲，这套最小指令集像图灵完备的汇编语言一样能描述万物，可一旦进入真实沟通，表达立刻滑向怪异费解。语言学界常引用的演示，是把丘吉尔 1940 年的名言 *"I have nothing to offer but blood, toil, tears, and sweat"* 硬压进 850 词框架：由于 `toil`、`tears`、`sweat` 全在词表之外，名句被迫改写成 *"blood, hard work, drops from eyes, and body water"*。把眼泪说成“眼睛里掉的水滴”、把汗水说成“身体里的水”，虽然勉强能猜出意思，却充满了滑稽违和感。
 
 850 词是过窄的左边界，而盲目背两万生僻词则是效率崩塌的右边界。花几个月去啃 `obfuscate`、`ephemeral`、`perspicacious` 这类冷门书面词，在实时口语里检索延迟太高，在工程文档里也会直接违背美国联邦简明语言指南与 Google 技术写作规范倡导的“优先用常用词和直白短句”原则[[9]](https://www.plainlanguage.gov/guidelines/)[[10]](https://developers.google.com/tech-writing)，平白给跨国协作者增加解码负担。
 
@@ -168,7 +172,7 @@ $$
 2. **画面清晰就直存英文，不再补写中文**：读完纯英文释义，若脑海里已经形成清晰无歧义的画面，直接记录“原句 + 英文释义”，刻意不写中文翻译，切断“英文 → 中文 → 概念”的双跳代理。
 3. **仍有疑虑再用中文校验，立刻回到英文例句**：遇到抽象术语拿不准时，扫一眼中文义确认没有理解跑偏，验证完马上折返回英英例句里看它的动词与介词搭配，让中文只当一次性校验断言，绝不占据记忆主位。
 
-在浏览器地址栏给 Oxford、Longman、Cambridge 分别绑定自定义搜索引擎短码（如 `ox`、`ld`、`cam`），单次查询耗时能压到 1 秒以内。坚持一个月，你会发现沉睡在脑海里的 3000 老熟词开始经由英英释义彼此联通、真正流动起来——下一篇会顺着这条线索，展开用画面直觉与间隔复习重构整座词库的方法。
+在浏览器地址栏给 Oxford、Longman、Cambridge 分别绑定自定义搜索引擎短码（如 `ox`、`ld`、`cam`），单次查询耗时能压到 1 秒以内。坚持一个月，沉睡在脑海里的 3000 老熟词会经由英英释义彼此联通、重新流动起来，为随后用物理画面直觉与间隔复习重构词库铺平道路。
 
 ## 深度工程实战 Case Study
 

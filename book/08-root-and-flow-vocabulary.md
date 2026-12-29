@@ -1,6 +1,6 @@
 # ENG-08｜输入引擎与词汇流动｜语言是流动的：用英文释义、画面直觉与间隔复习重构词库
 
-> 英国作家 Virginia Woolf 在小说《海浪》里写过一句切中语言本质的话：*"I am rooted, but I flow."*（我扎根于土，却自在流动。）成年程序员背单词反复受挫，往往源于把词汇当成静态的中英键值表，强行用一对一中文标签把活生生的词义钉死。高效积累词库的底层逻辑恰恰相反：先让每个核心词扎根（Root）于一个具体可感的物理画面，再顺着这个画面让语义在不同生活与工程语境里自然流动（Flow），最后把记忆留存交给科学的间隔复习调度器，彻底斩断死板的中英绑定。
+> 英国作家 Virginia Woolf 在小说《海浪》里写过一句切中语言本质的话：*"I am rooted, but I flow."*（我扎根于土，却自在流动。）成年程序员背单词反复受挫，往往源于把词汇当成静态的中英键值表，强行用一对一中文标签把活生生的词义钉死。真正高效的记词路径恰恰相反：先让每个核心词扎根（Root）于一个具体可感的物理画面，再顺着这个画面让语义在不同生活与工程语境里自然流动（Flow），最后把记忆留存交给科学的间隔复习调度器，彻底斩断死板的中英绑定。
 
 ## 核心结论
 
@@ -114,7 +114,9 @@ $$
 
 如上图所示，间隔复习系统（SRS）在类似第 1、3、7、14、30 天的递增节点上自动弹窗，只在快忘掉前触发提取，用最少的总刷卡次数把长期留存稳在 85% 以上。
 
-落地工具首选开源的 Anki[[8]](https://apps.ankiweb.net/)，并在牌组选项里直接开启新一代开源调度算法 FSRS（Free Spaced Repetition Scheduler）[[9]](https://github.com/open-spaced-repetition/fsrs4anki)。相比老旧的 SM-2 算法，FSRS 基于难度（Difficulty）、稳定性（Stability）与可提取度（Retrievability）三参数模型，允许你像定服务 SLO 一样设定目标留存率（推荐 0.85–0.88），还能按你自己的历史刷卡日志拟合专属遗忘曲线，省下 20%–30% 的冗余复习量。若偏好更轻量的网页端卡片测验，也可以配合 Quizlet 建立小型主题词卡集[[10]](https://quizlet.com/)。算法负责算时机，大脑只负责做主动提取。
+落地工具首选开源的 Anki[[8]](https://apps.ankiweb.net/)，并在牌组选项里直接开启新一代开源调度算法 FSRS（Free Spaced Repetition Scheduler）[[9]](https://github.com/open-spaced-repetition/fsrs4anki)。
+
+相比老旧的 SM-2 算法，FSRS 基于难度（Difficulty）、稳定性（Stability）与可提取度（Retrievability）三参数模型，允许你像定服务 SLO 一样设定目标留存率（推荐 0.85–0.88），还能按你自己的历史刷卡日志拟合专属遗忘曲线，省下 20%–30% 的冗余复习量。若偏好更轻量的网页端卡片测验，也可以配合 Quizlet 建立小型主题词卡集[[10]](https://quizlet.com/)。算法负责算时机，大脑只负责做主动提取。
 
 ## 高留存程序员闪卡四步工艺
 
@@ -432,6 +434,21 @@ tail latency than baseline Raft-backed stores.
 
 回看整段 140 词摘要，不用查一次词典即可提炼出完整系统逻辑：AtlasLog 针对异构硬件下的瞬态抖动重放与共享索引锁争用，靠单调纪元号保障跨分片传播后的确定性恢复，靠暂存环聚并相邻脏页再顺序刷盘，在 64 节点集群上将写吞吐提升 2.4 倍、p99 尾延迟压低 47%。读论文与 RFC 时，先用词根加系统常识一气读穿，只有整节读完仍反复出现的高价值词，再放进三问漏斗决定是否入库。
 
+### Case 5：跨时代词义偏移与双词典选型——当高阶学习词典查不到老义项时
+
+读现代工程文档与近百年英文文章，Oxford Learner's Dictionaries 与 Longman 这类学习词典最省力，因为它们用两三千核心词解释当代最常用义项。但一旦顺着兴趣去读百年以上的经典英文散文（例如培根、兰姆或十九世纪的科学随笔），或者读老牌系统论文里的传统用法，学习词典常常会把某些旧义项裁掉，让你误以为自己看错了句子。
+
+此时值得在案头或电子词典库里补一本承袭《牛津英语大辞典》（OED）谱系的简明案头词典，例如 *Concise Oxford Dictionary* 第九版（COD9，1995，Della Thompson 主编）[[12]](https://en.wikipedia.org/wiki/Concise_Oxford_English_Dictionary)；若偏爱中英对照查阅经典文献，《英汉大辞典》第三版轻便本也是顺手的替代工具。下表用四个跨越数百年的高频词，看“一词随年代流动”怎样直接打通技术英语与经典阅读：
+
+| 英文词 | 现代高阶词典常见义 | 经典散文 / 传统义项（COD9 常见） | 现代工程语境里的血缘延续 |
+|---|---|---|---|
+| `presently` | 过一会儿、目前 | 立刻、马上（如培根散文用法） | 提醒读者按年代而非单一中文标签判断副词紧迫度 |
+| `nice` | 友好的、不错的 | 精确的、挑剔微细的（a nice distinction） | 技术评审里 `a nice distinction` 指“极其细微准确的区分”，并非“好听的区分” |
+| `sound` | 声音、听起来 | 稳固无懈可击的、逻辑完备的 | 类型系统与形式化验证里的 `soundness`（可靠性）正是此义的直系后代 |
+| `trivial` | 微不足道的 | 平凡显然的、无需额外推导的 | 数学与内核注释中的 `non-trivial` 指“暗藏边界与复杂度”，绝非“挺重要”这么模糊 |
+
+把这两类词典按文本年代分工，查词就不再卡壳：日常看 API 文档、RFC 与近百年散文，开 OALD / LDOCE；翻经典文选遇到“每个词都认识、连起来却费解”的句子，立刻切到 COD9 或历史义项词典核对旧义。看清一个词如何跨越四个世纪演进，根画面会比孤立背词表牢固得多。
+
 ## 工程英语落地 Runbook
 
 按顺序勾选以下 9 项动作，本周即可把“英英释义 + Root & Flow + 间隔复习”接入日常工程流：
@@ -459,6 +476,7 @@ tail latency than baseline Raft-backed stores.
 [9] Open Spaced Repetition — FSRS (Free Spaced Repetition Scheduler) Algorithm (https://github.com/open-spaced-repetition/fsrs4anki)
 [10] Quizlet — Flashcards and Study Sets (https://quizlet.com/)
 [11] YouGlish — Real-World English Pronunciation in Context (US/UK/AUS) (https://youglish.com/)
+[12] Wikipedia — Concise Oxford English Dictionary (COD9 Heritage & Historical Senses) (https://en.wikipedia.org/wiki/Concise_Oxford_English_Dictionary)
 
 ---
 

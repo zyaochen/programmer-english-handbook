@@ -23,7 +23,9 @@
 
 ![影子跟读 0.5 秒延迟机制：绕开中文翻译器直连口腔肌肉](assets/06-shadowing-and-chunk-reflex/fig-01.svg)
 
-从时序并发的角度看，设跟读滞后窗口为 $`T_{\text{lag}} \in [0.5, 1.0]\text{ s}`$，而完成一次“英译中 → 确认语义 → 中译英”的完整往返延迟 $`T_{\text{trans}}`$ 通常需要 1.5–3 秒。当耳朵接收 `trade-offs before we ship.` 的同时，嘴巴正复现半秒前传来的 `Let's align on the...`，由于 $`T_{\text{lag}} < T_{\text{trans}}`$，听觉工作记忆被原生声学流完全占满，中文翻译模块抢不到时间片，被迫进入挂起旁路状态。大脑为了不掉队，只能将听觉皮层收到的音素序列直连运动皮层，把 ENG-04 拆解的连读、失爆、弱读 `/ə/` 与重音计时节拍[[3]](https://en.wikipedia.org/wiki/Connected_speech)[[4]](https://en.wikipedia.org/wiki/Isochrony)直接刻进舌唇肌肉动作。
+从时序并发的角度看，设跟读滞后窗口为 $`T_{\text{lag}} \in [0.5, 1.0]\text{ s}`$，而完成一次“英译中 → 确认语义 → 中译英”的完整往返延迟 $`T_{\text{trans}}`$ 通常需要 1.5–3 秒。当耳朵接收 `trade-offs before we ship.` 的同时，嘴巴正复现半秒前传来的 `Let's align on the...`，由于 $`T_{\text{lag}} < T_{\text{trans}}`$，听觉工作记忆被原生声学流完全占满，中文翻译模块抢不到时间片，被迫进入挂起旁路状态。
+
+大脑为了不掉队，只能将听觉皮层收到的音素序列直连运动皮层，把 ENG-04 拆解的连读、失爆、弱读 `/ə/` 与重音计时节拍[[3]](https://en.wikipedia.org/wiki/Connected_speech)[[4]](https://en.wikipedia.org/wiki/Isochrony)直接刻进舌唇肌肉动作。
 
 ### 1.3 影子跟读 vs 传统“听一句停一下”
 
@@ -186,7 +188,7 @@ $$
 
 翻卡前强制开口读出整句，停顿超过 2 秒即判定提取失败重新排期；能在 1 秒内顺滑出口，才算真正写入 L1 缓存。
 
-## 5. 选材调参、排错避坑与 5 分钟即兴速答闭环
+## 5. 选材调参、排错避坑与 5 分钟即兴速答
 
 前两周放弃影子跟读的工程师，绝大多数败在选材超速导致舌头连续打结。每次拿到新素材，先盲跟 30 秒，立刻按两层决策树调参，拒绝硬扛挫败感。
 
@@ -218,7 +220,7 @@ $$
 影子跟读是“有轨加速”，真进站会时耳机里没有原声带跑。在每天 10 分钟四步跟读结束后，立刻衔接 5 分钟无轨即兴速答（手机录音即可）：
 
 1. **抽题限时 90 秒连续说（1.5 分钟）**：从下方工程题库任选 1 题，不打草稿不查词典，强行塞入今天刚练的 2 个词块，允许用词简单但绝不停顿超过 3 秒。
-2. **回听抓 2 个卡壳点配词块（2 分钟）**：只盯录音里最长的 2 处 `uh...` 卡顿，从第 4 节六大家族挑对应词块填缝并念顺两遍。
+2. **回听抓 2 个卡壳点配词块（2 分钟）**：只盯录音里最长的 2 处 `uh...` 卡顿，从上面六大功能词块家族里挑对应句型填缝并念顺两遍。
 3. **重录同一题 90 秒验收（1.5 分钟）**：立刻重说一遍嵌入补好的词块，对比两遍停顿密度，当场拿到可听见的正反馈。
 
 日常滚动工程速答题库（每周替换为真实任务）：
@@ -234,7 +236,7 @@ $$
 9. Convince a teammate to avoid adding a new microservice.
 10. Wrap up a design review with two owners and ETAs.
 
-连续三周跑通“10 分钟四步跟读 + 5 分钟即兴速答”，中文翻译的内心旁白会明显退潮，高频词块会在语法意识介入之前抢先滑出嘴唇。打通流畅反射通道后，下一篇 ENG-07 将解决“遇到冷门专业词卡壳怎么绕过去”的表达韧性——用 3000 核心词、小词活用与口语脱壳四法，把有限词库撬出成倍的工程表达力。
+连续三周跑通“10 分钟四步跟读 + 5 分钟即兴速答”，中文翻译的内心旁白会明显退潮，高频词块会在语法意识介入之前抢先滑出嘴唇。打通这条反射通道后，紧接着要补齐的，是遇到冷门专业词卡壳时怎样用 3000 核心词与口语脱壳四法绕道把话说完。
 
 ## 深度工程实战 Case Study
 
@@ -258,7 +260,7 @@ Going forward, we've wired single-flight request coalescing into the cache layer
 To wrap up, I'll own the chaos drill next Thursday and drop the results in the engineering channel.
 ```
 
-按第 2 节四步精练：
+按四步跟读法精练：
 
 - **第 1 步（盲跟 2 遍，3 分钟）**：单耳盲跟，暴露 3 处高频连读黑洞——`ended up saturating` 缩成 `en-dɪ-dʌp sæ-tʃə-reɪ-tɪŋ`，`kind of caught us off guard` 粘成 `kain-də kɔː-ɾə-sɒf GUARD`，`we've wired` 弱读成 `wɪv WIRED`。不停顿，含糊滑过后立刻咬住下一个重读实词。
 - **第 2 步（看稿手标气口/重音/连读跟 2 遍，4 分钟）**：`/` 标半拍意群气口，`//` 标句间换气，大写标核重音，`‿` 标连读弧线：
@@ -331,7 +333,7 @@ Turn 10 [Lin]: To make sure we're aligned, I'll own Phase one sign-off by Friday
 | Turn 6 | Cannot skip... I will be blamed. | 陷入个人防御，缺客观数据 | That's a fair trade-off... Based on staging metrics... | Pushback + Evidence；对齐“保演示”并亮 80% 内存实测 |
 | Turn 8 | You should wait next week, no time. | 祈使句生硬，缺明确排期 | We have two clean phases on the table. Phase one... Phase two... | Framing；把拒绝转成可选项与双阶段交付承诺 |
 | Turn 10a | Export... maybe. Not sure yet. | `maybe` 让 PM 无法对外承诺 | To make sure we're aligned, I'll own Phase one sign-off by Friday 4 PM UTC... | Action Items；锁定交付边界与时区截止点 |
-| Turn 10b | I'll message you later. | 缺公开载体与跟进节奏 | ...drop the Phase two RFC in the channel right after this call. Sounds solid? | Action Items；绑定公开频道并当场确认闭环 |
+| Turn 10b | I'll message you later. | 缺公开载体与跟进节奏 | ...drop the Phase two RFC in the channel right after this call. Sounds solid? | Action Items；绑定公开频道并当场确认收口 |
 
 ### Case 3：从 0.85x 舌头打结到 1.0x 原速流畅——一位工程师 21 天攻克高频连接词块与语调起伏的实录
 
@@ -457,7 +459,7 @@ Second, I take two heap profiles fifteen minutes apart; looking at the allocatio
 Finally, before closing the loop, I verify flat heap usage in a staging soak test and add a memory-slope alert.
 ```
 
-三题 5 分钟闭环量化对比：
+三题 5 分钟练前练后对比：
 
 | 随机题 | 初答 `uh/um` | 初答超 2s 停顿 | 二次 `uh/um` | 二次超 2s 停顿 | 命中核心词块 |
 | --- | --- | --- | --- | --- | --- |
@@ -472,7 +474,7 @@ Finally, before closing the loop, I verify flat heap usage in a staging soak tes
 - [ ] **备好单耳跟读环境与首段 90 秒靶材**：按 5.1 节选定 1 集匹配当前水平的公开播客或视频，裁出语速清晰的 90 秒片段并备好原文稿。
 - [ ] **跑完首轮四步影子跟读**：严格执行“盲跟 2 遍 → `/` 气口与重音大写标注后跟 2 遍 → 合稿全速配音 3 遍 → 挑 3 个词块造当日工程新句”，全程控制在 15 分钟内。
 - [ ] **完成两层调参自检**：1.0x 跟不上七成时切至 0.85x 验证；顺畅则慢速跑 3 遍再提速，依然卡壳则果断更换更清晰的分级素材。
-- [ ] **圈定首批 12 个高频词块**：从第 4 节 31 组模板中为六大功能家族各挑 2 个最贴合本周会议的模板，置顶在工作便签中。
+- [ ] **圈定首批 12 个高频词块**：从上面 31 组模板中为六大功能家族各挑 2 个最贴合本周会议的模板，置顶在工作便签中。
 - [ ] **录入 12 张场景主动提取卡**：正面写中文沟通意图、背面写带重音标注的英文整块，复习时必须出声脱口，卡顿超 2 秒重排复习。
 - [ ] **连续 5 个工作日执行 5 分钟即兴速答**：每天跟读后抽 1 道 5.3 节工程题无稿录音 90 秒，回听找 2 处卡顿配词块，立即重录第二遍对比流畅度。
 - [ ] **在真实技术会议中实战投放**：下次英文站会或评审前预设 1 个开场词块、1 个依据或反驳词块、1 个收口词块，实战用出至少 2 个。

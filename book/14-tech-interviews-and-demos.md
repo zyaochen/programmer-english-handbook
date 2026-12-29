@@ -86,7 +86,7 @@ Time is O(n log n), auxiliary space is O(n). Anything you'd like me to refine?"
 | 20–38 分钟 深度权衡 | 8 | `The main cost we accept with this route is extra operational overhead during shard rebalancing.` | 显式承认架构代价 |
 | 20–38 分钟 深度权衡 | 9 | `Let me pause here — does this partitioning scheme address your concern about hot keys?` | 3 分钟节点双向校准 |
 | 38–45 分钟 韧性收官 | 10 | `Let's zoom out and scan the diagram for single points of failure under a zone outage.` | 主动切入高可用排查 |
-| 38–45 分钟 韧性收官 | 11 | `If downstream latency spikes, we'll shed non-critical load and alert on p99 and queue lag.` | 补齐降级与观测闭环 |
+| 38–45 分钟 韧性收官 | 11 | `If downstream latency spikes, we'll shed non-critical load and alert on p99 and queue lag.` | 补齐降级与观测收口 |
 | 38–45 分钟 韧性收官 | 12 | `We have five minutes left; let me summarize the key trade-offs and leave time for follow-ups.` | 主动控时体面收官 |
 
 ## Behavioral 行为面试英文 STAR 叙事法

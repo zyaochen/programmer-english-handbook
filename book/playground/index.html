@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>程序员英语手绘交互实验室 V2 · Playground</title>
+  <title>程序员英语手绘交互实验室 · 点读精读与实战训练台</title>
   <style>
     :root {
       --paper: #fcfbf7;
@@ -60,12 +60,12 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       line-height: 1.65;
     }
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 18px 16px 72px; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 18px 16px 76px; }
 
     /* Top Header */
     .topbar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 12px; padding: 14px 18px; margin-bottom: 14px;
+      gap: 12px; padding: 14px 18px; margin-bottom: 12px;
       background: var(--card); border: 2px solid var(--border);
       border-radius: 16px 13px 18px 12px; box-shadow: var(--shadow);
     }
@@ -77,7 +77,7 @@
       border-radius: 12px 15px 11px 14px; font-size: 1.35rem;
     }
     .brand h1 {
-      margin: 0; font-size: 1.22rem; line-height: 1.3;
+      margin: 0; font-size: 1.2rem; line-height: 1.3;
       background: linear-gradient(transparent 58%, var(--highlight) 58%);
       padding: 0 4px; display: inline;
     }
@@ -111,19 +111,22 @@
     .audio-bar {
       position: sticky; top: 8px; z-index: 40;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 10px; padding: 9px 14px; margin-bottom: 14px;
+      gap: 10px; padding: 9px 14px; margin-bottom: 12px;
       background: var(--card); border: 2px solid var(--border);
       border-radius: 13px 15px 12px 14px; box-shadow: var(--shadow);
       font-size: 0.82rem;
     }
-    .audio-status { display: flex; align-items: center; gap: 8px; min-width: 200px; flex: 1; }
-    .wave-dot {
-      width: 10px; height: 10px; border-radius: 50%; background: var(--muted); flex-shrink: 0;
-    }
+    .audio-status { display: flex; align-items: center; gap: 8px; min-width: 220px; flex: 1; }
+    .wave-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); flex-shrink: 0; }
     .wave-dot.playing {
       background: var(--green);
       box-shadow: 0 0 0 0 rgba(21, 128, 61, 0.55);
       animation: pulse 1.2s infinite;
+    }
+    .wave-dot.waiting {
+      background: var(--amber);
+      box-shadow: 0 0 0 0 rgba(180, 83, 9, 0.55);
+      animation: pulse 1.1s infinite;
     }
     @keyframes pulse {
       0% { box-shadow: 0 0 0 0 rgba(21, 128, 61, 0.55); }
@@ -140,13 +143,13 @@
 
     /* Achievement Badges */
     .badges-bar {
-      display: flex; flex-wrap: wrap; gap: 7px; align-items: center;
-      margin-bottom: 14px; padding: 9px 13px;
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+      margin-bottom: 12px; padding: 8px 12px;
       background: var(--card-soft); border: 1.5px dashed var(--border-soft); border-radius: 12px;
-      font-size: 0.77rem;
+      font-size: 0.76rem;
     }
     .badge-chip {
-      padding: 3px 9px; border-radius: 999px; border: 1.5px solid var(--border-soft);
+      padding: 2px 9px; border-radius: 999px; border: 1.5px solid var(--border-soft);
       color: var(--muted); background: var(--card); transition: all 0.2s;
     }
     .badge-chip.earned {
@@ -154,13 +157,10 @@
     }
 
     /* Tabs */
-    .tabs {
-      display: flex; flex-wrap: wrap; gap: 7px; padding: 2px 0 8px;
-      margin-bottom: 12px;
-    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 7px; padding: 2px 0 8px; margin-bottom: 12px; }
     .tab-btn {
       flex-shrink: 0;
-      padding: 7px 11px; font-size: 0.82rem; font-weight: 700;
+      padding: 7px 11px; font-size: 0.81rem; font-weight: 700;
       color: var(--muted); background: var(--card);
       border: 2px solid var(--border-soft); border-radius: 11px 13px 10px 12px;
       cursor: pointer; transition: all 0.14s; font-family: inherit;
@@ -185,10 +185,8 @@
       background: var(--card-soft); border: 1.6px dashed var(--border-soft);
       border-radius: 12px; padding: 14px 16px; margin-bottom: 14px;
     }
-    .sec-title {
-      margin: 0 0 6px; font-size: 1.12rem; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-    }
-    .sec-sub { margin: 0 0 14px; font-size: 0.86rem; color: var(--muted); }
+    .sec-title { margin: 0 0 6px; font-size: 1.1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .sec-sub { margin: 0 0 12px; font-size: 0.85rem; color: var(--muted); }
     .pill {
       display: inline-flex; align-items: center; gap: 4px;
       padding: 2px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
@@ -202,12 +200,95 @@
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
     .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-    .row-gap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .row-gap { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
     .progress-track {
       width: 100%; height: 10px; background: var(--card-soft);
       border: 1.4px solid var(--border-soft); border-radius: 999px; overflow: hidden;
     }
-    .progress-fill { height: 100%; background: var(--blue); transition: width 0.25s ease; }
+    .progress-fill { height: 100%; background: var(--blue); transition: width 0.15s linear; }
+
+    /* =============================================
+       NCE-STYLE POINT-AND-READ READER
+    ============================================= */
+    .reader-layout { display: grid; grid-template-columns: 280px 1fr; gap: 16px; align-items: start; }
+    .lesson-list {
+      display: flex; flex-direction: column; gap: 6px;
+      max-height: 680px; overflow-y: auto; padding-right: 4px;
+    }
+    .lesson-item {
+      text-align: left; padding: 10px 12px;
+      background: var(--card); border: 1.6px solid var(--border-soft);
+      border-radius: 11px; cursor: pointer; font-family: inherit; color: var(--ink);
+      transition: all 0.13s;
+    }
+    .lesson-item:hover { border-color: var(--blue); background: var(--blue-soft); }
+    .lesson-item.active {
+      border-color: var(--border); background: var(--highlight);
+      box-shadow: 2px 2px 0 rgba(30,36,48,0.16);
+    }
+    .lesson-item .l-title { font-size: 0.84rem; font-weight: 700; display: block; line-height: 1.38; }
+    .lesson-item .l-meta { font-size: 0.72rem; color: var(--muted); display: flex; gap: 6px; margin-top: 4px; align-items: center; }
+
+    .reader-toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 10px 12px; margin-bottom: 12px;
+      background: var(--card-soft); border: 1.6px solid var(--border-soft); border-radius: 12px;
+    }
+    .follow-meter {
+      display: none; align-items: center; gap: 10px; padding: 8px 12px; margin-bottom: 12px;
+      background: var(--amber-soft); border: 1.8px dashed var(--amber); border-radius: 11px;
+      font-size: 0.84rem; font-weight: 700; color: var(--amber);
+    }
+    .follow-meter.show { display: flex; }
+
+    .lyric-list { display: flex; flex-direction: column; gap: 8px; }
+    .lyric-line {
+      position: relative;
+      padding: 13px 16px 13px 44px;
+      background: var(--card); border: 1.6px solid var(--border-soft);
+      border-radius: 13px; cursor: pointer; transition: all 0.16s ease;
+    }
+    .lyric-line:hover { border-color: var(--blue); background: var(--blue-soft); }
+    .lyric-line.active {
+      border: 2px solid var(--border);
+      background: linear-gradient(90deg, var(--highlight) 0%, var(--card) 18%);
+      box-shadow: 3px 3px 0 rgba(30,36,48,0.14);
+    }
+    .lyric-idx {
+      position: absolute; left: 13px; top: 15px;
+      width: 22px; height: 22px; border-radius: 50%;
+      display: grid; place-items: center;
+      font-size: 0.72rem; font-weight: 800;
+      background: var(--card-soft); color: var(--muted); border: 1.3px solid var(--border-soft);
+    }
+    .lyric-line.active .lyric-idx { background: var(--ink); color: var(--card); border-color: var(--ink); }
+    .lyric-en { font-size: 1.05rem; font-weight: 600; line-height: 1.62; color: var(--ink); transition: filter 0.2s; }
+    .lyric-zh { font-size: 0.88rem; color: var(--muted); margin-top: 4px; transition: filter 0.2s; }
+    .lyric-note {
+      font-size: 0.78rem; color: var(--purple); margin-top: 5px;
+      padding-left: 8px; border-left: 2.5px solid var(--purple);
+      display: none;
+    }
+    .lyric-line.active .lyric-note, .show-notes .lyric-note { display: block; }
+
+    /* NCE 4 Display Modes */
+    .mode-en .lyric-zh { display: none; }
+    .mode-zh .lyric-en { display: none; }
+    .mode-zh .lyric-zh { font-size: 1.02rem; color: var(--ink); font-weight: 600; }
+    .mode-blur .lyric-en, .mode-blur .lyric-zh { filter: blur(6.5px); user-select: none; }
+    .mode-blur .lyric-line:hover .lyric-en,
+    .mode-blur .lyric-line:hover .lyric-zh,
+    .mode-blur .lyric-line.unblur .lyric-en,
+    .mode-blur .lyric-line.unblur .lyric-zh { filter: none; user-select: text; }
+
+    .kbd-hint {
+      font-size: 0.75rem; color: var(--muted); margin-top: 8px;
+      display: flex; flex-wrap: wrap; gap: 10px;
+    }
+    kbd {
+      padding: 1px 6px; border-radius: 5px; font-size: 0.73rem;
+      border: 1.2px solid var(--border-soft); background: var(--card); font-family: ui-monospace, Menlo, monospace;
+    }
 
     /* Number Grid Selector */
     .num-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
@@ -256,13 +337,9 @@
     /* Shadowing Marked Text */
     .shadow-box {
       padding: 16px 18px; border: 2px solid var(--border); border-radius: 13px;
-      background: var(--card-soft); font-size: 1.06rem; line-height: 1.9;
-      margin: 12px 0; letter-spacing: 0.01em;
+      background: var(--card-soft); font-size: 1.05rem; line-height: 1.9; margin: 12px 0;
     }
-    .stress-word {
-      background: var(--highlight); padding: 1px 5px; border-radius: 5px;
-      font-weight: 800; color: var(--ink);
-    }
+    .stress-word { background: var(--highlight); padding: 1px 5px; border-radius: 5px; font-weight: 800; color: var(--ink); }
     .slash-mark { color: var(--red); font-weight: 900; margin: 0 4px; }
 
     /* Recording Box */
@@ -275,7 +352,7 @@
 
     /* Flashcard */
     .flash-stage {
-      min-height: 270px; padding: 22px 24px;
+      min-height: 265px; padding: 22px 24px;
       border: 2.2px solid var(--border); border-radius: 18px 14px 20px 15px;
       background: var(--card); box-shadow: 4px 4px 0 rgba(30,36,48,0.15);
       cursor: pointer; transition: transform 0.15s ease;
@@ -298,10 +375,7 @@
       display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
     }
     .chunk-en { font-size: 0.97rem; font-weight: 700; color: var(--ink); margin: 0; }
-    .chunk-bad {
-      font-size: 0.8rem; color: var(--red); background: var(--red-soft);
-      padding: 4px 8px; border-radius: 7px; margin: 0;
-    }
+    .chunk-bad { font-size: 0.8rem; color: var(--red); background: var(--red-soft); padding: 4px 8px; border-radius: 7px; margin: 0; }
     .chunk-zh { font-size: 0.82rem; color: var(--muted); margin: 0; }
 
     /* Roadmap Checkboxes */
@@ -326,9 +400,14 @@
       pointer-events: none; transition: all 0.2s ease;
     }
     .toast.show { opacity: 1; transform: none; }
-
     .muted { color: var(--muted); font-size: 0.83rem; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    @media (max-width: 860px) {
+      .reader-layout { grid-template-columns: 1fr; }
+      .lesson-list { max-height: 220px; flex-direction: row; overflow-x: auto; overflow-y: hidden; }
+      .lesson-item { min-width: 220px; flex-shrink: 0; }
+    }
     @media (max-width: 680px) {
       .wrap { padding: 12px 10px 60px; }
       .card { padding: 14px; }
@@ -344,8 +423,8 @@
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">✏️</div>
         <div>
-          <h1>程序员英语手绘交互实验室 V2</h1>
-          <p>222 条真人感 Neural TTS（美/英/印三口音）· 8 大训练台 · 麦克风跟读对比 · 纯静态本地存档</p>
+          <h1>程序员英语手绘交互实验室</h1>
+          <p>330 条真人感 Neural TTS（美/英/印三口音）· 单句点读与 1.2× 跟读停顿 · 9 大训练台 · 纯静态本地存档</p>
         </div>
       </div>
       <div class="top-actions">
@@ -358,7 +437,7 @@
     <div class="audio-bar" role="region" aria-label="全局语音播放控制条">
       <div class="audio-status">
         <span class="wave-dot" id="waveDot"></span>
-        <span id="audioLabel"><strong>Neural TTS 就绪</strong>：点击任意 🔊 按钮播放真人感神经语音（222 条离线 MP3）</span>
+        <span id="audioLabel"><strong>Neural TTS 就绪</strong>：点击任意课文句子或 🔊 按钮即刻播放自然原声（330 条离线 MP3）</span>
       </div>
       <div class="audio-controls">
         <span class="muted">倍速</span>
@@ -369,7 +448,7 @@
           <button class="speed-btn" data-rate="1.15" type="button">1.15x</button>
           <button class="speed-btn" data-rate="1.25" type="button">1.25x</button>
         </div>
-        <button class="btn xs" id="loopBtn" type="button" title="开启后将循环播放当前原声">🔁 循环：关</button>
+        <button class="btn xs" id="loopBtn" type="button" title="单句循环当前播放音频">🔂 单句循环：关</button>
         <button class="btn xs red" id="stopAudioBtn" type="button">⏹ 停止</button>
       </div>
       <audio id="globalAudio" preload="none"></audio>
@@ -378,20 +457,43 @@
     <!-- Achievement Badges -->
     <div class="badges-bar" id="badgesBar"></div>
 
-    <!-- 8 Tabs -->
+    <!-- 9 Tabs -->
     <nav class="tabs" role="tablist" aria-label="训练台切换">
-      <button class="tab-btn active" data-tab="listen" type="button">🎧 盲听与多口音 (20)</button>
+      <button class="tab-btn active" data-tab="reader" type="button">📖 点读精读馆 (12)</button>
+      <button class="tab-btn" data-tab="listen" type="button">🎧 盲听多口音 (20)</button>
       <button class="tab-btn" data-tab="shadow" type="button">🎙️ 影子跟读 + 录音 (12)</button>
-      <button class="tab-btn" data-tab="flash" type="button">🌊 Root & Flow 闪卡 (50)</button>
-      <button class="tab-btn" data-tab="clinic" type="button">🩺 语气排雷诊所 (20)</button>
-      <button class="tab-btn" data-tab="shell" type="button">🪜 脱壳四法演练 (20)</button>
-      <button class="tab-btn" data-tab="chunks" type="button">⚡ 高频句块库 (80)</button>
-      <button class="tab-btn" data-tab="cefr" type="button">🎯 CEFR 四维自测 (16)</button>
+      <button class="tab-btn" data-tab="flash" type="button">🌊 画面闪卡 (50)</button>
+      <button class="tab-btn" data-tab="clinic" type="button">🩺 语气诊所 (20)</button>
+      <button class="tab-btn" data-tab="shell" type="button">🪜 脱壳四法 (20)</button>
+      <button class="tab-btn" data-tab="chunks" type="button">⚡ 高频句块 (80)</button>
+      <button class="tab-btn" data-tab="cefr" type="button">🎯 CEFR 自测 (16)</button>
       <button class="tab-btn" data-tab="roadmap" type="button">📅 双轨打卡表</button>
     </nav>
 
+    <!-- TAB 0 (DEFAULT): NCE-STYLE POINT-AND-READ & ESSAY READER (12) -->
+    <section class="panel active" id="panel-reader">
+      <div class="card">
+        <div class="row-between" style="margin-bottom:10px;">
+          <div>
+            <h2 class="sec-title">📖 单句点读精读馆 · 散文与工程长文 <span class="pill green" id="readerStat">0 / 12 已精读</span></h2>
+            <p class="sec-sub">点任意句子即刻单句点读；开启「跟读模式」后每句播完自动停顿 1.2× 本句时长供你开口复述；支持「模糊盲听 / 仅中文回译」与文末仿写练习本。</p>
+          </div>
+          <div class="row-gap" id="readerGroupBtns">
+            <button class="btn xs active" data-rg="all" type="button">全部 (12)</button>
+            <button class="btn xs" data-rg="经典散文体" type="button">经典散文体 (6)</button>
+            <button class="btn xs" data-rg="工程实战课文" type="button">工程实战课文 (6)</button>
+          </div>
+        </div>
+
+        <div class="reader-layout">
+          <aside class="lesson-list" id="lessonList" aria-label="课文目录"></aside>
+          <div id="readerStage"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- TAB 1: Listening & Multi-Accent Connected Speech (20) -->
-    <section class="panel active" id="panel-listen">
+    <section class="panel" id="panel-listen">
       <div class="card">
         <div class="row-between">
           <div>
@@ -432,7 +534,7 @@
         <div class="row-between">
           <div>
             <h2 class="sec-title">🌊 Root &amp; Flow 画面闪卡 <span class="pill purple" id="flashStat">0 / 50 已掌握</span></h2>
-            <p class="sec-sub">30 个高频工程/生活多义词 + 20 组极易混词对。点击卡片翻面看物理根画面与英英释义，支持快捷键 <kbd class="mono">Space</kbd> 翻面、<kbd class="mono">←/→</kbd> 切卡。</p>
+            <p class="sec-sub">30 个高频工程/生活多义词 + 20 组极易混词对。点击卡片翻面看物理根画面与英英释义，支持快捷键 <kbd>Space</kbd> 翻面、<kbd>←</kbd>/<kbd>→</kbd> 切卡。</p>
           </div>
           <div class="row-gap">
             <input type="text" id="flashSearch" placeholder="搜索单词或中文画面..." style="width: 210px;" />
@@ -550,12 +652,20 @@
       return;
     }
 
-    const STORAGE_KEY = 'peh_v2_state';
+    const STORAGE_KEY = 'peh_v3_state';
     const defaultState = {
       theme: 'light',
-      tab: 'listen',
+      tab: 'reader',
       rate: 1,
       loop: false,
+      readerGroup: 'all',
+      readerId: 'r01',
+      readerMode: 'bi', // bi | en | zh | blur
+      readerFollow: true,
+      readerFollowFactor: 1.2,
+      readerShowNotes: false,
+      readerDone: {},
+      readerImitate: {},
       cefr: {},
       listenIdx: 0,
       listenAccent: 'us',
@@ -565,10 +675,10 @@
       shadowDone: {},
       flashCat: 'all',
       flashIdx: 0,
-      flashRating: {}, // id -> 'hard'|'mid'|'good'
+      flashRating: {},
       clinicCat: '全部',
       clinicIdx: 0,
-      clinicAns: {}, // id -> picked index
+      clinicAns: {},
       shellIdx: 0,
       shellNotes: {},
       shellDone: {},
@@ -583,7 +693,7 @@
 
     let state = Object.assign({}, defaultState);
     try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || localStorage.getItem('peh_v2_state') || '{}');
       state = Object.assign({}, defaultState, saved);
     } catch (_) {}
 
@@ -592,7 +702,6 @@
       renderBadges();
     }
 
-    // Toast
     let toastTimer = null;
     function toast(msg) {
       const el = document.getElementById('toast');
@@ -622,30 +731,51 @@
     });
     applyTheme();
 
-    // Global Neural TTS Audio Engine
+    // =========================================================
+    // GLOBAL NEURAL TTS ENGINE + NCE SEQUENCER
+    // =========================================================
     const audioEl = document.getElementById('globalAudio');
     const waveDot = document.getElementById('waveDot');
     const audioLabel = document.getElementById('audioLabel');
     let currentSrc = '';
+    let readerPlaying = false;
+    let readerActiveLine = -1;
+    let followTimer = null;
+    let followRaf = null;
+
+    function clearFollowTimer() {
+      if (followTimer) { clearTimeout(followTimer); followTimer = null; }
+      if (followRaf) { cancelAnimationFrame(followRaf); followRaf = null; }
+      waveDot.classList.remove('waiting');
+      const fm = document.getElementById('followMeter');
+      if (fm) fm.classList.remove('show');
+    }
 
     function applyAudioSettings() {
+      audioEl.defaultPlaybackRate = state.rate;
       audioEl.playbackRate = state.rate;
       audioEl.loop = !!state.loop;
       document.querySelectorAll('#speedGroup .speed-btn').forEach(b => {
         b.classList.toggle('on', parseFloat(b.dataset.rate) === state.rate);
       });
       const lb = document.getElementById('loopBtn');
-      lb.textContent = state.loop ? '🔁 循环：开' : '🔁 循环：关';
+      lb.textContent = state.loop ? '🔂 单句循环：开' : '🔂 单句循环：关';
       lb.classList.toggle('green', !!state.loop);
     }
 
-    function playClip(relPath, label, fallbackText) {
+    function playClip(relPath, label, fallbackText, fromReader) {
       if (!relPath) return;
-      if (currentSrc === relPath && !audioEl.paused) {
+      clearFollowTimer();
+      if (!fromReader) {
+        readerPlaying = false;
+        updateReaderPlayBtn();
+      }
+      if (!fromReader && currentSrc === relPath && !audioEl.paused) {
         audioEl.pause();
         return;
       }
       currentSrc = relPath;
+      audioEl.defaultPlaybackRate = state.rate;
       audioEl.src = './' + relPath;
       audioEl.playbackRate = state.rate;
       audioEl.loop = !!state.loop;
@@ -661,31 +791,84 @@
             u.rate = state.rate;
             speechSynthesis.cancel();
             speechSynthesis.speak(u);
-          } else {
-            toast('音频加载失败，请检查网络连接');
           }
         });
       }
     }
 
     function stopAudio() {
+      clearFollowTimer();
+      readerPlaying = false;
+      updateReaderPlayBtn();
       audioEl.pause();
       audioEl.currentTime = 0;
       waveDot.classList.remove('playing');
-      audioLabel.innerHTML = '<strong>已停止</strong>：点击任意 🔊 按钮播放真人感神经语音';
+      audioLabel.innerHTML = '<strong>已停止</strong>：点击任意句子或 🔊 按钮播放真人感神经语音';
     }
 
     audioEl.addEventListener('play', () => {
       audioEl.playbackRate = state.rate;
+      waveDot.classList.remove('waiting');
       waveDot.classList.add('playing');
     });
-    audioEl.addEventListener('pause', () => waveDot.classList.remove('playing'));
+    audioEl.addEventListener('pause', () => {
+      waveDot.classList.remove('playing');
+    });
     audioEl.addEventListener('ended', () => {
-      if (!audioEl.loop) {
-        waveDot.classList.remove('playing');
-        audioLabel.innerHTML = '<strong>播放完成</strong>：可切换倍速、开启单句循环或对比下一口音';
+      if (audioEl.loop) return;
+      waveDot.classList.remove('playing');
+      if (readerPlaying && state.tab === 'reader') {
+        const lesson = getCurrentLesson();
+        if (!lesson) return;
+        const nextIdx = readerActiveLine + 1;
+        if (nextIdx >= lesson.lines.length) {
+          readerPlaying = false;
+          updateReaderPlayBtn();
+          audioLabel.innerHTML = `<strong>全篇朗读完成</strong>：${esc(lesson.title)}`;
+          toast('本篇朗读完毕，可在文末完成仿写打卡');
+          return;
+        }
+        if (state.readerFollow) {
+          const durSec = (Number.isFinite(audioEl.duration) && audioEl.duration > 0.5 ? audioEl.duration : 3.2) / state.rate;
+          const waitMs = Math.max(1500, Math.round(durSec * state.readerFollowFactor * 1000));
+          startFollowCountdown(waitMs, () => {
+            if (readerPlaying) playReaderLine(nextIdx, true);
+          });
+        } else {
+          followTimer = setTimeout(() => {
+            if (readerPlaying) playReaderLine(nextIdx, true);
+          }, 420);
+        }
+      } else {
+        audioLabel.innerHTML = '<strong>播放完成</strong>：可切换倍速、开启单句循环或点读下一句';
       }
     });
+
+    function startFollowCountdown(waitMs, onDone) {
+      clearFollowTimer();
+      waveDot.classList.add('waiting');
+      const fm = document.getElementById('followMeter');
+      const fill = document.getElementById('followFill');
+      const txt = document.getElementById('followText');
+      if (fm) fm.classList.add('show');
+      const t0 = performance.now();
+      audioLabel.innerHTML = `<strong>🎙️ 跟读间隙（${state.readerFollowFactor}×）</strong>：请大声复述刚才这句…`;
+      function step(now) {
+        const elapsed = now - t0;
+        const remain = Math.max(0, waitMs - elapsed);
+        const pct = Math.min(100, (elapsed / waitMs) * 100);
+        if (fill) fill.style.width = pct.toFixed(1) + '%';
+        if (txt) txt.textContent = `🎙️ 请跟读刚才这一句… 剩余 ${(remain / 1000).toFixed(1)}s`;
+        if (remain > 0 && readerPlaying) {
+          followRaf = requestAnimationFrame(step);
+        }
+      }
+      followRaf = requestAnimationFrame(step);
+      followTimer = setTimeout(() => {
+        clearFollowTimer();
+        onDone();
+      }, waitMs);
+    }
 
     document.querySelectorAll('#speedGroup .speed-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -704,6 +887,7 @@
 
     // Achievement Badges
     function renderBadges() {
+      const readerCnt = Object.keys(state.readerDone).length;
       const cefrDone = Object.keys(state.cefr).length >= D.CEFR_QS.length;
       const listenCnt = Object.keys(state.listenSolved).length;
       const shadowCnt = Object.keys(state.shadowDone).length;
@@ -718,13 +902,14 @@
       }).length;
 
       const list = [
-        { ok: cefrDone, t: '🎯 CEFR 定位完成' },
+        { ok: readerCnt >= 3, t: `📖 点读精读 ${readerCnt}/3` },
         { ok: listenCnt >= 5, t: `🎧 盲听攻克 ${listenCnt}/5` },
         { ok: shadowCnt >= 3, t: `🎙️ 影子跟读 ${shadowCnt}/3` },
         { ok: flashGood >= 10, t: `🌊 画面词库 ${flashGood}/10` },
         { ok: clinicOk >= 6, t: `🩺 语气排雷 ${clinicOk}/6` },
         { ok: shellCnt >= 5, t: `🪜 脱壳演练 ${shellCnt}/5` },
         { ok: chunkTouch >= 10, t: `⚡ 句块试听 ${chunkTouch}/10` },
+        { ok: cefrDone, t: '🎯 CEFR 定位' },
         { ok: weeksDone >= 3, t: `📅 稳态打卡 ${weeksDone}/3周` }
       ];
       const earned = list.filter(x => x.ok).length;
@@ -735,12 +920,235 @@
 
     // Tab Switcher
     function setTab(tabId) {
+      if (state.tab === 'reader' && tabId !== 'reader') {
+        clearFollowTimer();
+        readerPlaying = false;
+        updateReaderPlayBtn();
+      }
       state.tab = tabId;
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
       document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tabId));
       save();
     }
     document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+
+    // =========================================================
+    // TAB 0: NCE-STYLE POINT-AND-READ & ESSAY READER (12)
+    // =========================================================
+    function getFilteredLessons() {
+      const all = D.READER_LESSONS || [];
+      if (state.readerGroup === 'all') return all;
+      return all.filter(x => x.group === state.readerGroup);
+    }
+
+    function getCurrentLesson() {
+      const all = D.READER_LESSONS || [];
+      return all.find(x => x.id === state.readerId) || all[0];
+    }
+
+    function updateReaderPlayBtn() {
+      const btn = document.getElementById('readerPlayAll');
+      if (!btn) return;
+      btn.textContent = readerPlaying ? '⏸ 暂停连播' : '▶ 连播全篇';
+      btn.classList.toggle('amber', readerPlaying);
+      btn.classList.toggle('primary', !readerPlaying);
+    }
+
+    function highlightReaderLine(idx, shouldScroll) {
+      readerActiveLine = idx;
+      const lines = document.querySelectorAll('#readerLines .lyric-line');
+      lines.forEach((el, i) => {
+        el.classList.toggle('active', i === idx);
+        if (i === idx && shouldScroll) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+    }
+
+    function playReaderLine(idx, autoContinue) {
+      const lesson = getCurrentLesson();
+      if (!lesson || idx < 0 || idx >= lesson.lines.length) return;
+      readerPlaying = !!autoContinue;
+      updateReaderPlayBtn();
+      highlightReaderLine(idx, true);
+      const line = lesson.lines[idx];
+      playClip(line.audio, `${lesson.title.split('（')[0]} · 第 ${idx + 1}/${lesson.lines.length} 句`, line.en, true);
+    }
+
+    function renderReader() {
+      const all = D.READER_LESSONS || [];
+      document.getElementById('readerStat').textContent = `${Object.keys(state.readerDone).length} / ${all.length} 已精读`;
+      document.querySelectorAll('#readerGroupBtns button').forEach(b => {
+        b.classList.toggle('active', b.dataset.rg === state.readerGroup);
+      });
+
+      const list = getFilteredLessons();
+      if (!list.find(x => x.id === state.readerId) && list.length) {
+        state.readerId = list[0].id;
+      }
+      const lesson = getCurrentLesson();
+
+      document.getElementById('lessonList').innerHTML = list.map(l => `
+        <button class="lesson-item ${l.id === lesson.id ? 'active' : ''}" data-lid="${esc(l.id)}" type="button">
+          <span class="l-title">${state.readerDone[l.id] ? '✓ ' : ''}${esc(l.title)}</span>
+          <span class="l-meta">
+            <span class="pill ${l.group === '经典散文体' ? 'purple' : 'blue'}" style="padding:1px 6px;font-size:0.68rem;">${esc(l.group)}</span>
+            <span>${esc(l.accent.split('·')[0].trim())}</span>
+          </span>
+        </button>
+      `).join('');
+
+      document.querySelectorAll('#lessonList .lesson-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stopAudio();
+          state.readerId = btn.dataset.lid;
+          readerActiveLine = -1;
+          save();
+          renderReader();
+        });
+      });
+
+      const modeMap = { bi: '中英双语', en: '纯英文', zh: '仅中文(回译)', blur: '模糊盲听(Blur)' };
+      const modeCls = state.readerMode === 'en' ? 'mode-en' : state.readerMode === 'zh' ? 'mode-zh' : state.readerMode === 'blur' ? 'mode-blur' : '';
+      const myImitate = state.readerImitate[lesson.id] || '';
+
+      document.getElementById('readerStage').innerHTML = `
+        <div class="card-soft" style="margin-bottom:12px;">
+          <div class="row-between" style="margin-bottom:6px;">
+            <div class="row-gap">
+              <span class="pill ${lesson.group === '经典散文体' ? 'purple' : 'blue'}">${esc(lesson.group)}</span>
+              <span class="pill">${esc(lesson.accent)}</span>
+              <span class="pill amber">${lesson.lines.length} 句单句点读</span>
+            </div>
+            <button class="btn xs ${state.readerDone[lesson.id] ? 'green' : ''}" id="readerMarkDone" type="button">${state.readerDone[lesson.id] ? '✓ 已完成本周精读' : '○ 标记已精读'}</button>
+          </div>
+          <h3 style="margin:4px 0 6px;font-size:1.05rem;">${esc(lesson.title)}</h3>
+          <p style="margin:0;font-size:0.86rem;color:var(--muted);">${esc(lesson.intro)}</p>
+        </div>
+
+        <div class="reader-toolbar">
+          <div class="row-gap">
+            <button class="btn sm primary" id="readerPlayAll" type="button">▶ 连播全篇</button>
+            <button class="btn sm ${state.readerFollow ? 'green' : ''}" id="readerFollowBtn" type="button" title="每播完一句自动停顿本句时长的 1.2 倍供你开口跟读">${state.readerFollow ? `🔁 跟读停顿 (${state.readerFollowFactor}×)：开` : '🔁 跟读停顿：关'}</button>
+            <select id="followFactorSel" aria-label="跟读停顿倍率" style="padding:4px 7px;font-size:0.77rem;">
+              <option value="1" ${state.readerFollowFactor === 1 ? 'selected' : ''}>停顿 1.0×</option>
+              <option value="1.2" ${state.readerFollowFactor === 1.2 ? 'selected' : ''}>停顿 1.2× (NCE 推荐)</option>
+              <option value="1.5" ${state.readerFollowFactor === 1.5 ? 'selected' : ''}>停顿 1.5×</option>
+            </select>
+            <button class="btn sm ${state.readerShowNotes ? 'purple' : ''}" id="readerNotesBtn" type="button">${state.readerShowNotes ? '💡 全部批注：开' : '💡 仅当前句批注'}</button>
+          </div>
+          <div class="row-gap" id="readerModeBtns">
+            ${Object.entries(modeMap).map(([k, v]) => `<button class="btn xs ${state.readerMode === k ? 'active' : ''}" data-rm="${k}" type="button">${v}</button>`).join('')}
+          </div>
+        </div>
+
+        <div class="follow-meter" id="followMeter">
+          <span id="followText" style="white-space:nowrap;">🎙️ 请跟读刚才这一句…</span>
+          <div class="progress-track" style="flex:1;"><div class="progress-fill" id="followFill" style="width:0%;background:var(--amber);"></div></div>
+          <button class="btn xs" id="skipFollowBtn" type="button">跳过停顿 →</button>
+        </div>
+
+        <div class="lyric-list ${modeCls} ${state.readerShowNotes ? 'show-notes' : ''}" id="readerLines">
+          ${lesson.lines.map((line, i) => `
+            <div class="lyric-line ${i === readerActiveLine ? 'active' : ''}" data-li="${i}" tabindex="0" role="button" aria-label="点读第 ${i + 1} 句">
+              <span class="lyric-idx">${i + 1}</span>
+              <div class="lyric-en">${esc(line.en)}</div>
+              <div class="lyric-zh">${esc(line.zh)}</div>
+              ${line.note ? `<div class="lyric-note">💡 ${esc(line.note)}</div>` : ''}
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="kbd-hint">
+          <span>快捷键：<kbd>Space</kbd> 播放/暂停</span>
+          <span><kbd>↑</kbd>/<kbd>↓</kbd> 上/下一句</span>
+          <span><kbd>R</kbd> 重播当前句</span>
+          <span><kbd>F</kbd> 开关跟读停顿</span>
+          ${state.readerMode === 'blur' ? '<span style="color:var(--amber);font-weight:700;">提示：模糊盲听模式下，鼠标悬停或点击句子即可清晰显影</span>' : ''}
+        </div>
+
+        <div class="card-soft" style="margin-top:16px;">
+          <h4 style="margin:0 0 8px;font-size:0.94rem;">✍️ 修辞拆解与仿写练习本（《50 Essays》精读法）</h4>
+          <ul style="margin:0 0 10px;padding-left:18px;font-size:0.86rem;">
+            ${(lesson.prompts || []).map(p => `<li style="margin-bottom:4px;">${esc(p)}</li>`).join('')}
+          </ul>
+          <textarea id="readerImitateBox" rows="3" style="width:100%;" placeholder="在这里写下你的 2–3 句英文仿写或诵读笔记（自动保存在浏览器本地）...">${esc(myImitate)}</textarea>
+        </div>
+      `;
+
+      updateReaderPlayBtn();
+
+      document.getElementById('readerPlayAll').addEventListener('click', () => {
+        if (readerPlaying) {
+          clearFollowTimer();
+          readerPlaying = false;
+          audioEl.pause();
+          updateReaderPlayBtn();
+        } else {
+          const startIdx = readerActiveLine >= 0 && readerActiveLine < lesson.lines.length ? readerActiveLine : 0;
+          playReaderLine(startIdx, true);
+        }
+      });
+
+      document.getElementById('readerFollowBtn').addEventListener('click', () => {
+        state.readerFollow = !state.readerFollow;
+        save();
+        renderReader();
+      });
+
+      document.getElementById('followFactorSel').addEventListener('change', e => {
+        state.readerFollowFactor = parseFloat(e.target.value);
+        save();
+        renderReader();
+      });
+
+      document.getElementById('readerNotesBtn').addEventListener('click', () => {
+        state.readerShowNotes = !state.readerShowNotes;
+        save();
+        renderReader();
+      });
+
+      document.getElementById('skipFollowBtn').addEventListener('click', () => {
+        clearFollowTimer();
+        if (readerPlaying) playReaderLine(readerActiveLine + 1, true);
+      });
+
+      document.querySelectorAll('#readerModeBtns [data-rm]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.readerMode = btn.dataset.rm;
+          save();
+          renderReader();
+        });
+      });
+
+      document.querySelectorAll('#readerLines .lyric-line').forEach(el => {
+        el.addEventListener('click', () => {
+          const li = parseInt(el.dataset.li, 10);
+          if (state.readerMode === 'blur') el.classList.add('unblur');
+          playReaderLine(li, true);
+        });
+      });
+
+      document.getElementById('readerMarkDone').addEventListener('click', () => {
+        if (state.readerDone[lesson.id]) delete state.readerDone[lesson.id];
+        else state.readerDone[lesson.id] = true;
+        save();
+        renderReader();
+      });
+
+      document.getElementById('readerImitateBox').addEventListener('input', e => {
+        state.readerImitate[lesson.id] = e.target.value;
+        save();
+      });
+    }
+
+    document.querySelectorAll('#readerGroupBtns button').forEach(b => {
+      b.addEventListener('click', () => {
+        state.readerGroup = b.dataset.rg;
+        save();
+        renderReader();
+      });
+    });
 
     // =========================================================
     // TAB 1: LISTENING & MULTI-ACCENT CLOZE (20)
@@ -763,11 +1171,9 @@
       document.querySelectorAll('#listenGrid .num-dot').forEach(b => b.addEventListener('click', () => {
         state.listenIdx = parseInt(b.dataset.i, 10);
         listenRevealed = false;
-        save();
-        renderListen();
+        save(); renderListen();
       }));
 
-      // Build blank sentence HTML
       const parts = it.display.split('[____]');
       let blankHtml = '';
       parts.forEach((seg, i) => {
@@ -857,9 +1263,8 @@
           const curDot = document.querySelector(`#listenGrid .num-dot[data-i="${idx}"]`);
           if (curDot) curDot.classList.add('ok');
         } else {
-          const ansList = it.blanks.map((b, i) => `空${i + 1}: <code>${esc(b)}</code>`).join(' · ');
           document.getElementById('listenFeedback').innerHTML =
-            `<div class="kv-block" style="background:var(--red-soft);border-left:4px solid var(--red);">还有未完全匹配的词块，再放慢到 0.75x 听一遍，或点「揭晓全文」对照。（目标词数：${it.blanks.map(b => b.split(' ').length + '词').join(' / ')}）</div>`;
+            `<div class="kv-block" style="background:var(--red-soft);border-left:4px solid var(--red);">还有未完全匹配的词块，可放慢到 0.75x 再听一遍，或点「揭晓全文」对照。（目标词数：${it.blanks.map(b => b.split(' ').length + '词').join(' / ')}）</div>`;
         }
       });
 
@@ -893,7 +1298,7 @@
     // =========================================================
     let mediaRecorder = null;
     let recChunks = [];
-    let recUrlMap = {}; // id -> objectURL
+    let recUrlMap = {};
     let recInterval = null;
     let recSeconds = 0;
     const myAudio = new Audio();
@@ -935,10 +1340,7 @@
             </div>
           </div>
 
-          <div class="shadow-box">
-            ${state.shadowMarked ? formatMarked(it.marked) : esc(it.text)}
-          </div>
-
+          <div class="shadow-box">${state.shadowMarked ? formatMarked(it.marked) : esc(it.text)}</div>
           <div class="kv-block root"><strong>声学节奏提示：</strong>${esc(it.tips)}</div>
 
           <div class="rec-panel">
@@ -952,16 +1354,10 @@
         </div>
       `;
 
-      document.getElementById('shPlayOrig').addEventListener('click', () => {
-        playClip(it.audio, `影子跟读 · ${it.title} (${it.accent})`, it.text);
-      });
-      document.getElementById('shToggleMark').addEventListener('click', () => {
-        state.shadowMarked = !state.shadowMarked;
-        save(); renderShadow();
-      });
+      document.getElementById('shPlayOrig').addEventListener('click', () => playClip(it.audio, `影子跟读 · ${it.title} (${it.accent})`, it.text));
+      document.getElementById('shToggleMark').addEventListener('click', () => { state.shadowMarked = !state.shadowMarked; save(); renderShadow(); });
       document.getElementById('shMarkDone').addEventListener('click', () => {
-        if (state.shadowDone[it.id]) delete state.shadowDone[it.id];
-        else state.shadowDone[it.id] = true;
+        if (state.shadowDone[it.id]) delete state.shadowDone[it.id]; else state.shadowDone[it.id] = true;
         save(); renderShadow();
       });
 
@@ -1004,18 +1400,15 @@
             const ss = String(recSeconds % 60).padStart(2, '0');
             timerEl.innerHTML = `<span class="rec-dot"></span> ${mm}:${ss}`;
           }, 1000);
-        } catch (err) {
+        } catch (_) {
           hintEl.textContent = '麦克风权限被拒绝或未检测到麦克风设备，请检查浏览器权限设置。';
           toast('无法访问麦克风');
         }
       });
 
       stopBtn.addEventListener('click', () => {
-        if (mediaRecorder && mediaRecorder.state !== 'inactive') {
-          mediaRecorder.stop();
-        }
+        if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
       });
-
       document.getElementById('recPlayMine').addEventListener('click', () => {
         if (!recUrlMap[it.id]) return;
         stopAudio();
@@ -1023,14 +1416,9 @@
         myAudio.play();
         toast('正在播放你的跟读录音');
       });
-
       document.getElementById('recABBtn').addEventListener('click', () => {
         if (!recUrlMap[it.id]) return;
-        const prevLoop = state.loop;
-        if (prevLoop) {
-          state.loop = false;
-          applyAudioSettings();
-        }
+        if (state.loop) { state.loop = false; applyAudioSettings(); }
         toast('A/B 对比：先播放原声，结束后自动播你的录音');
         const onEndedOnce = () => {
           audioEl.removeEventListener('ended', onEndedOnce);
@@ -1087,11 +1475,9 @@
       const rating = state.flashRating[c.id];
       const ratingBadge = rating === 'good'
         ? '<span class="pill green">🟢 已掌握</span>'
-        : rating === 'mid'
-          ? '<span class="pill amber">🟡 有点模糊</span>'
-          : rating === 'hard'
-            ? '<span class="pill red">🔴 需复习</span>'
-            : '<span class="pill">未评分</span>';
+        : rating === 'mid' ? '<span class="pill amber">🟡 有点模糊</span>'
+        : rating === 'hard' ? '<span class="pill red">🔴 需复习</span>'
+        : '<span class="pill">未评分</span>';
 
       stage.innerHTML = `
         <div class="row-between" style="margin-bottom:10px;">
@@ -1144,25 +1530,10 @@
         e.stopPropagation();
         playClip(c.audio, `闪卡例句 · ${c.word}`, c.ex);
       });
-      document.getElementById('fcCard').addEventListener('click', () => {
-        flashFlipped = !flashFlipped;
-        renderFlash();
-      });
-      document.getElementById('fcPrev').addEventListener('click', () => {
-        state.flashIdx = (idx - 1 + list.length) % list.length;
-        flashFlipped = false;
-        save(); renderFlash();
-      });
-      document.getElementById('fcNext').addEventListener('click', () => {
-        state.flashIdx = (idx + 1) % list.length;
-        flashFlipped = false;
-        save(); renderFlash();
-      });
-      document.getElementById('fcRand').addEventListener('click', () => {
-        state.flashIdx = Math.floor(Math.random() * list.length);
-        flashFlipped = false;
-        save(); renderFlash();
-      });
+      document.getElementById('fcCard').addEventListener('click', () => { flashFlipped = !flashFlipped; renderFlash(); });
+      document.getElementById('fcPrev').addEventListener('click', () => { state.flashIdx = (idx - 1 + list.length) % list.length; flashFlipped = false; save(); renderFlash(); });
+      document.getElementById('fcNext').addEventListener('click', () => { state.flashIdx = (idx + 1) % list.length; flashFlipped = false; save(); renderFlash(); });
+      document.getElementById('fcRand').addEventListener('click', () => { state.flashIdx = Math.floor(Math.random() * list.length); flashFlipped = false; save(); renderFlash(); });
       stage.querySelectorAll('[data-rate]').forEach(btn => {
         btn.addEventListener('click', () => {
           state.flashRating[c.id] = btn.dataset.rate;
@@ -1176,35 +1547,49 @@
     }
 
     document.querySelectorAll('#flashFilters button').forEach(b => b.addEventListener('click', () => {
-      state.flashCat = b.dataset.cat;
-      state.flashIdx = 0;
-      flashFlipped = false;
-      save(); renderFlash();
+      state.flashCat = b.dataset.cat; state.flashIdx = 0; flashFlipped = false; save(); renderFlash();
     }));
     document.getElementById('flashSearch').addEventListener('input', () => {
-      state.flashIdx = 0;
-      flashFlipped = false;
-      renderFlash();
+      state.flashIdx = 0; flashFlipped = false; renderFlash();
     });
 
-    // Keyboard shortcuts when on flashcard tab
+    // Global Keyboard Shortcuts (Reader & Flashcard)
     document.addEventListener('keydown', e => {
-      if (state.tab !== 'flash') return;
-      if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
-      const list = getFilteredCards();
-      if (!list.length) return;
-      if (e.code === 'Space') {
-        e.preventDefault();
-        flashFlipped = !flashFlipped;
-        renderFlash();
-      } else if (e.code === 'ArrowRight') {
-        state.flashIdx = (state.flashIdx + 1) % list.length;
-        flashFlipped = false;
-        save(); renderFlash();
-      } else if (e.code === 'ArrowLeft') {
-        state.flashIdx = (state.flashIdx - 1 + list.length) % list.length;
-        flashFlipped = false;
-        save(); renderFlash();
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      if (state.tab === 'reader') {
+        const lesson = getCurrentLesson();
+        if (!lesson) return;
+        if (e.code === 'Space') {
+          e.preventDefault();
+          const btn = document.getElementById('readerPlayAll');
+          if (btn) btn.click();
+        } else if (e.code === 'ArrowDown') {
+          e.preventDefault();
+          const next = Math.min(lesson.lines.length - 1, readerActiveLine + 1);
+          playReaderLine(next, true);
+        } else if (e.code === 'ArrowUp') {
+          e.preventDefault();
+          const prev = Math.max(0, (readerActiveLine <= 0 ? 0 : readerActiveLine - 1));
+          playReaderLine(prev, true);
+        } else if (e.key === 'r' || e.key === 'R') {
+          e.preventDefault();
+          playReaderLine(readerActiveLine >= 0 ? readerActiveLine : 0, readerPlaying);
+        } else if (e.key === 'f' || e.key === 'F') {
+          e.preventDefault();
+          state.readerFollow = !state.readerFollow;
+          save(); renderReader();
+          toast(state.readerFollow ? `已开启 ${state.readerFollowFactor}× 跟读停顿` : '已关闭跟读停顿');
+        }
+      } else if (state.tab === 'flash') {
+        const list = getFilteredCards();
+        if (!list.length) return;
+        if (e.code === 'Space') {
+          e.preventDefault(); flashFlipped = !flashFlipped; renderFlash();
+        } else if (e.code === 'ArrowRight') {
+          state.flashIdx = (state.flashIdx + 1) % list.length; flashFlipped = false; save(); renderFlash();
+        } else if (e.code === 'ArrowLeft') {
+          state.flashIdx = (state.flashIdx - 1 + list.length) % list.length; flashFlipped = false; save(); renderFlash();
+        }
       }
     });
 
@@ -1222,9 +1607,7 @@
         `<button class="btn xs ${state.clinicCat === cat ? 'active' : ''}" data-cc="${esc(cat)}" type="button">${esc(cat)}</button>`
       ).join('');
       document.querySelectorAll('#clinicFilters button').forEach(b => b.addEventListener('click', () => {
-        state.clinicCat = b.dataset.cc;
-        state.clinicIdx = 0;
-        save(); renderClinic();
+        state.clinicCat = b.dataset.cc; state.clinicIdx = 0; save(); renderClinic();
       }));
 
       const okTotal = D.CLINIC_ITEMS.filter(x => state.clinicAns[x.id] === x.ans).length;
@@ -1242,8 +1625,7 @@
         return `<button class="num-dot ${i === idx ? 'cur' : ''} ${right ? 'ok' : ''}" data-i="${i}" type="button">${i + 1}</button>`;
       }).join('');
       document.querySelectorAll('#clinicGrid .num-dot').forEach(b => b.addEventListener('click', () => {
-        state.clinicIdx = parseInt(b.dataset.i, 10);
-        save(); renderClinic();
+        state.clinicIdx = parseInt(b.dataset.i, 10); save(); renderClinic();
       }));
 
       document.getElementById('clinicStage').innerHTML = `
@@ -1266,42 +1648,30 @@
                 if (oi === it.ans) cls += ' correct';
                 else if (oi === picked) cls += ' wrong';
               }
-              return `<div class="${cls}" data-oi="${oi}">
-                <strong>${['A', 'B', 'C', 'D'][oi]}.</strong>
-                <span>${esc(o)}</span>
-              </div>`;
+              return `<div class="${cls}" data-oi="${oi}"><strong>${['A', 'B', 'C', 'D'][oi]}.</strong><span>${esc(o)}</span></div>`;
             }).join('')}
           </div>
           ${answered ? `
             <div class="kv-block ${picked === it.ans ? 'ex' : 'root'}" style="margin-top:12px;">
               <strong>${picked === it.ans ? '✅ 判断精准！' : '💡 解析复盘：'}</strong>${esc(it.explain)}
             </div>
-            <div class="kv-block en">
-              <strong>🎙️ 可直接朗读/复用的高分句：</strong>${esc(it.audio_text)}
-            </div>
+            <div class="kv-block en"><strong>🎙️ 可直接朗读/复用的高分句：</strong>${esc(it.audio_text)}</div>
           ` : ''}
         </div>
       `;
 
       document.querySelectorAll('#clinicStage [data-oi]').forEach(el => {
-        el.addEventListener('click', () => {
-          state.clinicAns[it.id] = parseInt(el.dataset.oi, 10);
-          save(); renderClinic();
-        });
+        el.addEventListener('click', () => { state.clinicAns[it.id] = parseInt(el.dataset.oi, 10); save(); renderClinic(); });
       });
       const ab = document.getElementById('clinicAudioBtn');
       if (ab) ab.addEventListener('click', () => playClip(it.audio, `语气诊所 · ${it.cat}`, it.audio_text));
     }
 
     document.getElementById('clinicPrev').addEventListener('click', () => {
-      const list = getClinicList();
-      state.clinicIdx = (state.clinicIdx - 1 + list.length) % list.length;
-      save(); renderClinic();
+      const list = getClinicList(); state.clinicIdx = (state.clinicIdx - 1 + list.length) % list.length; save(); renderClinic();
     });
     document.getElementById('clinicNext').addEventListener('click', () => {
-      const list = getClinicList();
-      state.clinicIdx = (state.clinicIdx + 1) % list.length;
-      save(); renderClinic();
+      const list = getClinicList(); state.clinicIdx = (state.clinicIdx + 1) % list.length; save(); renderClinic();
     });
 
     // =========================================================
@@ -1319,9 +1689,7 @@
         `<button class="num-dot ${i === idx ? 'cur' : ''} ${state.shellDone[x.id] ? 'ok' : ''}" data-i="${i}" type="button">${i + 1}</button>`
       ).join('');
       document.querySelectorAll('#shellGrid .num-dot').forEach(b => b.addEventListener('click', () => {
-        state.shellIdx = parseInt(b.dataset.i, 10);
-        shellRevealed = false;
-        save(); renderShell();
+        state.shellIdx = parseInt(b.dataset.i, 10); shellRevealed = false; save(); renderShell();
       }));
 
       const myNote = state.shellNotes[it.id] || '';
@@ -1357,29 +1725,19 @@
         save();
       });
       document.getElementById('shellToggle').addEventListener('click', () => {
-        shellRevealed = !shellRevealed;
-        if (shellRevealed) state.shellDone[it.id] = true;
-        save(); renderShell();
+        shellRevealed = !shellRevealed; if (shellRevealed) state.shellDone[it.id] = true; save(); renderShell();
       });
       document.getElementById('shellMark').addEventListener('click', () => {
-        if (state.shellDone[it.id]) delete state.shellDone[it.id];
-        else state.shellDone[it.id] = true;
-        save(); renderShell();
+        if (state.shellDone[it.id]) delete state.shellDone[it.id]; else state.shellDone[it.id] = true; save(); renderShell();
       });
-      document.getElementById('shellAudioBtn').addEventListener('click', () => {
-        playClip(it.audio, `脱壳推荐句 · ${it.term}`, it.r2);
-      });
+      document.getElementById('shellAudioBtn').addEventListener('click', () => playClip(it.audio, `脱壳推荐句 · ${it.term}`, it.r2));
     }
 
     document.getElementById('shellPrev').addEventListener('click', () => {
-      state.shellIdx = (state.shellIdx - 1 + D.SHELL_ITEMS.length) % D.SHELL_ITEMS.length;
-      shellRevealed = false;
-      save(); renderShell();
+      state.shellIdx = (state.shellIdx - 1 + D.SHELL_ITEMS.length) % D.SHELL_ITEMS.length; shellRevealed = false; save(); renderShell();
     });
     document.getElementById('shellNext').addEventListener('click', () => {
-      state.shellIdx = (state.shellIdx + 1) % D.SHELL_ITEMS.length;
-      shellRevealed = false;
-      save(); renderShell();
+      state.shellIdx = (state.shellIdx + 1) % D.SHELL_ITEMS.length; shellRevealed = false; save(); renderShell();
     });
 
     // =========================================================
@@ -1391,8 +1749,7 @@
         `<button class="btn xs ${state.chunkCat === c ? 'active' : ''}" data-cat="${esc(c)}" type="button">${esc(c)}</button>`
       ).join('');
       document.querySelectorAll('#chunkCats button').forEach(b => b.addEventListener('click', () => {
-        state.chunkCat = b.dataset.cat;
-        save(); renderChunks();
+        state.chunkCat = b.dataset.cat; save(); renderChunks();
       }));
 
       const q = (document.getElementById('chunkSearch').value || '').trim().toLowerCase();
@@ -1430,10 +1787,7 @@
 
       const byId = Object.fromEntries(D.CHUNKS.map(k => [k.id, k]));
       document.querySelectorAll('#chunkGrid [data-play]').forEach(btn => btn.addEventListener('click', () => {
-        const k = byId[btn.dataset.play];
-        state.chunkHeard[k.id] = true;
-        save();
-        playClip(k.audio, `句块 · ${k.cat}`, k.en);
+        const k = byId[btn.dataset.play]; state.chunkHeard[k.id] = true; save(); playClip(k.audio, `句块 · ${k.cat}`, k.en);
       }));
       document.querySelectorAll('#chunkGrid [data-copy]').forEach(btn => btn.addEventListener('click', () => {
         const k = byId[btn.dataset.copy];
@@ -1442,8 +1796,7 @@
       }));
       document.querySelectorAll('#chunkGrid [data-fav]').forEach(btn => btn.addEventListener('click', () => {
         const id = btn.dataset.fav;
-        if (state.chunkFav[id]) delete state.chunkFav[id];
-        else state.chunkFav[id] = true;
+        if (state.chunkFav[id]) delete state.chunkFav[id]; else state.chunkFav[id] = true;
         save(); renderChunks();
       }));
     }
@@ -1458,20 +1811,19 @@
       document.getElementById('cefrProg').textContent = `已答 ${answered} / ${total}`;
       document.getElementById('cefrBar').style.width = `${Math.round((answered / total) * 100)}%`;
 
-      // Render diagnostic report when >= 4 or all 16 answered
       const resBox = document.getElementById('cefrResult');
       if (answered === total) {
         const dims = ['听力', '口语', '阅读', '写作'];
         const dimScores = {};
         dims.forEach(d => {
           const qs = D.CEFR_QS.map((q, i) => ({ q, i })).filter(x => x.q.dim === d);
-          dimScores[d] = qs.reduce((acc, x) => acc + (state.cefr[x.i] || 0), 0); // max 16
+          dimScores[d] = qs.reduce((acc, x) => acc + (state.cefr[x.i] || 0), 0);
         });
-        const sum = Object.values(dimScores).reduce((a, b) => a + b, 0); // 16..64
+        const sum = Object.values(dimScores).reduce((a, b) => a + b, 0);
         const weakest = dims.slice().sort((a, b) => dimScores[a] - dimScores[b])[0];
         let band = 'A2+ 起步期', advice = '优先从 ENG-01 ~ ENG-05 重建语音通道与 15 分钟微习惯，选择 12 周反内卷轨。';
-        if (sum >= 54) { band = 'B2.2 ~ C1 跨国骨干级'; advice = '重点精进 ENG-12 / ENG-14 / ENG-15 的架构说服力、高压评审控场与跨文化语用微差。'; }
-        else if (sum >= 44) { band = 'B2.1 独立工程协作级'; advice = '主攻 ENG-06 影子跟读提速、ENG-10/11 书面降噪与 ENG-13 会议即兴插话，配合 6 个月轨冲刺 B2.2。'; }
+        if (sum >= 54) { band = 'B2.2 ~ C1 跨国骨干级'; advice = '重点精进 ENG-12 / ENG-14 / ENG-15，并启用「每周一篇经典散文诵读仿写」打磨文风与说服力。'; }
+        else if (sum >= 44) { band = 'B2.1 独立工程协作级'; advice = '主攻点读精读馆 1.2× 跟读提速、ENG-10/11 书面降噪与 ENG-13 会议控场，配合 6 个月轨冲刺 B2.2。'; }
         else if (sum >= 32) { band = 'B1.2 读写强、听说弱典型程序员画像'; advice = '直奔 ENG-04 连读解码 + ENG-05 通勤循环泛听 + ENG-07 脱壳四法，把被动阅读词库激活为听说反射。'; }
         else if (sum >= 24) { band = 'B1.1 断续重启期'; advice = '用 ENG-03 锁定每日 15 分钟最小启动量 + 每周 1 天法定摆烂日，先把 1000–3000 高频词块听熟。'; }
 
@@ -1499,8 +1851,7 @@
           <div class="opt-list">
             ${q.opts.map(([score, text]) => `
               <div class="opt-label ${state.cefr[qi] === score ? 'picked' : ''}" data-qi="${qi}" data-sc="${score}">
-                <span class="pill">${score}分</span>
-                <span>${esc(text)}</span>
+                <span class="pill">${score}分</span><span>${esc(text)}</span>
               </div>
             `).join('')}
           </div>
@@ -1508,18 +1859,10 @@
       `).join('');
 
       document.querySelectorAll('#cefrList [data-qi]').forEach(el => {
-        el.addEventListener('click', () => {
-          state.cefr[parseInt(el.dataset.qi, 10)] = parseInt(el.dataset.sc, 10);
-          save(); renderCefr();
-        });
+        el.addEventListener('click', () => { state.cefr[parseInt(el.dataset.qi, 10)] = parseInt(el.dataset.sc, 10); save(); renderCefr(); });
       });
     }
-
-    document.getElementById('cefrReset').addEventListener('click', () => {
-      state.cefr = {};
-      save(); renderCefr();
-      toast('已清空 CEFR 自测记录');
-    });
+    document.getElementById('cefrReset').addEventListener('click', () => { state.cefr = {}; save(); renderCefr(); toast('已清空 CEFR 自测记录'); });
 
     // =========================================================
     // TAB 8: 12-WEEK & 6-MONTH DUAL-TRACK ROADMAP
@@ -1555,19 +1898,17 @@
                   return `<button class="day-pill ${done ? 'done' : ''} ${di === 6 ? 'rest' : ''}" data-wk="${key}" type="button">${done ? '✓ ' : ''}${dn}</button>`;
                 }).join('')}
               </div>
-              <input type="text" data-wnote="${w.w}" value="${esc(state.w12Notes[w.w] || '')}" placeholder="本周一句话复盘（如：本周最卡的连读/最顺手的一个句块）..." style="width:100%;margin-top:8px;font-size:0.83rem;" />
+              <input type="text" data-wnote="${w.w}" value="${esc(state.w12Notes[w.w] || '')}" placeholder="本周一句话复盘（如：本周最卡的连读/最顺手的一个句块/本周精读的那篇散文）..." style="width:100%;margin-top:8px;font-size:0.83rem;" />
             </div>
           `).join('')}
         `;
         stage.querySelectorAll('[data-wk]').forEach(b => b.addEventListener('click', () => {
           const k = b.dataset.wk;
-          if (state.w12Checks[k]) delete state.w12Checks[k];
-          else state.w12Checks[k] = true;
+          if (state.w12Checks[k]) delete state.w12Checks[k]; else state.w12Checks[k] = true;
           save(); renderRoadmap();
         }));
         stage.querySelectorAll('[data-wnote]').forEach(inp => inp.addEventListener('input', () => {
-          state.w12Notes[inp.dataset.wnote] = inp.value;
-          save();
+          state.w12Notes[inp.dataset.wnote] = inp.value; save();
         }));
       } else {
         const doneCnt = Object.keys(state.m6Checks).length;
@@ -1597,8 +1938,7 @@
         `;
         stage.querySelectorAll('[data-mk]').forEach(b => b.addEventListener('click', () => {
           const k = b.dataset.mk;
-          if (state.m6Checks[k]) delete state.m6Checks[k];
-          else state.m6Checks[k] = true;
+          if (state.m6Checks[k]) delete state.m6Checks[k]; else state.m6Checks[k] = true;
           save(); renderRoadmap();
         }));
       }
@@ -1623,12 +1963,8 @@
         try {
           const obj = JSON.parse(String(reader.result));
           state = Object.assign({}, defaultState, obj);
-          save();
-          initAll();
-          toast('学习进度已导入恢复');
-        } catch (_) {
-          toast('JSON 格式无效，导入失败');
-        }
+          save(); initAll(); toast('学习进度已导入恢复');
+        } catch (_) { toast('JSON 格式无效，导入失败'); }
       };
       reader.readAsText(f);
     });
@@ -1636,7 +1972,8 @@
     function initAll() {
       applyTheme();
       applyAudioSettings();
-      setTab(state.tab || 'listen');
+      setTab(state.tab || 'reader');
+      renderReader();
       renderListen();
       renderShadow();
       renderFlash();

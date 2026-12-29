@@ -82,7 +82,7 @@ Code Review 或架构评审中，`It's worth considering a circuit breaker here`
 
 ### 跨文化最大公约数：显式书面契约
 
-当团队同时跨越三个以上文化圈，靠各自在脑海里猜潜台词注定内耗。Erin Meyer 的跨文化研究给出了最稳妥的破局之道：团队越多元，越应主动统一到“显式低语境流程”[[1]](https://erinmeyer.com/books/the-culture-map/)。在工程实践中，即建立显式书面契约（Explicit Written Contract）：
+当团队同时跨越三个以上文化圈，靠各自在脑海里猜潜台词注定内耗。Erin Meyer 的跨文化研究给出了最稳妥的做法：团队越多元，越应主动统一到“显式低语境流程”[[1]](https://erinmeyer.com/books/the-culture-map/)。在工程实践中，即建立显式书面契约（Explicit Written Contract）：
 
 - **口头客气不算承诺，关键结论必落纸面**：会后 15 分钟内把 `Decisions`、`Owner`、`Deadline (UTC)` 与验收标准发到文档或公开频道。
 - **用统一优先级标签对齐严厉度**：借鉴 IETF RFC 2119 的需求分级规范[[10]](https://datatracker.ietf.org/doc/html/rfc2119)，在评审中显式标注 `Blocker`（必须改）、`Suggestion`（强建议）与 `Nit`（可选润色），让荷兰同事的直率与英国同事的委婉映射到同一套标尺。
@@ -241,7 +241,7 @@ if there are other edge cases we should capture.
 
 `I think we might be talking past each other — quick 10-min sync to align?`
 
-`talking past each other`（各说各的、频道没对上）把冲突归因于中性沟通错位，给足双方台阶。打开摄像头聊 10 分钟，人脸与温和语调能瞬间消融九成敌意；散会后 10 分钟内在原线程发 3 行英文 Recap 锁定共识与 Action Items，完成闭环。
+`talking past each other`（各说各的、频道没对上）把冲突归因于中性沟通错位，给足双方台阶。打开摄像头聊 10 分钟，人脸与温和语调能瞬间消融九成敌意；散会后 10 分钟内在原线程发 3 行英文 Recap 锁定共识与 Action Items，完成收口。
 
 同时严守三条红线：不突然抄送双方老板打书面口水仗；不用全大写词（等同大吼）与连续感叹号；禁用被动攻击套话（把 `Per my last email...` 改为中性的 `Sharing Tuesday's link here for easy reference:`）。
 
@@ -363,7 +363,7 @@ No objections by Fri May 22, 16:00 UTC -> implementation starts Monday.
 | --- | --- | --- | --- |
 | 德国/荷兰直率（Lukas） | `won't scale... broken... period.` | 误读为人身攻击 | 冷却 30 分钟脱敏，提取 110k RPS 与 15 秒卡死硬事实 |
 | 北美三明治（Maya） | `Awesome teamwork... one small ask:` | 只听夸奖漏掉要求 | 接住善意，把 `small ask` 写入带 UTC 期限的纪要 |
-| 多文化兜底（Chen） | `talking past each other` + 分级标签 | 两轮拉锯滑向对抗 | 拉 10 分钟视频，散会发 `Blocker`/`Suggestion`/`Nit` 闭环 |
+| 多文化兜底（Chen） | `talking past each other` + 分级标签 | 两轮拉锯滑向对抗 | 拉 10 分钟视频，散会发 `Blocker`/`Suggestion`/`Nit` 收口 |
 
 ### Case 3：知名开源基础设施仓库从提 Issue、过 3 轮严苛 Maintainer 评审到成功合入的完整英文协作全纪录
 

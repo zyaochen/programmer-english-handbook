@@ -20,7 +20,7 @@
 - **汉语习惯重心后置（左分支）**：时间、条件和定语堆在名词之前，核心名词与判断压在句尾。受此影响，读英文时人常下意识想等全部修饰收齐、倒过来拼成通顺中文后才确认句意。
 - **英语习惯重心前置（右分支）**：作者先把主语和核心动作抛出来，再用定语从句、分词短语、介词短语和状语从句，向右侧逐层追加限定与例外。
 
-撞见一句 35 词的嵌套长句时，若强行把后半截 20 个修饰词搬到主语前面重组，短期记忆槽位很快会被塞满。读到句尾时开头主语已被挤出缓存，只能回退重读。破局的方法是直接按英语原语序做两遍分层解析。
+撞见一句 35 词的嵌套长句时，若强行把后半截 20 个修饰词搬到主语前面重组，短期记忆槽位很快会被塞满。读到句尾时开头主语已被挤出缓存，只能回退重读。解决办法是直接按英语原语序做两遍分层解析。
 
 ![长难句主干剥离法：先抓主谓宾骨架，再按层挂载修饰从句](assets/09-reading-rfcs-docs-and-source-comments/fig-01.svg)
 
@@ -563,6 +563,28 @@ strictly on protecting fleet stability under sudden overload.
 - Do NOT Use: Strict per-request metered billing or regulatory audit quotas.
 ```
 
+### Case 5：走出纯文档舒适区——用经典散文选给工程师的英语“补气血”
+
+只读 API 手册、报错日志和 RFC，英文很快会呈现一种奇怪的偏科：技术名词认得很熟，一旦轮到写团队备忘录、架构说服文或跨部门评论，句子却干涩、生硬、没有起承转合。补齐这块短板最省事的办法，是在每周阅读清单里腾出一点份额给经典英语散文（Essay）[[11]](https://en.wikipedia.org/wiki/Essay)。
+
+选文集时先分清两个容易混淆的文体概念：
+
+- **狭义散文（Essay）**：每一篇都有完整的立论、铺陈与收束，最适合用来学习谋篇与模仿写作。John Gross 编选的 *The Oxford Book of Essays*[[12]](https://global.oup.com/academic/product/the-oxford-book-of-essays-9780192803160) 收录从 1600 年代培根到 1980 年代 120 位英美作家的 140 篇完整散文，堪称英文世界的经典散文总集。
+- **广义散文（Prose）**：横跨小说、传记、书信、历史与游记，通常只做段落节选（如 John Gross 的另一本选集 *The New Oxford Book of English Prose*），适合赏析局部语感，但看不到整篇文章的骨架。
+
+具备大学四六级语法基础的程序员，读经典散文完全不必从十七世纪的培根硬啃，更稳妥的入口是从平实流畅的现代名篇起步。例如与 William Strunk 合著 *The Elements of Style* 的 E.B. White[[13]](https://en.wikipedia.org/wiki/E._B._White)，他在 *About Myself* 等随笔里写得从容、克制、不矫揉造作，又带着淡淡的冷幽默——这种“用朴素短词说清微妙判断”的气质，恰恰是高水准工程写作最稀缺的质地。
+
+若希望每读完一篇立刻有明确的修辞切入点和写作练习，Samuel Cohen 编选的大学写作教材 *50 Essays: A Portable Anthology*[[14]](https://www.macmillanlearning.com/college/us/product/50-Essays/p/131919446X) 恰好补上了纯文选缺少导读的空缺：每篇开头给出作者背景，正文大多取自近几十年的现代名家作品，篇末则附带讨论题与仿写指引。下表对照两种选集在工程师日常阅读里的分工：
+
+| 维度 | *The Oxford Book of Essays*（John Gross 编） | *50 Essays: A Portable Anthology*（Samuel Cohen 编） |
+|---|---|---|
+| 选篇跨度与体量 | 1600s–1980s，120 位作家 140 篇完整散文 | 现代名家为主，50 篇便携精选 |
+| 独到价值 | 艺术高度极高，见识四百年英文句法与隐喻的上限 | 篇前有生平导读，篇末有修辞讨论与写作练习指引 |
+| 查词配套 | 近百年篇目用 OALD/LDOCE，百年以上配 COD9 查旧义项 | 现代常用词为主，常规英英学习词典即可顺畅读通 |
+| 工程师落地用法 | 挑短篇反复诵读，吸收长短句呼吸与克制幽默感 | 把篇末讨论题当成写作自检表，一周精仿一段论证结构 |
+
+实操时有一条反直觉的铁律：不要为了“仪式感”买回一本千页厚砖头摆在桌上。厚书天然带有沉重的心理压力，大概率在翻到第 20 页后就落灰。更轻盈的读法是借阅馆藏或电子单篇，每周只往手机里放一篇短散文（也可直接打开配套手绘实验室的「点读精读馆」做单句点读与 1.2× 跟读停顿），通勤走路时随口诵读，睡前拆两句漂亮结构，一周消化完再换下一篇。
+
 ## 工程英语落地 Runbook
 
 - [ ] **关闭浏览器“全文双语翻译”插件**：改用英英划词工具（优先 Cambridge Dictionary[[6]](https://dictionary.cambridge.org/)），仅保留单句校验。
@@ -588,6 +610,10 @@ strictly on protecting fleet stability under sudden overload.
 [8] LingQ — Language Learning from Real Content (https://www.lingq.com/)
 [9] ReadLang — Web Reader with Instant Dictionary & Flashcards (https://readlang.com/)
 [10] Breaking News English — Graded News Reading & Listening (https://breakingnewsenglish.com/)
+[11] Wikipedia — Essay (Literary Form & Structure) (https://en.wikipedia.org/wiki/Essay)
+[12] Oxford University Press — The Oxford Book of Essays (Edited by John Gross) (https://global.oup.com/academic/product/the-oxford-book-of-essays-9780192803160)
+[13] Wikipedia — E. B. White (Essayist & Co-author of The Elements of Style) (https://en.wikipedia.org/wiki/E._B._White)
+[14] Macmillan Learning — 50 Essays: A Portable Anthology (Edited by Samuel Cohen) (https://www.macmillanlearning.com/college/us/product/50-Essays/p/131919446X)
 
 ---
 

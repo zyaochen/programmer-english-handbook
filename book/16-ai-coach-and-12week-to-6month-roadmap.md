@@ -4,7 +4,7 @@
 
 ## 核心结论
 
-- **工具栈贵在极简与脱敏，每环只锁定 1 个主力**：用 NotebookLM、YouGlish、ELSA Speak、通用语音 LLM、Anki FSRS、Grammarly 与 DeepL Write 就能搭起零组织依赖的 24 小时训练闭环；任何贴给公网 AI 的工作语料必须先剥离项目代号、地址与业务数据。
+- **工具栈贵在极简与脱敏，每环只锁定 1 个主力**：用 NotebookLM、YouGlish、ELSA Speak、通用语音 LLM、Anki FSRS、Grammarly 与 DeepL Write 就能搭起零组织依赖的 24 小时训练收口；任何贴给公网 AI 的工作语料必须先剥离项目代号、地址与业务数据。
 - **好 Prompt 靠角色、护栏与输出 Schema 逼出精准纠偏**：泛泛要求大模型“帮我润色”只会换来无效夸奖；只有锁定逐题追问、三档语气改写、Oxford 3000 脱壳限制与 Root & Flow 造卡格式，才能让每次对话沉淀为可复用资产。
 - **按当前基线与目标分轨推进，守住完赛率底线**：无纯英文环境、每日仅 15 到 30 分钟的工程师走 12 周反内卷突击轨（每周留 1 到 2 天法定摆烂日）；瞄准跨国协作或海外面试的工程师每周投入 10 到 12 小时跑 6 个月 B1.2 到 B2.2 跃迁轨，底子薄者先跑 3 个月 B1 速成前置轨。
 - **用月度可观测性仪表盘取代每日焦虑自责**：语言习得呈非线性平台跃迁，盯紧盲听理解率、30 天基线录音对比、主动产出词块数与真实场景累计时长四条趋势线，月末动态重配下月短板权重，把英语做成低功耗个人基础设施。
@@ -22,7 +22,9 @@
 | 阅读与记忆 | Anki（开启 FSRS 调度算法） | Quizlet、LingQ、ReadLang、Duolingo | 读文档随手收卡壳词块与工程例句，FSRS 自动排程；忙季轻量保底 | 5–10 分钟 |
 | 写作与语调 | Grammarly / DeepL Write | 通用 LLM 三档润色 Prompt | 发出 PR、Code Review 或跨时区邮件前做清晰度、冠词与语调体检 | 3–5 分钟 |
 
-这套组合串起两条全天候闭环。听口闭环由 Google NotebookLM[[9]](https://notebooklm.google.com/) 的 Audio Overview 起步，把公开 RFC、版本说明或脱敏技术笔记直接合成为 8 到 15 分钟的双人英文技术讨论音频，填平“通用播客缺术语、技术会议无字幕”的断层；遇重音拿不准的词查 YouGlish[[10]](https://youglish.com/) 听 5 段母语演讲；需单音素纠偏时用 ELSA Speak[[11]](https://elsaspeak.com/) 精修 5 分钟，再进通用 LLM 语音模式（Voice Mode）演练工作对话。读写闭环用 LingQ 或 ReadLang 边读边高亮搭配，用 Grammarly[[12]](https://www.grammarly.com/) 与 DeepL Write 消除冠词错漏与冗余被动语态，每周只挑 10 到 20 个高频词块写进开源软件 Anki[[7]](https://apps.ankiweb.net/)，开启开源 FSRS（Free Spaced Repetition Scheduler）算法[[8]](https://github.com/open-spaced-repetition/fsrs4anki) 动态排程复习间隔。
+这套组合串起两条日常练习线。听口线由 Google NotebookLM[[9]](https://notebooklm.google.com/) 的 Audio Overview 起步，把公开 RFC、版本说明或脱敏技术笔记直接合成为 8 到 15 分钟的双人英文技术讨论音频，填平“通用播客缺术语、技术会议无字幕”的断层；遇重音拿不准的词查 YouGlish[[10]](https://youglish.com/) 听 5 段母语演讲；需单音素纠偏时用 ELSA Speak[[11]](https://elsaspeak.com/) 精修 5 分钟，再进通用 LLM 语音模式（Voice Mode）演练工作对话。
+
+读写收口用 LingQ 或 ReadLang 边读边高亮搭配，用 Grammarly[[12]](https://www.grammarly.com/) 与 DeepL Write 消除冠词错漏与冗余被动语态，每周只挑 10 到 20 个高频词块写进开源软件 Anki[[7]](https://apps.ankiweb.net/)，开启开源 FSRS（Free Spaced Repetition Scheduler）算法[[8]](https://github.com/open-spaced-repetition/fsrs4anki) 动态排程复习间隔。
 
 需要明确边界：AI 是极佳的 0 到 80 分沙盒教练，24 小时待命且零社交压力；但真实跨国沟通里最后 20 分的口音飘移、突然打断与沉默压力必须靠真人补齐，每两周在 italki、Cambly 约 30 分钟实战课，或在 Tandem 与开源社区语音例会中找真人语伴。使用任何公网 AI 与云端写作工具前，严格执行脱敏红线：
 
@@ -164,7 +166,7 @@ Wait for my word list.
 | W5–W6 | 句块反射与 AI 破冰 | 20–25 分钟 | 50 会议功能句块 + 8 次 AI 语音沙盒 | 遇突发追问 3 秒内脱壳接话不冷场 |
 | W7–W8 | 邮件、PR 与模拟评审 | 25–30 分钟 | 10 份英文书面件 + 3 次模拟评审会 | 首屏 30 秒盲测过关，无生硬命令腔 |
 | W9–W10 | 跨文化语用与短评 | 25–30 分钟 | 5 组跨文化演练 + 3 篇 300 词短评 | 识破软拒绝潜台词，独立写技术短评 |
-| W11–W12 | 全链路实战与巡航 | 20–30 分钟 | 3 次全链路高仿 + Day-84 纵向对比 | 听说读写焊成闭环，无缝切入巡航态 |
+| W11–W12 | 全链路实战与巡航 | 20–30 分钟 | 3 次全链路高仿 + Day-84 纵向对比 | 听说读写打通，转入长期巡航 |
 
 ## 轨道 B：6 个月 B1.2 到 B2.2 职场跃迁计划（含 3 个月 B1 前置轨）
 
@@ -468,7 +470,16 @@ Last Tuesday we hit a 400 ms p99 spike on Service-B after a config rollout. Trac
 | 10 分钟开放 Q&A | 接住突发质疑、不冷场超 3 秒 | 面对“租约续期失败如何回滚”，2 秒内先复述问题再分两条作答 | 4.0 | 遇陌生口音果断用 `Just to make sure I caught that...` 复核 |
 | 语速、停顿与填充词 | 135–155 词/分钟，超 2 秒停顿 ≤ 2 次 | 全程均速 142 词/分钟，超 2 秒停顿 1 次，仅 3 处 `um` | 4.5 | 转入巡航，每两周 1 次真人技术对话防退化 |
 
-四组案例覆盖从每日 15 分钟微习惯到每周 10 小时高强度冲刺的不同现实约束，底层铁律完全相通：拿掉情绪内耗，把 AI 当成带护栏的确定性编译器，把进步交给录音、盲听率与真实产出词块这几条客观趋势线验收。
+### 长期进阶轨 C（B2 → C1 文体打磨）：每周一篇散文的手机随身诵读仿写协议
+
+跑完 12 周反内卷轨或 6 个月职场跃迁轨后，绝大多数程序员已经能无障碍参加全英文站会、评审并独立写清 PR 与 RFC。如果还想再往上走半步——让自己的英文读起来从容、有分寸感、带一点耐读的质地，可以切入一条几乎不占额外整块时间的长期慢轨：**每周一篇经典散文随身诵读与仿写**。
+
+这条慢轨借用 *The Oxford Book of Essays*[[13]](https://global.oup.com/academic/product/the-oxford-book-of-essays-9780192803160) 与 *50 Essays: A Portable Anthology*[[14]](https://www.macmillanlearning.com/college/us/product/50-Essays/p/131919446X) 的双轨选材，遵守四条极朴素的执行约束：
+
+1. **只带单篇、不囤厚书**：厚文选拿在手里天然制造愧疚感，最容易落灰。每周日只往手机里放一篇 1000–2000 词的完整短散文（拍照存相册、导进阅读器，或直接打开配套手绘实验室的「单句点读精读馆」），一周之内绝不贪多。
+2. **用走路与踏青的时间出声诵读**：散文的节奏藏在呼吸与停顿里，默看容易滑过去。周一到周三在散步、通勤或独处时轻声读出声，不要求背诵，只求把长短句的气口念顺；配合点读馆的 `1.2×` 跟读停顿，嘴部肌肉会自动记住母语作者的停顿位置。
+3. **周四拆句、周六仿写一段**：挑出本周最让你拍案的 2 个句子（比如先让步再转折的句架、或把抽象概念换成具体物象的类比），周六花 15 分钟仿照同样的骨架，改写一段你本周真实遇到的架构取舍或工程随感。
+4. **给足复利时间，不看单周成绩**：第一个月查词多、念着磕绊再正常不过；坚持到第三个月，句子节奏会先于词典释义落进耳朵；满一年回头数，你已经吃透了五十篇一流英文散文，写作与演讲的语感会彻底跨过“翻译腔”的分水岭。
 
 ## 工程英语落地 Runbook
 
@@ -499,6 +510,8 @@ Last Tuesday we hit a 400 ms p99 spike on Service-B after a config rollout. Trac
 [10] YouGlish — Real-World English Pronunciation in Context (US/UK/AUS) (https://youglish.com/)
 [11] ELSA Speak — AI Phoneme-Level Pronunciation Assessment (https://elsaspeak.com/)
 [12] Grammarly — Writing Clarity & Tone Assistant (https://www.grammarly.com/)
+[13] Oxford University Press — The Oxford Book of Essays (Edited by John Gross) (https://global.oup.com/academic/product/the-oxford-book-of-essays-9780192803160)
+[14] Macmillan Learning — 50 Essays: A Portable Anthology (Edited by Samuel Cohen) (https://www.macmillanlearning.com/college/us/product/50-Essays/p/131919446X)
 
 ---
 

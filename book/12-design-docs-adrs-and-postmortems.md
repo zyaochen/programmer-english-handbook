@@ -33,7 +33,7 @@ Erin Meyer 在《文化地图》中指出，英语技术圈普遍偏好低语境
 
 ### 第 4–5 段：Risks、Rollout & Rollback 与 Open Questions
 
-高风险方案常卡死在上线切流与回滚。第四节必须写透失败模式与降级行为（`fail open / fail closed`）、灰度节奏（shadow → 1% → 25% → 100%）及熔断指标，以及无需发版的一键回滚开关（`Flipping flag X reverts traffic within 30 seconds.`）。第五节集中列出 2 到 3 个待拍板问题，写明责任评审团队与截止日期。
+高风险方案常卡死在上线切流与回滚。风险与灰度部分必须写透失败模式与降级行为（`fail open / fail closed`）、灰度节奏（shadow → 1% → 25% → 100%）及熔断指标，以及无需发版的一键回滚开关（`Flipping flag X reverts traffic within 30 seconds.`）。开放问题部分集中列出 2 到 3 个待拍板问题，写明责任评审团队与截止日期。
 
 下面是一份精简可复用的英文 RFC 实战片段：
 
@@ -418,7 +418,7 @@ bridge via `outbox_events`; routine emails/webhooks publish directly.
 | 宣告前提失效 | Postgres got too slow. | Load grew 5x to 1,900 jobs/sec, crossing all three ADR-0018 boundaries. |
 | 坦承新方案代价 | JetStream solves everything. | Adds stateful ops (~USD 1,800/month) and `job_id` idempotency. |
 | 量化过渡窗口 | Switch over next week. | 4-week dual-consumer migration plus DLQ triage CLI. |
-| 闭环旧件状态 | 删除 `ADR-0018.md` | 保留原件，头部改为 `Status: Superseded by ADR-0029 (2026-07-18)` |
+| 标记旧件状态 | 删除 `ADR-0018.md` | 保留原件，头部改为 `Status: Superseded by ADR-0029 (2026-07-18)` |
 
 ### Case 4：把 800 词中文运维故障聊天记录提炼为 220 词英文高管简报
 
@@ -488,7 +488,47 @@ NA and EU clusters. On-call isolated the regression at 06:19 UTC and rolled back
 | 问停不停广告、客户经理要说明 | 转为决策输入 | 首行 `[MITIGATED]` 与 `fully recovered`，附交付时刻 | 15 秒即可拍板投放与外发节奏 |
 | 明天发复盘与配置校验 | 硬化为承诺 | `By 2026-08-16 (@edge-sre): enforce CI bounds checks` | 避免沦为流水通报，直接建立管理层信任 |
 
-四个案例串起了工程师英文长文的完整闭环：复盘把追责翻译为护栏，RFC 用边界与数据接住质疑，配对 ADR 借预设红线体面演进，高管简报则果断砍掉噪音、只留决策信号。
+### Case 5：从“语法没错”到“耐读有说服力”——把散文家的节制搬进架构长文
+
+许多英文 RFC 并非语法有错，而是读完三段就让人眼皮打架。毛病往往出在同一种官僚腔：满纸抽象名词、躲在被动语态后面不写主语、用三倍长度的套话包装一个简单的架构取舍。William Strunk 与 E.B. White 在 *The Elements of Style*[[11]](https://en.wikipedia.org/wiki/The_Elements_of_Style) 里写下的几条百年铁律——“删掉多余的词（Omit needless words）”“用具体而非笼统的语言”“让主动动词干活”——以及 George Orwell 在 *Politics and the English Language*[[12]](https://en.wikipedia.org/wiki/Politics_and_the_English_Language) 中对空洞大词的解剖，放到今天的英文设计文档里依然刀刀见血。
+
+【示意】下面对比同一段“为何放弃自研分布式调度器、改用成熟队列”的 RFC 立论段落。左版语法全对但雾气重重，右版吸收了现代散文“先坦诚承认反方最强论点、再用具体动词收口”的写法：
+
+**官僚腔原稿（91 词，读完仍抓不住真正原因）**：
+
+```text
+In consideration of the ongoing operational complexities and substantial
+maintenance overhead that have been increasingly observed in connection
+with our custom-built distributed task scheduler, an architectural
+evaluation was conducted by the platform group. It is the determination
+of the team that the continued investment of engineering resources into
+maintaining bespoke scheduling infrastructure is no longer justifiable
+from a strategic perspective, and therefore a migration toward an
+established open-source message queue is hereby proposed for adoption
+in the upcoming quarter in order to achieve enhanced reliability.
+```
+
+**散文节制改写版（63 词，减少 31% 字数，信息密度翻倍）**：
+
+```text
+Our custom scheduler gave us sub-millisecond dispatch, which mattered
+when we ran ten services. Today we run ninety, and keeping that bespoke
+engine alive eats two engineers every sprint—mostly chasing edge cases
+that mature queues solved years ago. We propose retiring it in Q3 and
+moving to NATS JetStream, trading 2 ms of dispatch latency for boring,
+predictable operations.
+```
+
+逐条拆解右版为何在跨国评审会上更容易一轮过关：
+
+| 修辞手法 | 官僚腔败笔 | 散文节制改写 | 工程评审效果 |
+|---|---|---|---|
+| 先认领反方长处 | 直接否定旧系统，刺痛原作者 | `gave us sub-millisecond dispatch, which mattered when...` | 类似《50 Essays》常见的让步立论，先肯定历史合理性，彻底解除原作者戒心 |
+| 具象名词换抽象空词 | `substantial maintenance overhead` | `eats two engineers every sprint` | 把模糊形容词换成所有人都能瞬间心算的人力成本 |
+| 主动短动词替代被动 | `an evaluation was conducted by...` | `gave / run / eats / propose / trading` | 全段零被动语态，读起来像真人面对面交底 |
+| 克制收尾与量化权衡 | `achieve enhanced reliability` | `trading 2 ms ... for boring, predictable operations` | 坦白付出 2 ms 代价，用 `boring` 这种轻微幽默传递成熟工程师的笃定 |
+
+写完一份重要英文 RFC 或团队备忘录后，不要立刻点分享。把前两段轻声念一遍：凡是念到一半需要换气的长句，劈成两半；凡是找不到具体行动者的被动句，补回主语。这几分钟的朗读自检，比背两百个高级连接词更能让文字立住。
 
 ## 工程英语落地 Runbook
 
@@ -515,6 +555,8 @@ NA and EU clusters. On-call isolated the regression at 06:19 UTC and rolled back
 [8] Google Engineering Practices — How to Do a Code Review & Respectful Comments (https://google.github.io/eng-practices/review/reviewer/comments.html)
 [9] Erin Meyer — The Culture Map (Cross-Cultural Communication Scales) (https://erinmeyer.com/books/the-culture-map/)
 [10] Grammarly — Writing Clarity & Tone Assistant (https://www.grammarly.com/)
+[11] Wikipedia — The Elements of Style (William Strunk Jr. & E. B. White) (https://en.wikipedia.org/wiki/The_Elements_of_Style)
+[12] Wikipedia — Politics and the English Language (George Orwell) (https://en.wikipedia.org/wiki/Politics_and_the_English_Language)
 
 ---
 

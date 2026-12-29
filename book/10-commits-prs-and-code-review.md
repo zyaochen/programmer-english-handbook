@@ -67,7 +67,9 @@ Fixes #418
 
 ### 为什么 `You forgot` 与 `Why didn't you` 会把敌意放大三倍
 
-面对面结对时，微笑与语调能缓冲直白意见；切到跨时区纯文本后，副语言信道归零，接收方常按最严厉的口吻补全语气。中文口语直译成的 `You forgot to handle nil here.` 或 `Why didn't you use a map?`，在英语语境里像审讯——前者把作者推上被告席，后者暗含“这么简单你居然没想到”。Erin Meyer 在《The Culture Map》中对负向反馈直接度的拆解[[8]](https://erinmeyer.com/books/the-culture-map/)与 Edward T. Hall 的高低语境模型[[9]](https://en.wikipedia.org/wiki/High-context_and_low-context_cultures)均说明：跨文化协作中，既不能缺缓和词而显冒犯，也不能太含蓄而模糊边界。
+面对面结对时，微笑与语调能缓冲直白意见；切到跨时区纯文本后，副语言信道归零，接收方常按最严厉的口吻补全语气。中文口语直译成的 `You forgot to handle nil here.` 或 `Why didn't you use a map?`，在英语语境里像审讯——前者把作者推上被告席，后者暗含“这么简单你居然没想到”。
+
+Erin Meyer 在《The Culture Map》中对负向反馈直接度的拆解[[8]](https://erinmeyer.com/books/the-culture-map/)与 Edward T. Hall 的高低语境模型[[9]](https://en.wikipedia.org/wiki/High-context_and_low-context_cultures)均说明：跨文化协作中，既不能缺缓和词而显冒犯，也不能太含蓄而模糊边界。
 
 Google Engineering Practices 定下了行业底线：始终评论代码，绝不针对开发者个人（Comment on the code, not the developer）[[3]](https://google.github.io/eng-practices/review/reviewer/comments.html)。仿照 IETF RFC 2119 用 `MUST`、`SHOULD`、`MAY` 区分规范等级的思路[[10]](https://datatracker.ietf.org/doc/html/rfc2119)，在评论前显式加严重度前缀即可彻底消除“必不必须改”的猜测。
 
@@ -166,7 +168,7 @@ nil guard and regression test if the expected behavior above looks right.
 
 ### 作者回复评审意见的六组地道短句
 
-收到评审评论后，无需频频说 `Sorry`，直接、清晰、逐条闭环最受团队欢迎：
+收到评审评论后，无需频频说 `Sorry`，直接、清晰、逐条回应最受团队欢迎：
 
 - **采纳修改**：`Done in a1b2c3d.` / `Good catch — fixed in a1b2c3d and added a regression test.`
 - **澄清上下文**：`Good question. We kept the fallback because v1 clients still omit this field during rolling upgrades; added an inline comment to document it.`
@@ -303,7 +305,7 @@ clear. Clean lock split and solid `-race` coverage.
 | 严重度边界 | P0 缺陷与命名混在一起催改 | 标明 `Blocking:` / `Suggestion:` / `Nit:` | 显式划分必改与自选，零猜测 |
 | 情绪放大词 | `Obviously wrong` / `Seriously?` | 全部删净，改用因果推演 | 消除隐含贬损，防文本放大敌意 |
 | 陌生分支 | 断言 `makes no sense` 促删 | `Question: could you clarify...` | 先问后判，避免误杀兼容逻辑 |
-| 作者回应 | 甩锅旧代码并反刺没看文档 | `Good catches` + SHA + 补注释 | 用事实与提交闭环，不情绪互怼 |
+| 作者回应 | 甩锅旧代码并反刺没看文档 | `Good catches` + SHA + 补注释 | 用事实与提交收口，不情绪互怼 |
 | 合入收口 | 拒签并升级 Tech Lead 仲裁 | 肯定锁拆分与测试后直接 `LGTM` | 具体正向认可沉淀长期信任 |
 
 ---
@@ -553,7 +555,7 @@ Closes #608
 - [ ] **主语去人化改写 10 条旧评论（15 分钟）**：翻出近期 10 条英文评论，将 `You`、`Why didn't you`、`Just`、`Obviously` 全部改为代码行为主语与开放问句。
 - [ ] **给本周 PR 描述执行瘦身审计（10 分钟）**：删掉 `make an improvement to`、`in order to`、`due to the fact that` 等僵尸短语，拆分超 25 词长句，用量化数字替换主观形容词。
 - [ ] **连续 5 次评审每次留一条具体肯定（持续）**：找出设计清晰或边界测试扎实的细节，留一句具体正向评价（如 `Clean separation between parsing and validation`）。
-- [ ] **收齐作者回复评审的六组短句（5 分钟）**：把 `Done in <sha>`、`Good catch — ...`、`Fair point, though ...`、`Split into a follow-up PR` 收入词块库，做到逐条闭环。
+- [ ] **收齐作者回复评审的六组短句（5 分钟）**：把 `Done in <sha>`、`Good catch — ...`、`Fair point, though ...`、`Split into a follow-up PR` 收入词块库，做到逐条收口。
 - [ ] **立下“三轮未收敛切 10 分钟短会”熔断线（立即生效）**：同一线程来回达 3 轮仍分歧时立刻约短语音对齐，会后把决策摘要回写 PR 留档。
 
 ## 参考文献

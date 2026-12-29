@@ -13,7 +13,9 @@
 
 很多工程师读 RFC、技术文档与源码注释几乎无障碍，一进英文架构评审会却立刻卡顿。把会议录音转写出来一看，超过九成都是基础词。这种“眼睛全懂、耳朵全懵”的割裂感，源自汉语与英语底层节奏的差异。
 
-语音学用“等时性”（Isochrony）描述语言的节拍方式[[2]](https://en.wikipedia.org/wiki/Isochrony)。汉语普通话、日语与法语偏向音节计时（Syllable-timed）：一字一拍，每个音节时长均等、元音饱满，听者按等宽窗口就能切出每个字。英语则偏向重音计时（Stress-timed）[[2]](https://en.wikipedia.org/wiki/Isochrony)：时间轴上保持等距的是重读音节，相邻重读音节之间无论夹着一个还是四个非重读音节，都会被塞进相近的时间槽。若把重音间隔记为 $`T_s`$，中间夹杂的非重读音节数为 $`n`$，单个非重读音节均摊时长近似为 $`t_u \approx (T_s - t_{\text{stress}}) / n`$。当 $`n`$ 增大，舌头来不及移向 `/æ/`、`/iː/` 等边缘元音，只能就近停在口腔中央放松发声——这就是英语频率最高的中央元音 Schwa（`/ə/`）。
+语音学用“等时性”（Isochrony）描述语言的节拍方式[[2]](https://en.wikipedia.org/wiki/Isochrony)。汉语普通话、日语与法语偏向音节计时（Syllable-timed）：一字一拍，每个音节时长均等、元音饱满，听者按等宽窗口就能切出每个字。英语则偏向重音计时（Stress-timed）[[2]](https://en.wikipedia.org/wiki/Isochrony)：时间轴上保持等距的是重读音节，相邻重读音节之间无论夹着一个还是四个非重读音节，都会被塞进相近的时间槽。
+
+若把重音间隔记为 $`T_s`$，中间夹杂的非重读音节数为 $`n`$，单个非重读音节均摊时长近似为 $`t_u \approx (T_s - t_{\text{stress}}) / n`$。当 $`n`$ 增大，舌头来不及移向 `/æ/`、`/iː/` 等边缘元音，只能就近停在口腔中央放松发声——这就是英语频率最高的中央元音 Schwa（`/ə/`）。
 
 在真实技术对话里，实词（名词、实义动词、形容词、副词、否定词）占据重读槽位，音量高、元音拉长；虚词（介词、冠词、助动词、代词、连词）被压成极短的 `/ə/` 带过。看代码评审里随口会说的一句：
 
@@ -126,11 +128,11 @@
 2. 在 YouGlish 切到目标口音标签，每词开字幕连听 8–10 条真实例句；适配印式或欧陆口音时，找对应地区工程师的 10 分钟技术大会演讲做同样精听。
 3. 记下刚让你愣住的 3 条固定音变规则。一旦规则进入工作记忆，随后两三次真实会议的听懂率便会明显跃升。
 
-## 4. 两周语音校准实战闭环：基线、诊断、模仿与验收
+## 4. 两周语音校准实战：基线、诊断、模仿与验收
 
 成年人练发音最常见的两种失败路径，一是试图从 44 个音标从头背起、两周毫无体感后弃坑，二是长期陷入语言石化（Fossilization）却浑然不觉[[10]](https://en.wikipedia.org/wiki/Interlanguage)——当一套带固定偏差的中介语勉强够用时，大脑便停止自动纠偏。打破石化需要“客观音素反馈 + 窄范围定向纠偏”，同时遵循 Krashen 的低情感过滤原则，把开口试错留在零社交压力的私密环境里完成[[9]](https://www.sdkrashen.com/content/books/principles_and_practice.pdf)。
 
-这套两周校准闭环每天只需 10–15 分钟，两周跑完一轮即可听见明确改善。
+这套两周校准流程每天只需 10–15 分钟，两周跑完一轮即可听见明确改善。
 
 ![两周语音校准闭环：用基准录音、音素测评与真实语例定向纠偏](assets/04-phonetics-and-connected-speech/fig-04.svg)
 
@@ -337,7 +339,7 @@ Turn 9 [A]: "Exactly. Pause the batch worker first, then we will revert the migr
   听感与锚点: ʋe ʋill re-ʋer-ṭ 连续三个 /ʋ/ 紧密相连；句尾 only↗ 强调硬约束“必须走 online DDL”。
 Turn 10 [B]: "Clear. Pausing the batch worker now, and I will post the rollback steps
              and DDL script in the incident channel for your sign-off."
-  协作动作: 多口音排障收尾必落书面频道，用文字完成最终零误差闭环。
+  协作动作: 多口音排障收尾必落书面频道，用文字留下零误差确认。
 ```
 
 这 10 轮实现“开窍”的关键，是把陌生听感折叠进 4 条固定反向映射：
@@ -400,7 +402,7 @@ Arch F: "Oh, a deterministic scheduler architecture. Crystal clear, please conti
 
 ### Case 4：第 1 天 vs 第 14 天 90 秒基准录音的完整对比复盘实录
 
-【示意】下面用一位 6 年经验后端工程师的两周实操记录，验证第 4 节闭环的真实产出。基准脚本为一份 130 词标准工程师技术自述稿（留足意群气口约 80–90 秒，适用于跨组同步或技术面试开场）：
+【示意】下面用一位 6 年经验后端工程师的两周实操记录，看这套两周校准流程的实际产出。基准脚本为一份 130 词标准工程师技术自述稿（留足意群气口约 80–90 秒，适用于跨组同步或技术面试开场）：
 
 ```text
 Hi, I am a backend engineer working on distributed storage and payment workflows.

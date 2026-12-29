@@ -6,7 +6,7 @@
 
 - **同步语音会议是接口调度，而非即兴散文演讲**：把 30 分钟跨国会议拆成开场定调、讨论切入、澄清异议、收口落责四个标准接口，每个接口固化 2 到 3 条词块反射，就能在高压语音流里稳健接招。
 - **听不清时大方降级确认，比假装听懂更显专业**：微笑点头硬扛是跨国协作里最贵的隐性 Bug；用定点重述、聊天框文字兜底和复述确认（Paraphrase Check）三道护栏，可以把需求偏差当场归零。
-- **故障桥接会执行航空管制语法**：线上高压语音会禁用客套寒暄与模糊代词，强制采用“人名/角色 + 动词 + 量化数字 + 截止时间 + 复读确认（Read-back）”闭环，确保关键操作零歧义。
+- **故障桥接会执行航空管制语法**：线上高压语音会禁用客套寒暄与模糊代词，强制采用“人名/角色 + 动词 + 量化数字 + 截止时间 + 复读确认（Read-back）”机制，确保关键操作零歧义。
 - **发言权靠会前卡位和会末收口赢得**：会前在议程文档认领槽位、会中举手配合聊天框短预告排队、会末 20 秒主动复述结论并发 5 行书面 Recap，能以最低心理负荷建立稳定的技术可见度。
 
 ## 跨时区技术会议四段标准节拍与 15 条高频功能表达
@@ -116,7 +116,7 @@ Lin:  Great. Let's align on that hybrid split and revisit p99 metrics Friday.
 - **网络或语速打断**：`Sorry, you broke up for a second — could you repeat that?`
 - **复述校验理解**：`Just to make sure I caught that: you mean X, right?`
 - **切文字信道兜底**：`Could you drop that term in the chat?`
-- **闭环致谢**：`Got it, thanks for clarifying!`
+- **确认致谢**：`Got it, thanks for clarifying!`
 
 模拟救场片段：
 
@@ -168,9 +168,9 @@ Lin:  Got it, thanks for clarifying!
 - **核对交付**：`So to confirm my action item: I'll add the circuit breaker by Wednesday, correct?`
 - **核对否定词**：`Let me double-check: we do NOT need to backfill historical rows before launch, right?`（弱读环境下 `can/can't`、`do/don't` 易混，高危动作务必重读 `NOT`。）
 
-## 高压故障桥接会指令流：航空管制式闭环复读
+## 高压故障桥接会指令流：航空管制式复读确认
 
-生产环境错误率飙升、多地值班工程师涌入语音桥（Incident Bridge）时，平时评审里委婉的客套话会变成高危杂音。Google SRE 将重大事故响应拆为明确角色（Incident Commander、Operations Lead、Comms Lead），要求桥内语音保持高信噪比、单一指挥链与可验证广播[[9]](https://sre.google/sre-book/postmortem-culture/)。借鉴航空管制通话，危机时刻语法越简单越好，死守一条闭环公式：
+生产环境错误率飙升、多地值班工程师涌入语音桥（Incident Bridge）时，平时评审里委婉的客套话会变成高危杂音。Google SRE 将重大事故响应拆为明确角色（Incident Commander、Operations Lead、Comms Lead），要求桥内语音保持高信噪比、单一指挥链与可验证广播[[9]](https://sre.google/sre-book/postmortem-culture/)。借鉴航空管制通话，危机时刻语法越简单越好，死守一条收口公式：
 
 `人名/角色 + 动作动词 + 量化指标/对象 + ETA + Read-back 复读`
 
@@ -178,9 +178,9 @@ Lin:  Got it, thanks for clarifying!
 
 ### 清除四类高危模糊杂音
 
-压力升高时容易退化回模糊代词（`it`、`someone`、`looks okay`），按表替换为闭环指令：
+压力升高时容易退化回模糊代词（`it`、`someone`、`looks okay`），按表替换为明确指令：
 
-| 模糊杂音（易致误操作） | 闭环播报（人名 + 对象 + 指标 + 时间） |
+| 模糊杂音（易致误操作） | 明确播报（人名 + 对象 + 指标 + 时间） |
 | --- | --- |
 | `Someone should check the DB.` | `Mei, check primary DB CPU and lock waits and report back in 2 minutes.` |
 | `Maybe rollback?` | `IC decision: Lin, initiate rollback of checkout-api to v2.14.3 in US-East now.` |
@@ -221,7 +221,7 @@ IC (Alex): Verified on my dashboard. Sam, post "mitigated". We'll monitor 15 min
 
 哪怕平日口语只有 B1 水平，只要把这 8 组短语练成条件反射，你在凌晨三点的跨国故障桥接会里照样能稳住全场。
 
-## 跨国会议插不上话的破局策略：三步找回技术发言权
+## 跨国会议插不上话怎么办：三步找回技术发言权
 
 很多工程师在全英文会议里明明听懂了方案漏洞，却整场找不到插话空隙。除了脑内翻译带来的延迟，另一半原因藏在跨文化话轮转换（Turn-taking）规则里。Erin Meyer 指出，东亚会议习惯等上一位发言人彻底停顿 1 到 2 秒再接话；而北美和西欧技术讨论的切换间隙常短至 200 毫秒，甚至在句尾最后两个音节就轻微重叠切入[[6]](https://erinmeyer.com/books/the-culture-map/)。等你把整段中文翻成完美英文再等全场静音，议题早就翻页了。
 
@@ -325,7 +325,7 @@ Did I capture that accurately?
 | T12 Recap | `Before we wrap up, let me recap: 1... 2... 3...` | 三点编号固化方案、负责人与截止日 | `Before we wrap up: 1. [Decision]. 2. [Owner] does [Task] by [Date].` |
 | T14 Sign-off | `Any remaining blockers...? Silence means green.` | 给沉默者最后举手口，防止散会后私聊翻案 | `Any blockers, or good to proceed? Recap in [Channel] in 10 min.` |
 
-### Case 2：线上 P1 支付超时故障桥接会 12 轮实战通话——航空管制式 Read-back 闭环对照
+### Case 2：线上 P1 支付超时故障桥接会 12 轮实战通话——航空管制式 Read-back 复读对照
 
 场景设定：UTC 02:14，在线支付链路在 Region B 触发 P1 告警，`payment-gateway` 的 HTTP 504 超时率升至 11.4%，三地值班工程师涌入语音桥。
 
@@ -346,7 +346,7 @@ Did I capture that accurately?
 - **未冻结变更导致冲突**：重启冷启动叠加私自把超时改到 10 秒，线程池被慢请求占满，504 率翻倍至 28%。
 - **无量化校验与复读**：`looks slightly better` 缺少区域与基线数据，全桥无法判断是否止血。
 
-再看同一事故在航空管制语法下的 12 轮高分桥接通话（含 IC 角色声明、Blast Radius 播报、冻结变更、Drain Region B 与 2 分钟 Read-back 闭环）：
+再看同一事故在航空管制语法下的 12 轮高分桥接通话（含 IC 角色声明、Blast Radius 播报、冻结变更、Drain Region B 与 2 分钟 Read-back 复核）：
 
 ```text
 [02:14 T1 IC + Blast Radius] Alex: Quick status check at 02:14 UTC. Taking Incident Commander. Blast radius: 11.4% HTTP 504 on payment-gateway in Region B since 02:12 UTC; Region A is healthy at 0.03%.
@@ -365,7 +365,7 @@ Did I capture that accurately?
 
 用 6 行解剖表对照两种通话的防错机制：
 
-| 指令环节 | 混乱语音败笔 | 航空管制闭环句块 | 防错工程机理 |
+| 指令环节 | 混乱语音败笔 | 航空管制复读句块 | 防错工程机理 |
 | --- | --- | --- | --- |
 | 角色与影响面 | `Something looks red` | `Taking IC. Blast radius: 11.4% 504 in Region B; Region A 0.03%.` | 15 秒内锁定指挥权、错误码、故障区与健康区 |
 | 职责绑定 | `Someone should...` | `Priya, own comms... Lin, Ops Lead...` | 动作绑定唯一人名，消灭重复重启与旁观者效应 |
@@ -400,7 +400,7 @@ Did I capture that accurately?
 | T6 复述加重读否定 | 弱读吞掉 `no/not`，隐含前提未明说 | `...with NO 25% soak, and we do NOT roll back on latency...` | 逼出误判：以为跑过 25%、以为超时报 5xx |
 | T8 协议事实纠偏 | 空泛提风险难以说服修改发布窗口 | `...degrades timeouts into HTTP 200 fallbacks, so 5xx gate won't fire.` | 用真实返回码证明原回滚门禁会失明 |
 | T9 修订共识 | 新方案易漏观察时长或双指标门槛 | `Step up to 25% for 24h; auto-rollback on p99 > 600 ms or fallback 1%.` | 补回 25% 缓冲与延迟、降级率双止损 |
-| T10 落单闭环 | 不改工单会导致下个班次按旧参数执行 | `Confirmed... I'll update the release ticket right after this call.` | 纠偏结论写入唯一事实源，防止回退 |
+| T10 落单同步 | 不改工单会导致下个班次按旧参数执行 | `Confirmed... I'll update the release ticket right after this call.` | 纠偏结论写入唯一事实源，防止回退 |
 
 ### Case 4：60 秒拖沓流水式英文站会压缩为 20 秒三句模板（4 组研发岗对照）
 
