@@ -7,11 +7,11 @@
 - **英文 Coding 面试考的是“合作排障过程”，沉默黑盒最容易丢分**：按澄清边界（3 分钟）、暴力到优化（5 分钟）、边写边述（15 分钟）、手跑用例（5 分钟）推进；思考超 15 秒必须出声打招呼，实时暴露不变量与边界判断。
 - **45 分钟系统设计白板是自顶向下的双向讨论**：前 8 分钟锁范围与数量级，第 8–20 分钟画通端到端 API 与数据流，随后把深挖选择权交给面试官，用双方案权衡与故障降级收官稳控话语权。
 - **Behavioral 行为面试靠 90 秒配比与个人主语拿分**：严格把 70% 篇幅交给个人动作（Action 45 秒）与量化收益（Result 20 秒），描述个人贡献时果断把全程 `We` 换成 `I designed / I drove / I pushed back`。
-- **技术 Demo 与 Q&A 守住结论前置与诚实边界**：演示按钩子、核心机制、边点边讲与行动召唤展开并备好降级录屏；被问住时优先现场推演或坦诚声明未知并给核验路径，绝不胡编数据或防御顶嘴。
+- **技术 Demo 与 Q&A 守住结论前置与诚实边界**：演示按钩子、核心机制、边点边讲与行动召唤展开并备好降级录屏；被问住时优先现场推演或坦诚声明未知并给核验路径，不编造数据，也不防御性顶嘴。
 
 ## 英文 Coding 面试“边写边想（Think Aloud）”四段节拍
 
-许多算法功底扎实的程序员，在英文 Coding 面试中容易栽在“沉默两分钟黑盒写代码”上：读完题低头死磕，写完只扔出一句 `I think it's done.`。二语习得研究中的互动假说（Interaction Hypothesis）指出，真实口语产出依赖双方意义协商与实时反馈[[2]](https://en.wikipedia.org/wiki/Interaction_hypothesis)。面试官同样在验证你能否作为未来同事同步思路、接住提示并协作排障；一旦陷入长时间沉默，面试官既无法判断你是在优化复杂度还是彻底卡住，也无从在跑偏前递出微小提示。
+许多算法功底扎实的程序员，在英文 Coding 面试中容易栽在“沉默两分钟黑盒写代码”上：读完题低头闷写，写完只扔出一句 `I think it's done.`。二语习得研究中的互动假说（Interaction Hypothesis）指出，真实口语产出依赖双方意义协商与实时反馈[[2]](https://en.wikipedia.org/wiki/Interaction_hypothesis)。面试官同样在验证你能否作为未来同事同步思路、接住提示并协作排障；一旦陷入长时间沉默，面试官既无法判断你是在优化复杂度还是彻底卡住，也无从在跑偏前递出微小提示。
 
 把一轮约 28 分钟的算法编码拆为四个固定节拍，就能让每个阶段都有清晰的英文输出锚点。
 
@@ -21,11 +21,11 @@
 
 - **澄清边界（前 3 分钟）**：动键盘前先问清规模、空值、重复项、有序性与原地修改约束，再口头复述最小样例对齐理解。常用短句：`Before jumping into code, could I clarify a few constraints? Can the input contain duplicates or empty intervals, and is it already sorted?` / `Is it okay to mutate in place, or should we return a new list?`
 - **暴力到优化对齐（5 分钟）**：先报暴力基线复杂度（如 $`O(n^2)`$ 读作 `O of n squared`），指出重复计算点，再给出优化方案（$`O(n \log n)`$ 或 $`O(n)`$）与空间代价，最后显式确认再开写：`A brute-force approach takes O(n squared) time. Sorting first lets us merge in one linear pass at O(n log n) time and O(n) space. Does this look good before I start coding?`
-- **边敲代码边述不变量（15 分钟）**：切忌逐字念语法符号，应口述循环不变量（invariant）、分支意图与辅助边界。大脑心算指针容易卡顿，给自己立下“15 秒规则”：任何停顿即将超过 15 秒，立刻打招呼抢占缓冲带，避免尴尬死寂：
+- **边敲代码边述不变量（15 分钟）**：不必逐字念语法符号，口述循环不变量就好（invariant）、分支意图与辅助边界。大脑心算指针容易卡顿，给自己立下“15 秒规则”：任何停顿即将超过 15 秒，立刻打招呼抢占缓冲带，避免尴尬死寂：
   - `Give me a quick moment to trace the pointer invariant.`
   - `Let me pause for ten seconds to double-check the off-by-one boundary here.`
   - `I'm thinking through whether a dummy head node keeps the edge cases cleaner.`
-- **手跑边界用例（5 分钟）**：写完切忌坐等评判，主动挑常规样例、空输入与临界相等用例逐行 dry-run 念出变量值。若自己揪出 `<` 漏写 `=` 等越界缺陷，大方指出并现场修复：`Good catch — strict less-than misses touching intervals like [1,4] and [4,5]. I'll switch this to less-than-or-equal.` 主动发现并修正 Bug 往往比被动挨指正得分高出一截。
+- **手跑边界用例（5 分钟）**：写完不必干等反馈，自己先挑常规样例、空输入与临界相等用例逐行 dry-run 念出变量值。若自己揪出 `<` 漏写 `=` 等越界缺陷，大方指出并现场修复：`Good catch — strict less-than misses touching intervals like [1,4] and [4,5]. I'll switch this to less-than-or-equal.` 主动发现并修正 Bug 往往比被动挨指正得分高出一截。
 
 ### 完整模拟英文口述脚本（区间合并示例）
 
@@ -120,7 +120,7 @@ Time is O(n log n), auxiliary space is O(n). Anything you'd like me to refine?"
 2. **技术分歧与用数据说服**：与资深同事或合作团队路线冲突，重点讲清如何用基准测试或共同指标化解争执。
 3. **延期救火与范围取舍**：上游变更或人力告急，重点讲清如何识别关键路径、主动透明暴露风险并分期交付。
 4. **跨团队推动与模糊落地**：需求灰色或依赖多团队，重点讲清起草 RFC、对齐接口契约并拉齐同步节奏。
-5. **深刻失误与系统复盘**：选取真实工程失误（非诚信红线），不甩锅他人，重点讲清第一时间止血与制度化防复发。
+5. **深刻失误与系统复盘**：选取真实工程失误（非原则性违规），不甩锅他人，重点讲清第一时间止血与制度化防复发。
 
 ### 90 秒高分英文 STAR 完整范例
 
@@ -160,10 +160,10 @@ far faster than debating opinions."
 
 ### 四段演示脚本与备录视频降级协议
 
-- **开场抛钩子（30 秒）**：切忌一上来念目录或讲部门背景，用“痛点成本 + 一句话成果”直接抓注意力：`Every week, on-call engineers spend four hours correlating logs across three tools. Here is how we cut it to under five minutes.`
+- **开场抛钩子（30 秒）**：不用一上来念目录或铺陈部门背景，用“痛点成本 + 一句话成果”直接抓注意力：`Every week, on-call engineers spend four hours correlating logs across three tools. Here is how we cut it to under five minutes.`
 - **核心机制（60 秒）**：只放一张简洁架构图，只讲最关键的一层抽象切换与核心取舍：`Under the hood, we replaced synchronous polling with an event-driven pipeline, trading five seconds of freshness to absorb 90% of traffic bursts.`
-- **现场演示（120 秒）**：坚持“预告 → 触发 → 指认变化”三拍边点边讲，切忌低头默默敲命令：`Watch the latency panel on the right as I inject a 30% packet drop right here. Notice the circuit breaker trips in two seconds while checkout errors stay flat.` 上场前 1 小时务必录好 2 分钟纯操作备录视频并提前就绪；一旦现场网络卡死超 15 秒，立刻大方切换：`Live demos love surprises — to respect everyone's time, let me switch to the backup recording from thirty minutes ago.`
-- **收益与行动召唤（60 秒）**：绝不以草率的 `That's all, thank you` 冷场收尾，必须亮出灰度/生产实测收益，并给出明确下一步（CTA）：`In staging and our 10% canary, triage time dropped 3x. If your team wants to try the sandbox, the setup link is in the chat — happy to take any questions or feedback.`
+- **现场演示（120 秒）**：坚持“预告 → 触发 → 指认变化”三拍边点边讲，尽量别低头默默敲命令：`Watch the latency panel on the right as I inject a 30% packet drop right here. Notice the circuit breaker trips in two seconds while checkout errors stay flat.` 上场前 1 小时提前录一段 2 分钟纯操作备录视频并提前就绪；一旦现场网络卡死超 15 秒，立刻大方切换：`Live demos love surprises — to respect everyone's time, let me switch to the backup recording from thirty minutes ago.`
+- **收益与行动召唤（60 秒）**：尽量别以草率的 `That's all, thank you` 冷场收尾，必须亮出灰度/生产实测收益，并给出明确下一步（CTA）：`In staging and our 10% canary, triage time dropped 3x. If your team wants to try the sandbox, the setup link is in the chat — happy to take any questions or feedback.`
 
 ### 5 分钟录像回看除草术
 
@@ -184,7 +184,7 @@ far faster than debating opinions."
 - **路径一：确有答案——Answer-First，1 句结论 + 2 条证据**。先给清晰立场再展开支撑，防止铺垫一分钟磨掉评委耐心：`Short answer: yes, we chose async queues for two reasons. First, polling burned 80% of our API quota. Second, queues cut lag from thirty seconds to under two. Happy to unpack the retry policy if useful.`
 - **路径二：暂无现成数但可推导——亮出假设，透明现场推演**。遇到未压测过的极端扩展题，不要瞎猜数字，把第一性原理推演大声讲出来：`I haven't benchmarked that exact setup directly, but from first principles I'd expect cross-region RTT to dominate write latency. With a 40 ms RTT and quorum commits, we'd hit an ~80 ms floor before queuing. Does that match the payload scale you had in mind?`
 - **路径三：纯粹未知盲区——坦诚声明未知 + 给出会后核验路径**。不连声卑微道歉，干脆承认盲区并讲明验证手段与回复时间：`Great question — I don't know the exact eBPF overhead on that kernel version offhand. I'd run a quick microbenchmark against iptables and follow up in the thread by tomorrow afternoon.`
-- **绝对红线：绝不胡编数据，绝不防御顶嘴**。资深评委顺着瞎编的参数追问一层立刻露馅，诚信与协作评价直接归零；遇到尖锐质疑也切忌反呛 `You misunderstood my slide`，应改写成协作式接球：`Thanks for flagging that — I probably didn't make the fallback boundary clear enough. Let me zoom in on how partial failures behave here.`
+- **底线原则：不编造数据，也不防御性顶嘴**。资深评委顺着瞎编的参数追问一层立刻露馅，诚信与协作评价直接归零；遇到尖锐质疑也没必要反呛 `You misunderstood my slide`，应改写成协作式接球：`Thanks for flagging that — I probably didn't make the fallback boundary clear enough. Let me zoom in on how partial failures behave here.`
 
 ## 深度工程实战 Case Study
 
@@ -479,9 +479,9 @@ Speaker:  "Honestly, I don't know offhand — our canary only verified glibc on
 
 ## 工程英语落地 Runbook
 
-按顺序执行以下 8 项练习，在两周内将英文面试与技术演示转化为稳定的条件反射：
+准备面试或技术演示前，可以按下面这几步拆开演练：
 
-- [ ] **完成 5 道算法题的英文“边写边想”计时演练（每次 30 分钟）**：严格按 3 分钟澄清、5 分钟复杂度对齐、15 分钟边写边述、5 分钟手跑用例推进，强迫自己在任何思考超 15 秒处说出缓冲句。
+- [ ] **完成 5 道算法题的英文“边写边想”计时演练（每次 30 分钟）**：严格按 3 分钟澄清、5 分钟复杂度对齐、15 分钟边写边述、5 分钟手跑用例推进，留意在任何思考超 15 秒的地方说出缓冲句。
 - [ ] **熟背并脱稿串讲 12 句系统设计转场句（20 分钟）**：选一道经典架构题（如短链或实时通知），不写代码细节，只用 10 分钟对着白板把四个时间盒与 12 句转场完整串讲一遍。
 - [ ] **打磨并定稿 5 张英文 STAR 故事卡（60 分钟）**：覆盖故障排障、技术分歧、延期救火、跨团队推动与深刻失误五个主题，每张控制在 200–230 词，逐句将描述个人动作的 `We` 改写为精准个人动词。
 - [ ] **对 5 张故事卡做 90 秒倒计时盲讲录音（25 分钟）**：脱稿计时 90 秒口述并回听，核查是否符合 S 15 秒 / T 10 秒 / A 45 秒 / R 20 秒配比，超时先裁背景铺垫。

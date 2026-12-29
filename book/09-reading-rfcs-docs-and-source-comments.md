@@ -4,8 +4,8 @@
 
 ## 核心结论
 
-- **像语法解析器一样顺着语序分层读，绝不在脑中回读倒译**：英语遵循“重心前置、修饰后置”的右分支结构，第 1 遍只接通主语与核心动词，折叠 `which/that`、介词短语与破折号，第 2 遍再按需挂载触发条件与边界例外，读长句速度能提升两到三倍。
-- **读协议与规范时，全大写模态动词就是可执行的合规模板**：依据 IETF RFC 2119 与 RFC 8174，`MUST`/`MUST NOT`、`SHOULD`/`SHOULD NOT`、`MAY`/`OPTIONAL` 对应严格的互操作红线与代码断言策略，一字误读即可埋下生产兼容性缺陷。
+- **像语法解析器一样顺着语序分层读，尽量不在脑中回读倒译**：英语遵循“重心前置、修饰后置”的右分支结构，第 1 遍只接通主语与核心动词，折叠 `which/that`、介词短语与破折号，第 2 遍再按需挂载触发条件与边界例外，读长句速度能提升两到三倍。
+- **读协议与规范时，全大写模态动词就是可执行的合规模板**：依据 IETF RFC 2119 与 RFC 8174，`MUST`/`MUST NOT`、`SHOULD`/`SHOULD NOT`、`MAY`/`OPTIONAL` 对应严格的互操作约束与代码断言策略，一字误读即可埋下生产兼容性缺陷。
 - **用三遍扫描法把精读时间压到两成，拿走八成核心判断**：第 1 遍 2 分钟扫标题、各节首句与结论抓骨架，第 2 遍 5 分钟紧盯 `however`、`caveat`、`trade-off`、`non-goal` 等路标词区分铺垫与真结论，第 3 遍只对影响当前代码的段落定点精读。
 - **源码注释的潜台词与报错堆栈的底部根因，比正文文档更值钱**：看懂 `Invariant`、`Caveat`、`Workaround`、`Best-effort`、`Subtle` 等维护者警告，按“顶行类型 → 最底 `Caused by` → 业务首帧”速读英文堆栈，并守住“不挡主线不查词、复现两次再入库”的查词护栏。
 
@@ -82,7 +82,7 @@ if resp.status == 503 and "Retry-After" in resp.headers and req.is_idempotent:
 
 在日常口语里，`must`、`should`、`may` 带有语气软硬的礼貌色彩；但进入 IETF RFC、W3C 标准与云接口规范后，它们就是具备严格边界的工程契约。
 
-### 五档强制级别与大小写红线
+### 五档规范级别与大小写区分
 
 IETF 在 RFC 2119 中统一了协议需求关键字[[1]](https://datatracker.ietf.org/doc/html/rfc2119)，又在 RFC 8174 中明确了大小写歧义规则[[2]](https://datatracker.ietf.org/doc/html/rfc8174)。读懂这两份短规范，就掌握了全网所有网络与云协议的通用契约语法。
 
@@ -91,12 +91,12 @@ IETF 在 RFC 2119 中统一了协议需求关键字[[1]](https://datatracker.iet
 对照上图，五档关键字在实现与评审时各有硬边界：
 
 - **`MUST` / `REQUIRED` / `SHALL`（绝对强制）**：不可违背的底线，违反即判定协议不兼容（non-compliant）。
-- **`MUST NOT` / `SHALL NOT`（绝对禁止）**：任何情况下都严禁触发的行为，必须在代码里设置静态检查或运行时拒绝护栏。
+- **`MUST NOT` / `SHALL NOT`（绝对禁止）**：任何情况下都不允许触发的行为，需要在代码里设置静态检查或运行时拒绝护栏。
 - **`SHOULD` / `RECOMMENDED`（强推荐，偏离须论证）**：最容易被低估的一档。RFC 2119 明确指出，仅当特定场景存在充分理由时才可忽略 `SHOULD`，且实现者必须事先充分权衡全部后果[[1]](https://datatracker.ietf.org/doc/html/rfc2119)。团队开发中凡偏离 `SHOULD`，都应在注释或 ADR 中写清原因。
 - **`SHOULD NOT` / `NOT RECOMMENDED`（强不推荐）**：默认不应执行，除非经过充分评估确认风险可控。
 - **`MAY` / `OPTIONAL`（真正可选，双向兼容）**：实现与否均合规。真正的高危坑在对端：实现可选项的一方不能假定对端同样支持；未实现的一方也必须能与开启该选项的对端正常互通[[1]](https://datatracker.ietf.org/doc/html/rfc2119)。
 
-还需盯紧大小写红线。RFC 8174 规定：文档声明采用 RFC 2119 模板时，只有全大写的 `MUST`、`MUST NOT`、`SHOULD`、`SHOULD NOT`、`MAY`、`OPTIONAL` 等形态承载规范约束；正文中以小写出现的 `must`、`should`、`may` 仅作普通英文散文理解[[2]](https://datatracker.ietf.org/doc/html/rfc8174)。浏览 2017 年后的新规范时，一眼扫出全大写词即可快速切分“硬性契约”与“背景解释”。
+还需要注意大小写约定。RFC 8174 规定：文档声明采用 RFC 2119 模板时，只有全大写的 `MUST`、`MUST NOT`、`SHOULD`、`SHOULD NOT`、`MAY`、`OPTIONAL` 等形态承载规范约束；正文中以小写出现的 `must`、`should`、`may` 仅作普通英文散文理解[[2]](https://datatracker.ietf.org/doc/html/rfc8174)。浏览 2017 年后的新规范时，一眼扫出全大写词即可快速切分“硬性契约”与“背景解释”。
 
 ### 示意案例：误读 `SHOULD` 与 `MAY` 引发的互操作故障
 
@@ -140,7 +140,7 @@ remaining = int(raw) if raw and raw.isdigit() else None
 
 ### 三遍时间盒与执行动作
 
-- **第 1 遍（2 分钟，抓骨架判相关性）**：设两分钟倒计时，强制跳过段落中间句且不查任何生词。眼睛只落五个锚点——标题与副标题、开篇摘要或首段、全部小节标题、各节首句与配图标题、结尾结论或 Limitations 段。两分钟结束即做二元判断：这篇文档是否解决我手头的问题？若无关，立刻关页止损。
+- **第 1 遍（2 分钟，抓骨架判相关性）**：设两分钟倒计时，先跳过段落中间句且不查任何生词。眼睛只落五个锚点——标题与副标题、开篇摘要或首段、全部小节标题、各节首句与配图标题、结尾结论或 Limitations 段。两分钟结束即做二元判断：这篇文档是否解决我手头的问题？若无关，立刻关页止损。
 - **第 2 遍（5 分钟，盯路标词抓真立场）**：英文作者写方案习惯先礼貌肯定旧思路两段，再用一个转折词亮出真实痛点、前提或取舍。扫读时专盯立场路标词，命中后立刻细读紧随其后的那一句。
 - **第 3 遍（按需，定点精读与限量收词）**：前两遍已覆盖八成信息量，仅在需要照着写代码或调配置时，才对直接相关的 1–2 个小节做 AST 精读；每篇最多收 3–5 条高复用词块（如 `at the expense of tail latency`、`subject to clock skew`）连原句入库，防止查词拖垮节奏。
 
@@ -162,7 +162,7 @@ remaining = int(raw) if raw and raw.isdigit() else None
 ### 面向系统论文与大型 RFC 的变体读法
 
 - **读计算机系统论文（OSDI / SOSP / NSDI 等）**：第 1 遍只读 Abstract、Introduction 末尾的 Contributions 列表、所有架构与性能图标题及 Conclusion；第 2 遍看 Motivation、Design Overview 和 Evaluation 中解释“为何快/何时慢”的段落，直接跳过 Related Work；需要复现细节时第 3 遍再细看证明与参数。
-- **读大型 IETF RFC**：绝不从第 1 页顺序啃。第 1 遍先扫目录、Terminology（术语表，防全篇概念错位）与 Overview；第 2 遍直奔消息格式（Wire Format）、状态机与 `Security Considerations`（常浓缩协议最惨痛的真实攻击面）；第 3 遍按接口字段逐条核对全大写 `MUST`/`MUST NOT` 条款。
+- **读大型 IETF RFC**：不必从第 1 页顺序啃。第 1 遍先扫目录、Terminology（术语表，防全篇概念错位）与 Overview；第 2 遍直奔消息格式（Wire Format）、状态机与 `Security Considerations`（常浓缩协议最惨痛的真实攻击面）；第 3 遍按接口字段逐条核对全大写 `MUST`/`MUST NOT` 条款。
 
 ## 源码注释与英文报错信息：解码资深维护者的潜台词
 
@@ -174,15 +174,15 @@ remaining = int(raw) if raw and raw.isdigit() else None
 
 | 信号词 | 分组 | 真实潜台词 | 读到后必须采取的动作 |
 |---|---|---|---|
-| `Invariant` | 风险前提 | 系统正确性赖以成立的铁律，全路径不可破坏 | 修改相关分支前，核实操作前后该不变量恒成立 |
+| `Invariant` | 风险前提 | 系统正确性赖以成立的不变量，全路径不可破坏 | 修改相关分支前，核实操作前后该不变量恒成立 |
 | `Assumes` | 风险前提 | 函数内部不校验，假定调用方已满足条件（如已持锁） | 排查全部调用点，复用前先在调用侧补齐前提 |
 | `Caveat` | 暗坑警告 | 存在反直觉限制或例外，按常规理解调用必踩坑 | 重点核对边界输入、并发安全或平台差异 |
 | `Gotcha` | 暗坑警告 | 表面无害、老手也容易反复中招的隐蔽陷阱 | 将该边界写进调用侧单元测试 |
 | `Subtle` | 暗坑警告 | 逻辑暗藏极细微的时序、内存可见性或溢出依赖 | 切勿凭直觉简化，改动前先查 `git blame` 看上下文 |
-| `Non-trivial` | 暗坑警告 | 委婉说法，真意是“远比表面复杂，极易改坏” | 留足调研与回归成本，绝不轻视 |
-| `Workaround` | 演进包袱 | 为绕开上游库、内核或硬件缺陷而写的绕行逻辑 | 未确认上游已修复且旧环境已清零前严禁删除 |
+| `Non-trivial` | 暗坑警告 | 委婉说法，真意是“远比表面复杂，极易改坏” | 留足调研与回归成本，不可轻视 |
+| `Workaround` | 演进包袱 | 为绕开上游库、内核或硬件缺陷而写的绕行逻辑 | 未确认上游已修复且旧环境已清零前不要删除 |
 | `Kludge` | 演进包袱 | 凑合能跑的丑陋临时补丁，当年多半用于紧急救火 | 先搞清它在兜什么底，重构前必须补齐回归用例 |
-| `Best-effort` | 语义承诺 | 尽力而为但不保证必达、有序或成功 | 下游绝不能当成强一致通道，须配补偿兜底 |
+| `Best-effort` | 语义承诺 | 尽力而为但不保证必达、有序或成功 | 下游不能当成强一致通道，须配补偿兜底 |
 | `Idiomatic` | 正统用法 | 符合语言或框架惯用法的地道写法 | 优先照此风格编写新代码，降低维护成本 |
 | `Canonical` | 正统用法 | 权威、标准化的唯一基准形式（如规范化路径） | 去重、鉴权或哈希比对前先转为 canonical 形态 |
 
@@ -201,7 +201,7 @@ remaining = int(raw) if raw and raw.isdigit() else None
 
 ### 英文 Stack Trace 与编译器报错的 10 秒定位顺序
 
-排障压力最大时，屏幕刷出上百行英文堆栈，切忌从头到尾啃框架调度栈。坚持固定三步视线顺序，10 秒即可锁死根因：
+排障压力最大时，屏幕刷出上百行英文堆栈，不必从头到尾啃框架调度栈，按固定三步视线顺序，10 秒即可锁死根因：
 
 1. **先看顶行 Error Type + 末尾 Cause 短句**：确认故障大类，直接跨过中间几十行框架反射与代理栈。
 2. **直奔最底层的 `Caused by:` 链条末端**：在分层封装的语言（Java、Python `raise ... from`、Go `%w` 错误链）中，顶层往往只是业务包装提示，真正的物理根因（磁盘满、DNS 失败、证书过期）沉在最底部。
@@ -286,7 +286,7 @@ if isTransientErr(err) || status == 429 || status == 503 {
 
 - **主谓宾骨架**：`A reverse proxy MUST enforce an independent upper bound ... and MUST NOT keep half-open sockets pooled.`
 - **折叠修饰从句**：分词 `accepting ...` 界定公网不可信入口；双破折号 `— separate from ... —` 要求握手上限独立于业务读超时；`once` 触发清理，`even when ... trickling fragmented ClientHello bytes` 防慢速握手攻击，必须用绝对总时长而非每次收包滑动重置的读超时。
-- **模态锁定**：`MUST` + `MUST NOT` 构成绝对合规红线，无豁免余地。
+- **模态锁定**：`MUST` + `MUST NOT` 属于硬性协议约束，没有豁免余地。
 
 ```go
 hsCtx, cancel := context.WithTimeout(context.Background(), p.tlsHandshakeTimeout)
@@ -320,7 +320,7 @@ if not store.cas_write(lease.shard_id, lease.fencing_token, payload):
 
 - **主谓宾骨架**：`A downstream consumer SHOULD persist the deduplication key ... and MUST NOT acknowledge the offset prematurely.`
 - **折叠修饰从句**：`within the same atomic database transaction as ...` 将去重键与业务状态锁入同一事务；`unless ... when ...` 仅允许处理器天然幂等时豁免。从句中小写 `can` 依 RFC 8174 属普通散文词。
-- **模态锁定**：`SHOULD` 指向同事务去重范式；`MUST NOT` 规定必须先提交事务再 ACK 位点。
+- **模态锁定**：`SHOULD` 指向同事务去重范式；`MUST NOT` 规定最好先提交事务再 ACK 位点。
 
 ```python
 with db.transaction() as tx:
@@ -373,13 +373,13 @@ broker.ack(event.partition, event.offset)  # strictly after tx commit
     draining cleanly. Producer PR #912 passed golden-JSON tests; closing thread.
 ```
 
-对话中三个关键排查信号值得复用：`split the two failure modes`（先拆正交故障点再定责）、`Any documented reason to deviate?`（直击 `SHOULD NOT` 偏离必论证的契约）、`two-way interop`（点明 `MAY` 双向兼容铁律）。
+对话中三个关键排查信号值得复用：`split the two failure modes`（先拆正交故障点再定责）、`Any documented reason to deviate?`（直击 `SHOULD NOT` 偏离必论证的契约）、`two-way interop`（点明 `MAY` 双向兼容约定）。
 
 #### 事后补齐的 RFC 2119 协议测试矩阵
 
 | 条款与级别 | 生产端 CI 断言 | 消费端 CI 断言 |
 |---|---|---|
-| §4.1 `SHOULD NOT` | 空可选字段序列化文本严禁含 `": null"` | 防御性解析：遇误发 `null` 映射为 `None` |
+| §4.1 `SHOULD NOT` | 空可选字段序列化文本不允许含 `": null"` | 防御性解析：遇误发 `null` 映射为 `None` |
 | §4.2 `MAY` | 开启与关闭诊断块两档输出均过 Schema | 完整对象、缺键、显式 `null` 三样本全通过 |
 | §4.3 `MUST` | 灰度注入实验字段验证上游透传 | 注入 `{"x_future":1}` 静默忽略不报错 |
 | §4.4 `SHOULD` | 出站必带 `X-Spec-Version: 2.3` | 未知主版本明确拒收，缺头触发告警指标 |
@@ -458,7 +458,7 @@ func (c *ClusterCache) BroadcastEvict(key string) { select { case c.evictCh <- k
 - **潜台词**：尽力加速通道，满队列直接丢弃，正确性兜底（`ultimate correctness backstop`）完全依赖有界 TTL。
 - **盲改线上 Bug**：下游误信其能保证全局强一致，把权限黑名单缓存 TTL 从 30 秒拉到 24 小时；机房抖动打满通道丢弃通知后，已吊销令牌继续生效一整天，酿成越权故障。
 
-#### 6. `// Do NOT acquire lock A while holding B`（Rust 跨层锁序红线）
+#### 6. `// Do NOT acquire lock A while holding B`（Rust 跨层锁序约束）
 
 ```rust
 /// LOCK ORDERING: Acquire global `registry.mu` (L1) BEFORE `shard.mu` (L2).
@@ -583,7 +583,7 @@ strictly on protecting fleet stability under sudden overload.
 | 查词配套 | 近百年篇目用 OALD/LDOCE，百年以上配 COD9 查旧义项 | 现代常用词为主，常规英英学习词典即可顺畅读通 |
 | 工程师落地用法 | 挑短篇反复诵读，吸收长短句呼吸与克制幽默感 | 把篇末讨论题当成写作自检表，一周精仿一段论证结构 |
 
-实操时有一条反直觉的铁律：不要为了“仪式感”买回一本千页厚砖头摆在桌上。厚书天然带有沉重的心理压力，大概率在翻到第 20 页后就落灰。更轻盈的读法是借阅馆藏或电子单篇，每周只往手机里放一篇短散文（也可直接打开配套手绘实验室的「点读精读馆」做单句点读与 1.2× 跟读停顿），通勤走路时随口诵读，睡前拆两句漂亮结构，一周消化完再换下一篇。
+实操时有个反直觉的经验：没必要为了“仪式感”买回一本千页厚砖头摆在桌上。厚书天然带有沉重的心理压力，大概率在翻到第 20 页后就落灰。更轻盈的读法是借阅馆藏或电子单篇，每周只往手机里放一篇短散文（也可直接打开配套手绘实验室的「点读精读馆」做单句点读与 1.2× 跟读停顿），通勤走路时随口诵读，睡前拆两句漂亮结构，一周消化完再换下一篇。
 
 ## 工程英语落地 Runbook
 

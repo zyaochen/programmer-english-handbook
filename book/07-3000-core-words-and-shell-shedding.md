@@ -86,7 +86,7 @@ $$
 
 哪怕把核心词和小词搭配练得很熟，在真实语音会议或高压排障时，依然难免出现突然断片的瞬间：话说一半，最关键的那个术语明明昨晚刚看过，舌尖却突然一片空白。
 
-多数学习者此刻会直接阻塞主线程：猛地停住，皱眉重复 *"Uh... how do you say..."*，然后低头翻词典。沉默三五秒后，思路全断，焦虑爆表。用高可用系统的容错眼光来看，忘词只是一次本地缓存未命中（cache miss）——健壮的服务绝不会因为一次 cache miss 就挂死请求，而是立刻触发 Fallback 降级路由，用稍微多几步的通用计算返回等价结果。放到英语口语里，这套 0.5 秒不停机降级机制就是“脱壳四法”：脱掉卡住你的精准词外壳，保留语义内核，换路把话讲完。
+多数学习者此刻会直接阻塞主线程：猛地停住，皱眉重复 *"Uh... how do you say..."*，然后低头翻词典。沉默三五秒后，思路全断，焦虑爆表。用高可用系统的容错眼光来看，忘词只是一次本地缓存未命中（cache miss）——健壮的服务不会因为一次 cache miss 就挂死请求，而是立刻触发 Fallback 降级路由，用稍微多几步的通用计算返回等价结果。放到英语口语里，这套 0.5 秒不停机降级机制就是“脱壳四法”：脱掉卡住你的精准词外壳，保留语义内核，换路把话讲完。
 
 ![口语卡壳急救“脱壳四法”：忘词不停机，四条降级路由照样讲清楚](assets/07-3000-core-words-and-shell-shedding/fig-03.svg)
 
@@ -108,7 +108,7 @@ $$
 
 ### 路由四：战略性模糊（先保主干，细节后置）
 
-如果卡住的词只是外围组件全称或非焦点细节，切忌为了它打断核心论证。果断用指代词与缓冲语（`roughly`、`sort of`、`that upstream service that handles auth`）先稳住对话流，把最关键的因果判断和行动提议完整交付。对方若关心具体服务名，自然会追问，你再在聊天框或共享屏幕里贴出即可。
+如果卡住的词只是外围组件全称或非焦点细节，不必为了它打断主线，顺手用指代词与缓冲语（`roughly`、`sort of`、`that upstream service that handles auth`）先稳住对话流，把最关键的因果判断和行动提议完整交付。对方若关心具体服务名，自然会追问，你再在聊天框或共享屏幕里贴出即可。
 
 ### 8 组程序员高频卡壳术语的脱壳对照
 
@@ -168,9 +168,9 @@ $$
 
 按上图的决策路由，把查词习惯重塑成三步，几乎不增加耗时，却能日复一日盘活你的 3000 核心词库：
 
-1. **默认先查英英学习词典**：务必选用专为学习者设计的词典——Oxford Learner's Dictionaries[[1]](https://www.oxfordlearnersdictionaries.com/wordlist/american_english/oxford3000/)、Longman（LDOCE）[[3]](https://www.ldoceonline.com/) 或 Cambridge Dictionary[[5]](https://dictionary.cambridge.org/)，而非面向母语学者、用生僻词解释生僻词的传统大词典。学习词典的释义严格受控于 2000 到 3000 核心词，每读一条释义都是在偷师母语编辑的脱壳句型。例如查 `workaround`，中文弹窗只写“变通办法”，而学习词典写成 *"a way of dealing with a problem or making a computer system work without fixing the main cause of the problem"*——下次开会忘了 `workaround`，脑子里立刻能弹出这套现成白描。再比如查 `bottleneck`，英文释义 *"a narrow or busy section of road where the traffic often gets slower and stops; anything that delays development or progress"* 直接给你一幅堵车画面和 `delays progress` 这类好用短语。
+1. **默认先查英英学习词典**：优先选专为学习者设计的词典——Oxford Learner's Dictionaries[[1]](https://www.oxfordlearnersdictionaries.com/wordlist/american_english/oxford3000/)、Longman（LDOCE）[[3]](https://www.ldoceonline.com/) 或 Cambridge Dictionary[[5]](https://dictionary.cambridge.org/)，而非面向母语学者、用生僻词解释生僻词的传统大词典。学习词典的释义严格受控于 2000 到 3000 核心词，每读一条释义都是在偷师母语编辑的脱壳句型。例如查 `workaround`，中文弹窗只写“变通办法”，而学习词典写成 *"a way of dealing with a problem or making a computer system work without fixing the main cause of the problem"*——下次开会忘了 `workaround`，脑子里立刻能弹出这套现成白描。再比如查 `bottleneck`，英文释义 *"a narrow or busy section of road where the traffic often gets slower and stops; anything that delays development or progress"* 直接给你一幅堵车画面和 `delays progress` 这类好用短语。
 2. **画面清晰就直存英文，不再补写中文**：读完纯英文释义，若脑海里已经形成清晰无歧义的画面，直接记录“原句 + 英文释义”，刻意不写中文翻译，切断“英文 → 中文 → 概念”的双跳代理。
-3. **仍有疑虑再用中文校验，立刻回到英文例句**：遇到抽象术语拿不准时，扫一眼中文义确认没有理解跑偏，验证完马上折返回英英例句里看它的动词与介词搭配，让中文只当一次性校验断言，绝不占据记忆主位。
+3. **仍有疑虑再用中文校验，立刻回到英文例句**：遇到抽象术语拿不准时，扫一眼中文义确认没有理解跑偏，验证完马上折返回英英例句里看它的动词与介词搭配，让中文只当一次性校验断言，不让中文占据记忆主位。
 
 在浏览器地址栏给 Oxford、Longman、Cambridge 分别绑定自定义搜索引擎短码（如 `ox`、`ld`、`cam`），单次查询耗时能压到 1 秒以内。坚持一个月，沉睡在脑海里的 3000 老熟词会经由英英释义彼此联通、重新流动起来，为随后用物理画面直觉与间隔复习重构词库铺平道路。
 
@@ -228,7 +228,7 @@ Hello team, I would like to disseminate a concise status update regarding our ev
 Hi team, quick update on the ingestion pipeline. Earlier this week, we ran into a weird latency spike during the 3x traffic surge. The consumer got slow and hit the DB CPU limit. To find the root cause, we used our profiler and saw a legacy query doing a full table scan. So we kicked off an online index migration Wednesday night to cut p99 latency. It brought response time down from 840 ms to 290 ms without breaking writes or risking data loss. We also killed three old cron jobs eating too much memory at peak. That cleanup took load off downstream queues and helped us run a clean failover drill Thursday. Next, we'll tighten alert rules and get on the same page with platform on capacity before next month's release.
 ```
 
-对照效果：词数从 160 词压到 132 词（减少 17%），三音节以上长词从 33 个降至 8 个，站会朗读耗时从 68 秒缩至 45 秒，且彻底拆掉了 `latency degradation` 等名词化堵车。
+对照效果：词数从 160 词压到 132 词（减少 17%），三音节以上长词从 33 个降至 8 个，站会朗读耗时从 68 秒缩至 45 秒，且拆掉了 `latency degradation` 等名词化堵车。
 
 下表汇总 8 组小词动词在研发场景的一词多用矩阵，供发消息与写 PR 直接对照替换：
 
@@ -315,7 +315,7 @@ H10 Chen:   Monday morning. After 48 hours with zero reads, we know nothing touc
 
 ## 工程英语落地 Runbook
 
-按顺序执行以下 8 项练习，在 1 到 2 周内把 3000 核心词与脱壳路由练进肌肉记忆：
+下面 8 个小练习可以按自己手头的工作节奏挑着做，不用一口气清完：
 
 - [ ] **给浏览器绑定 3 个英英学习词典快捷键（5 分钟）**：在浏览器自定义搜索引擎里添加 Oxford Learner's Dictionaries、Longman（LDOCE）与 Cambridge Dictionary 短码，并把划词插件设为“英英释义置顶、中文折叠”，用工具默认值倒逼习惯切换。
 - [ ] **完成一次 Oxford 3000 “冷热盘点”（20 分钟）**：从 Oxford 3000 词表随机抽 50 个你以为绝对认识的高频基础词（优先挑动词与介词短语），遮住例句试着 3 秒内口头造一个研发工作句，把卡壳的词标出来，摸清被动认知与主动输出的真实落差。
@@ -323,7 +323,7 @@ H10 Chen:   Monday morning. After 48 hours with zero reads, we know nothing touc
 - [ ] **降维改写 5 句自己的书面大词旧表达（15 分钟）**：翻出近期写过的英文邮件或文档，挑出 5 句含 `utilize`、`encounter`、`facilitate`、`compromise`、`suboptimal` 等书面长词的句子，全部用小词与主动短句重写并大声朗读对比。
 - [ ] **连做 3 天“禁忌词”脱壳独白录音（每天 5 分钟）**：选 10 个日常高频技术术语（如 `idempotent`、`circuit breaker`、`backpressure`、`cold start`、`graceful degradation`），禁止说出术语本身，开录音用 15 秒内基础英文解释清楚，回听检查是否在 0.5 秒内平滑起手。
 - [ ] **背熟并套用 4 条基础定语从句脱壳骨架（10 分钟）**：拿本章四条语法胶水骨架（功能定义、因果动作、主语简化、模糊占位），分别套入你当前负责的线上服务各造 2 句，大声连读至不假思索。
-- [ ] **在真实英语交流中完成 1 次“零停顿脱壳”（本周执行）**：立下硬规则——下次口语忘词绝不中断说 `how do you say` 去查词典，必须立刻触发四条 Fallback 路由之一讲完，会后记录对方是否秒懂以及替你补出了哪个精准术语。
+- [ ] **在真实英语交流中完成 1 次“零停顿脱壳”（本周执行）**：试着给自己定个小约定：下次口语忘词时先不中断说 `how do you say` 去翻词典，直接切进四条 Fallback 路由之一讲完，会后记录对方是否秒懂以及替你补出了哪个精准术语。
 - [ ] **坚持 7 天“纯英英查词”打卡（持续 1 周）**：每天读技术文档或 RFC 遇到生词先完整读英英学习词典释义与 1 条例句，仅在存疑时扫中文校验，每天摘录 2 条最精妙的词典白描释义句。
 
 ## 参考文献

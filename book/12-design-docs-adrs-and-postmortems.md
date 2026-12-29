@@ -29,7 +29,7 @@
 
 Erin Meyer 在《文化地图》中指出，英语技术圈普遍偏好低语境、原则先行与直面权衡的沟通方式[[9]](https://erinmeyer.com/books/the-culture-map/)。只给单一方案像在硬推销；诚实呈现至少两个真实备选与取舍，反而最容易赢得信任。Google 工程实践指南也强调，用共享的客观指标替代个人偏好，是解决技术分歧的基石[[8]](https://google.github.io/eng-practices/review/reviewer/comments.html)。
 
-写 `Alternatives Considered` 须守住三条底线：第一，拒绝草人靶子，备选必须真实可行，常把“Option 0: Do nothing / tuning”列作基线；第二，说清放弃的量化原因，例如 `We ruled out signed JWT cookies because payloads average 6.8 KB (exceeding the 4 KB cookie cap) and require instant server-side revocation.`；第三，用 4 到 5 个维度（延迟、一致性、改造成本、运维负担）拉 `Trade-offs` 对照表，避免大段散文缠斗。
+写 `Alternatives Considered` 有三个要点值得留意：第一，不立草人靶子，备选方案得真实可行，常把“Option 0: Do nothing / tuning”列作基线；第二，说清放弃的量化原因，例如 `We ruled out signed JWT cookies because payloads average 6.8 KB (exceeding the 4 KB cookie cap) and require instant server-side revocation.`；第三，用 4 到 5 个维度（延迟、一致性、改造成本、运维负担）拉 `Trade-offs` 对照表，避免大段散文缠斗。
 
 ### 第 4–5 段：Risks、Rollout & Rollback 与 Open Questions
 
@@ -96,7 +96,7 @@ Google SRE Book 确立了现代运维复盘的基石原则：假设每位参与�
 
 ## 轻量 ADR（Architecture Decision Record）四格写法：300 词封存架构上下文
 
-长篇 RFC 归档后，常因后续迭代与代码脱节；半年后新人发问“当初为何不用 X”，团队又要重新开会踩一遍坑。Michael Nygard 提出的 ADR（Architecture Decision Record）[[6]](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) 及社区标准 MADR（Markdown Architectural Decision Records）[[7]](https://adr.github.io/madr/) 给出了极简解法：每次重要拍板后，用不到 300 词的一页 Markdown 存进代码仓 `docs/adr/` 随源码演进。若未来推翻旧方案，绝不原地删改旧文档，而是新建 `ADR-0029` 并将旧件状态改标为 `Superseded by ADR-0029`。
+长篇 RFC 归档后，常因后续迭代与代码脱节；半年后新人发问“当初为何不用 X”，团队又要重新开会踩一遍坑。Michael Nygard 提出的 ADR（Architecture Decision Record）[[6]](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) 及社区标准 MADR（Markdown Architectural Decision Records）[[7]](https://adr.github.io/madr/) 给出了极简解法：每次重要拍板后，用不到 300 词的一页 Markdown 存进代码仓 `docs/adr/` 随源码演进。若未来推翻旧方案，不在原地删改旧文档，而是新建 `ADR-0029` 并将旧件状态改标为 `Superseded by ADR-0029`。
 
 ![轻量 ADR（架构决策记录）四格模板：一页纸封存为什么这样选](assets/12-design-docs-adrs-and-postmortems/fig-03.svg)
 
@@ -150,14 +150,14 @@ emits them to Kafka with idempotent keys, and marks them published.
 ![故障复盘时间线写作规范：统一 UTC、动词精准、事实与推论分离](assets/12-design-docs-adrs-and-postmortems/fig-04.svg)
 
 1. **统一 24 小时制 UTC，清零模糊副词**：全篇一律写 `2026-05-10 04:12 UTC`（同日内简写 `04:12 UTC`），彻底禁用 `soon`、`later`、`shortly after`。缺乏精确日志时诚实注明 `~04:15 UTC (estimated from chat)`。
-2. **通篇一般过去时 + 精准状态动词**：切忌现在时、进行时、完成时混跳。监测触发用 `deployed` / `spiked` / `crossed` / `fired` / `paged`；响应定位用 `acknowledged` / `isolated` / `ruled out` / `identified`；止血收敛用 `initiated` / `rolled back` / `drained` / `stabilized` / `mitigated` / `resolved`。
+2. **通篇一般过去时 + 精准状态动词**：尽量避免现在时、进行时、完成时来回混跳。监测触发用 `deployed` / `spiked` / `crossed` / `fired` / `paged`；响应定位用 `acknowledged` / `isolated` / `ruled out` / `identified`；止血收敛用 `initiated` / `rolled back` / `drained` / `stabilized` / `mitigated` / `resolved`。
 3. **严格区分 Detected、Mitigated 与 Resolved**：`Detected`（$`t_{\text{detected}}`$）是首次感知异常；`Mitigated`（$`t_{\text{mitigated}}`$）是用户侧错误率与延迟回落至基线、止血完成；`Resolved`（$`t_{\text{resolved}}`$）是应急开关清理完毕或永久修复生效。三者直接决定核心可靠性指标：
 
 $$
 \text{TTD} = t_{\text{detected}} - t_{\text{start}}, \quad \text{TTM} = t_{\text{mitigated}} - t_{\text{detected}}, \quad \text{TTR} = t_{\text{resolved}} - t_{\text{start}}
 $$
 
-绝不可把回滚止血误写成 `Issue resolved`，以免团队误以为根因已除。
+不要把回滚止血误写成 `Issue resolved`，以免团队误以为根因已除。
 
 4. **严格隔离客观遥测（Telemetry）与事后推论（Hypothesis）**：时间线只记可从监控、告警、审计日志核验的客观事件；当时排查假设或事后推导必须显式加前缀（如 `Initial hypothesis:`、`Determined post-incident:`），或全部移入 `Contributing Factors`。
 
@@ -188,7 +188,7 @@ $$
 
 反模式是用两页篇幅铺垫 `In today's rapidly evolving cloud-native landscape...` 之类宏观趋势——忙于评审的工程师第一屏就会关掉标签页。把它改写成 `Rolling deploys drop 12–18% of sessions; this RFC proposes moving session state to Redis behind a flag. Approve Option A by May 20.`，信息密度立竿见影。
 
-### 英文工程长文四条可扫读性排版守则
+### 英文工程长文四条可扫读性排版习惯
 
 1. **判断句小标题（Assertion Headings）**：把空洞名词标题 `## Database` 改成带结论的短句 `## Redis cuts session read p99 below 5 ms`。读者只扫一遍左侧目录就能复述整套论证主线。
 2. **段落硬上限 4 行**：每段控制在 40 到 60 词以内、只讲一个独立论点，段首即主题句（Topic Sentence），彻底消灭十几行不换行的文字砖块。
@@ -357,7 +357,7 @@ primary fallbacks during lag spikes.
 
 ### Case 3：两份跨度六个月的配对英文 ADR 实录（选型落地与体面推翻）
 
-按 ADR 与 MADR 规范[[6]](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions)[[7]](https://adr.github.io/madr/)，成熟团队不删改旧决策：先在 ADR-0018 写死重评红线，半年后规模翻 5 倍触发红线，再用 ADR-0029 客观 `Supersedes`，肯定历史合理性并诚实列出新债。
+按 ADR 与 MADR 规范[[6]](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions)[[7]](https://adr.github.io/madr/)，成熟团队不删改旧决策：先在 ADR-0018 提前写明重评阈值，半年后规模翻 5 倍触达阈值，再用 ADR-0029 客观 `Supersedes`，肯定历史合理性并诚实列出新债。
 
 #### 第一份：ADR-0018（六个月前落地，现标为 Superseded【示意】）
 
@@ -422,7 +422,7 @@ bridge via `outbox_events`; routine emails/webhooks publish directly.
 
 ### Case 4：把 800 词中文运维故障聊天记录提炼为 220 词英文高管简报
 
-故障止血后 30 分钟，海外业务负责人与技术高管需要 1 分钟扫完的英文简报（Executive Incident Brief）。切忌直译群聊流水——高管只看四件事：是否恢复、伤了多少业务、确认的原因、下一步交付时刻。
+故障止血后 30 分钟，海外业务负责人与技术高管需要 1 分钟扫完的英文简报（Executive Incident Brief）。不必照搬群聊流水——高管只看四件事：是否恢复、伤了多少业务、确认的原因、下一步交付时刻。
 
 #### 原始材料：约 800 词杂乱中文运维故障群流水片段【示意】
 
@@ -490,7 +490,7 @@ NA and EU clusters. On-call isolated the regression at 06:19 UTC and rolled back
 
 ### Case 5：从“语法没错”到“耐读有说服力”——把散文家的节制搬进架构长文
 
-许多英文 RFC 并非语法有错，而是读完三段就让人眼皮打架。毛病往往出在同一种官僚腔：满纸抽象名词、躲在被动语态后面不写主语、用三倍长度的套话包装一个简单的架构取舍。William Strunk 与 E.B. White 在 *The Elements of Style*[[11]](https://en.wikipedia.org/wiki/The_Elements_of_Style) 里写下的几条百年铁律——“删掉多余的词（Omit needless words）”“用具体而非笼统的语言”“让主动动词干活”——以及 George Orwell 在 *Politics and the English Language*[[12]](https://en.wikipedia.org/wiki/Politics_and_the_English_Language) 中对空洞大词的解剖，放到今天的英文设计文档里依然刀刀见血。
+许多英文 RFC 并非语法有错，而是读完三段就让人眼皮打架。毛病往往出在同一种官僚腔：满纸抽象名词、躲在被动语态后面不写主语、用三倍长度的套话包装一个简单的架构取舍。William Strunk 与 E.B. White 在 *The Elements of Style*[[11]](https://en.wikipedia.org/wiki/The_Elements_of_Style) 里写下的几条经典原则——“删掉多余的词（Omit needless words）”“用具体而非笼统的语言”“让主动动词干活”——以及 George Orwell 在 *Politics and the English Language*[[12]](https://en.wikipedia.org/wiki/Politics_and_the_English_Language) 中对空洞大词的解剖，放到今天的英文设计文档里依然刀刀见血。
 
 【示意】下面对比同一段“为何放弃自研分布式调度器、改用成熟队列”的 RFC 立论段落。左版语法全对但雾气重重，右版吸收了现代散文“先坦诚承认反方最强论点、再用具体动词收口”的写法：
 
@@ -549,7 +549,7 @@ predictable operations.
 |---|---|---|---|
 | 强证据推测根因 | `must have done` | `The connection leak must have exhausted the pool.` | 仍是高把握推测，查实前不写为已确认根因 |
 | 弱推测、保留余地 | `might have done` | `The latest deploy might have caused the spike.` | 排障初期最安全，避免把初步猜想说死 |
-| 拿时间线排除嫌疑 | `can't have done` | `This morning's patch can't have caused it, because errors started yesterday.` | 排除法务必跟 `because` 证据，不用 `mustn't have done` |
+| 拿时间线排除嫌疑 | `can't have done` | `This morning's patch can't have caused it, because errors started yesterday.` | 排除法后面顺带给出 `because` 证据，不用 `mustn't have done` |
 | 无指责复盘漏项 | `We should have done` | `We should have gated the rollout on a load test.` | 用 `We` 替 `You`，把“本来应该”落到流程护栏而非个人追责 |
 | 回顾备选方案 | `We could have done` | `We could have shipped a feature flag first.` | 客观呈现当时存在另一条更稳路径，不带指责情绪 |
 | 反事实条件复盘 | `would have done if...` | `The circuit breaker would have tripped if the threshold had been set to 5%.` | 用于定量验证改进护栏的有效性 |
@@ -558,13 +558,13 @@ predictable operations.
 
 ## 工程英语落地 Runbook
 
-按顺序执行以下 8 项练习，在两周内把 RFC、无指责复盘与 ADR 英文写作固化为日常交付习惯：
+下面这几项可以结合手头正在写的 RFC、复盘或 ADR 对照参考：
 
 - [ ] **建好 3 份个人英文 Markdown 模板（20 分钟）**：在笔记仓新建 `rfc-template.md`、`postmortem-template.md` 与 `adr-template.md`，预填好 `Executive Summary`、`Non-Goals`、`Contributing Factors`、UTC 时间线与 ADR 四格骨架。
 - [ ] **给旧方案补写英文 `Non-Goals` 与 `Trade-offs` 表（25 分钟）**：选一份近半年写过的技术方案，压缩出 3 句 `Executive Summary`，用 RFC 2119 大写关键字写 3 条 `Goals / Non-Goals`，并补一张含 `Option 0` 的 3 方案对比表。
 - [ ] **做一次复盘“指责去毒”改写（20 分钟）**：挑一篇公开故障复盘或脱敏的个人排障笔记，划出所有人名主语、情绪副词和 `human error`，逐条按四模块对照表改写成客观无指责英文。
 - [ ] **写出仓库第一篇 300 词英文 ADR（25 分钟）**：围绕近期一次真实技术选型，按 MADR 四格写出一篇不超过 300 词的 `ADR-0001`，强制要求 `Negative & Tech-Debt Boundaries` 至少写出 2 条代价与 1 条重评阈值。
-- [ ] **按四铁律重写一份 UTC 过去时时间线（15 分钟）**：取一次真实线上告警记录，全部换算为 24 小时制 UTC，统一一般过去时动词，显式标出 `[Detected]`、`[Mitigated]`、`[Resolved]`，并给排障猜想加上 `initial hypothesis` 标注。
+- [ ] **按四个要点重写一份 UTC 过去时时间线（15 分钟）**：取一次真实线上告警记录，全部换算为 24 小时制 UTC，统一一般过去时动词，显式标出 `[Detected]`、`[Mitigated]`、`[Resolved]`，并给排障猜想加上 `initial hypothesis` 标注。
 - [ ] **执行“第一屏 30 秒盲测”（15 分钟）**：把英文 RFC 或复盘草稿发给同事（或隔天自测），限时 30 秒只看首屏，检验能否直接答出痛点、方案与待拍板项，答不出即重写首段。
 - [ ] **完成“判断句标题 + 4 行段落”瘦身（15 分钟）**：逐条把文档里的名词小标题改成判断句，把超过 4 行的文字砖块拆分为短段或对照表，并用 Grammarly 扫一遍多余被动语态与冗长从句。
 - [ ] **坚持每月 2 篇英文 ADR 固定练手（持续 3 个月）**：将“每做完一次关键架构选型，顺手提 PR 补一篇 250 词英文 ADR”纳入交付节奏，积累 6 篇后回头对照首篇复盘进步。

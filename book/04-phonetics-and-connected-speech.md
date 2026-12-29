@@ -30,7 +30,7 @@
 
 ![为什么看得懂字幕却听不见词：自然语流把五个词压缩成一个音团](assets/04-phonetics-and-connected-speech/fig-01.svg)
 
-这套机制类似网络传输的变长编码：高频语法词（`to`, `for`, `of`, `at`, `can`, `and`）分配最短码字，核心实词（`latency`, `rollback`, `quorum`, `timeout`）保留完整载荷。这也解释了为何把听不懂的播客降速到 0.75 倍速，某些片段依然认不出字幕——降速只拉长了时间轴，没有把 `/ə/` 还原成饱满元音，也没有把重组音节拆回空格。要让耳朵听懂，必须把连读音团直接注册进听觉词典。
+这套机制类似网络传输的变长编码：高频语法词（`to`, `for`, `of`, `at`, `can`, `and`）分配最短码字，核心实词（`latency`, `rollback`, `quorum`, `timeout`）保留完整载荷。这也解释了为何把听不懂的播客降速到 0.75 倍速，某些片段依然认不出字幕——降速只拉长了时间轴，没有把 `/ə/` 还原成饱满元音，也没有把重组音节拆回空格。要让耳朵听懂，得把连读音团直接存进听觉词典。
 
 ## 2. 五大语音压缩现象的工程拆解
 
@@ -89,7 +89,7 @@
 
 ### 2.5 句子核重音（Sentence Stress / Nuclear Stress）
 
-核重音负责在口语中标出新信息、对比项和结论立场。同一句 `It is not a cache bug`，重音落在不同词上会彻底改变技术定性：
+核重音负责在口语中标出新信息、对比项和结论立场。同一句 `It is not a cache bug`，重音落在不同词上会直接改变技术定性：
 
 - 重音落 `NOT`（`It is NOT a cache bug`）：正面推翻刚才的猜想，意在叫停错误排查方向。
 - 重音落 `cache`（`It is not a CACHE bug`）：引出组件对比，暗示问题出在数据库、网关或下游服务，缓存这边没问题。
@@ -107,20 +107,31 @@
 
 ![跨国研发团队多口音鲁棒性：适应四种主流英语变体的锚点](assets/04-phonetics-and-connected-speech/fig-03.svg)
 
-### 3.1 四大高频工程口音的声学映射规律
+### 3.1 五大高频工程口音的声学映射规律
 
 | 口音集群 | 高频协作场景 | 核心声学特征（固定映射） | 工程高频词听感对照 |
 | --- | --- | --- | --- |
 | 美式英语（US） | 硅谷播客、北美团队、开源大会 | 强卷舌 `/r/`；元音间 `/t/` 闪音化为 `/ɾ/`；高强度连读与虚词弱读 | `data` → day-da；`router` → rou-der；`server` 卷舌明显 |
 | 英式 / 澳式（UK / AUS） | 欧洲研发、BBC、亚太跨国站点 | 非卷舌（词尾与辅音前 `r` 不卷舌）；`/t/` 清脆不闪音；澳式 `/eɪ/` 前移近 `/aɪ/` | `worker` → wɜː-kə；`cluster` → clʌs-tə；澳式 `today` 偏 to-die |
 | 印式英语（IN） | 全球云厂商、跨国中心、技术演讲 | 卷舌爆破音 `/ʈ, ɖ/` 替 `/t, d/`；偏音节计时、节拍均匀语速快；`/v/` 与 `/w/` 合并近 `/ʋ/`；`/θ, ð/` 读成齿音送气 `/t̪ʰ, d̪/`；陈述句尾偶上扬 | `thread` 听感近 tread；`version` 与 `wersion` 接近；`update` 的 t/d 卷舌回弹 |
+| 新加坡与东南亚（SG / MY / PH / VN / ID） | 亚太研发枢纽、跨境支付与电商、多区值班 | 新马偏音节计时、非卷舌、词尾爆破常收喉塞音 `/ʔ/`、双元音 `/eɪ, oʊ/` 偏平坦单元音；菲律宾偏美式卷舌但节拍均匀、`/f-p, v-b, θ-t/` 偶轻替；越/印尼元音饱满、尾辅音簇偶简化 | 新马 `commit / check` 尾音短促收喉，`data` 近 `de-ta`，`server` 不卷舌；菲律宾 `version` 偶偏 `bersion`、`three` 偏 `tree` |
 | 欧陆与东亚（EU / EA） | 欧洲开源社区、日韩与华语协作 | 虚词弱读少、元音较清晰；德/俄背景偶有词尾浊音清化；法语背景常省词首 `/h/`；东亚背景偶在辅音簇补元音 | 德/俄背景 `bug` 偏 buck、`log` 偏 lock；法语背景 `host` 偏 ost、`hash` 偏 ash |
 
-跨国团队中，印式英语最常让初期合作者卡壳，核心在三重叠加：第一，节奏偏音节计时、语速均匀，需盯紧实词动词抓主干；第二，卷舌 `t/d`、齿音替 `th` 与部分词首 `p/t/k` 不送气（如 `cache` 偏 `gash`、`thread` 偏 `tread`）易触发误匹配；第三，陈述句尾偶尔上扬，多为平叙停顿习惯，不必误判为反问或质疑。
+跨国团队中，印式英语最常让初期合作者卡壳，核心在三重叠加：第一，节奏偏音节计时、语速均匀，听时多盯实词动词抓主干；第二，卷舌 `t/d`、齿音替 `th` 与部分词首 `p/t/k` 不送气（如 `cache` 偏 `gash`、`thread` 偏 `tread`）易触发误匹配；第三，陈述句尾偶尔上扬，多为平叙停顿习惯，不必误判为反问或质疑。
 
-英式与澳式英语的解码重点是非卷舌（non-rhotic）：`worker`、`parser`、`cluster` 尾音 `r` 转为长元音或 `/ə/`；若后接元音开头词（`server is down`），`r` 复活充当连读桥梁（`ser-və-rɪz down`）。澳式额外记一条 `/eɪ/ → /aɪ/` 映射，听到 `data pipeline failed today` 即可瞬间对齐。
+英式与澳式英语的解码重点是非卷舌（non-rhotic）：`worker`、`parser`、`cluster` 尾音 `r` 转为长元音或 `/ə/`；若后接元音开头词（`server is down`），`r` 复活充当连读桥梁（`ser-və-rɪz down`）。澳式额外记一条 `/eɪ/ → /aɪ/` 映射，听到 `data pipeline failed today` 即可很快对齐。
 
-### 3.2 用 YouGlish 做 15 分钟定向口音适配
+### 3.2 新加坡与东南亚工程英语的声学对照
+
+对长期在亚太时区协作的工程师来说，新加坡（SG）与东南亚（马来西亚、菲律宾、越南、印尼）往往比英美口音出现得更频繁。这一区域的英语既不是“带口音的美式英语”，也不是单一模板，而是几套有规律的声学变体：
+
+1. **新加坡标准英语（SSE）与马来西亚英语**：底层延续英式拼读与非卷舌特征（`cluster`、`parser` 尾音不卷舌），但节奏明显偏向音节计时，语速干脆、每个音节拍子均匀，很少像美式那样把介词压成一片模糊的 `/ə/`。听觉上最值得留意的有三条：一是词尾辅音簇简化与喉塞音收口——`commit`、`check`、`rollback` 末尾的 `/t, k/` 常收成短促停顿，初听会以为漏了尾音；二是双元音单元音化——`staging`、`fail`、`node` 的 `/eɪ/` 与 `/oʊ/` 更平直，听感接近 `/e/` 与 `/o/`；三是部分多音节词的重音落点偶有差异（如 `comment`、`colleague`、`purchase` 偶带平重或后移），且新加坡同事会在正式评审（SSE）与熟人闲聊（偶尔带 `lah / lor / leh` 等语气尾词）之间自然切换，听懂节奏比背俚语更管用。
+2. **菲律宾英语（PH）**：受美式教育体系影响，拼写和卷舌 `/r/` 贴近北美，整体对中文母语者非常友好。常见声学微差集中在音节节奏更均匀、元音更饱满，以及部分说话者在快语速下把 `/f/` 与 `/p/`、`/v/` 与 `/b/`、`/θ/` 与 `/t/` 轻微靠近（例如 `feature`、`version`、`three`）。
+3. **越南（VN）与印尼（ID）工程英语**：两位区域同事在跨区联调里通常用词直接、元音清晰；越南背景工程师偶有词尾辅音省略（`build`、`test`、`cache` 尾音偏轻），印尼背景工程师的 `r` 偶带轻微弹舌，只要把注意力放在主干动词与数字上，通常一两次站会就能完全适应。
+
+可以直接在配套实验室里听五种真人感 Neural TTS 口音的同句对照：[盲听五口音实时切换（美/英/印/新加坡/菲律宾）](./playground/index.html?tab=listen)，或点开两篇亚太真声点读课文感受真实节拍：[新加坡跨区发布评审（en-SG）](./playground/index.html?tab=reader&lesson=r13) 与 [东南亚多站点排障同步（en-PH）](./playground/index.html?tab=reader&lesson=r14)。
+
+### 3.3 用 YouGlish 与五口音对照做 15 分钟定向预热
 
 接手新区域联调项目前，花 15 分钟用 YouGlish 做定向预热远胜在会里硬扛数月[[4]](https://youglish.com/)。YouGlish 索引了海量真实演讲与技术公开课，支持按词秒级定位上下文并切换 `US`、`UK`、`AUS` 标签：
 
@@ -158,7 +169,7 @@ the route to an asynchronous queue so the main thread stays responsive.
 
 花两天通勤刷 4–5 节 BBC Tim's Pronunciation Workshop 短视频，补齐连读、弱读与 `/ə/` 的口腔动作直觉[[3]](https://www.bbc.co.uk/learningenglish/english/features/pronunciation)。再用 ELSA Speak 跑一遍基础诊断[[5]](https://elsaspeak.com/)，拿到音素级量化得分。
 
-务必守住硬约束：每周只攻得分最低且最影响可懂度的 2–3 个音素，其余问题本周忽略。中文母语工程师优先级最高的前五组短板高度集中：
+实操上每周只攻 1–2 个得分最低且最影响可懂度的 2–3 个音素，其余问题本周忽略。中文母语工程师优先级最高的前五组短板高度集中：
 
 1. 长短元音混淆：`/ɪ/`（`live`, `ship`）与 `/iː/`（`leave`, `sheep`），`/ʊ/`（`full`, `pull`）与 `/uː/`（`fool`, `pool`）。
 2. 咬舌音 `/θ, ð/` 替代：把 `think`、`thread` 读成 `/s/`，或把 `this`、`that` 读成 `/z/`、`/d/`。
@@ -166,7 +177,7 @@ the route to an asynchronous queue so the main thread stays responsive.
 4. 词尾辅音吞音或拖尾补元音：吞掉 `log`/`lock` 尾音，或在后面补加 `/ə/`（`bug-uh`）。
 5. 多音节词重音错位与平调：所有音节等力平推，缺少重读山峰。
 
-即便诊断标红全部五组，第一周也只攻“重音 + `/ɪ-iː/`”，第二周再切“`/θ-ð/` + `/v-w/`”。一次改十个点会导致工作记忆过载，死磕两个点 5 天就能长出肌肉记忆。
+即便诊断标红全部五组，第一周也只攻“重音 + `/ɪ-iː/`”，第二周再切“`/θ-ð/` + `/v-w/`”。一次改十个点会导致工作记忆过载，集中练两个点 5 天就容易形成肌肉记忆。
 
 ### 4.3 第 3–13 天：每日 10 分钟定向模仿与 3 分钟独白
 
@@ -199,7 +210,7 @@ the route to an asynchronous queue so the main thread stays responsive.
 | deterministic | /dɪˌtɜːr.mɪˈnɪs.tɪk/ | de-ter-mi-NIS-tic | 主重音前移至 DE 或停在 TER | -ic 后缀词主重音稳落倒数第二音节 |
 | telemetry | /təˈlem.ə.tri/ | te-LEM-e-try | 受 tele- 干扰念成 TE-le-me-try | 与 geometry 同属 -metry 族，重读倒数第三音节 |
 | asynchronous | /eɪˈsɪŋ.krə.nəs/ | a-SYN-chro-nous | 四音节平调，或重音滑向 chro | 同步 synchronous 为 SYN-chro-nous，均重读 SYN |
-| cache | /kæʃ/ | 单音节，同 cash | 念成 /keɪʃ/、/kætʃ/ 或双音节 ca-che | 与“现金”cash 完全同音，绝不发 /tʃ/ |
+| cache | /kæʃ/ | 单音节，同 cash | 念成 /keɪʃ/、/kætʃ/ 或双音节 ca-che | 与“现金”cash 完全同音，不发 /tʃ/ |
 | nginx | /ˌen.dʒɪnˈeks/ | EN-gine-EX | 按字母直拼念成 en-ginks | 官方标准读法即 Engine X |
 | daemon | /ˈdiː.mən/ | DEE-mon | 拆拼念成 dai-mon 引发拼写混淆 | 权威词典首选与 demon 同音，少数读 DAY-mon |
 | tuple | /ˈtuː.pəl/ 或 /ˈtʌp.əl/ | TOO-ple / TUP-le | 尾音读成重重的 pool | 两种主流读法在社区均通行，选一种保持一致即可 |
@@ -219,8 +230,8 @@ the route to an asynchronous queue so the main thread stays responsive.
 | full vs fool | /fʊl/ vs /fuːl/ | “The queue is full” 听成不礼貌词 | full 双唇微圆短促；fool 双唇前突收紧 |
 | cache vs catch | /kæʃ/ vs /kætʃ/ | “We need to cache/catch the error” | cache 为持续气流摩擦 /ʃ/；catch 先阻断再破擦 /tʃ/ |
 | route vs root | /raʊt/（美）vs /ruːt/ | “Check the route/root access” | 后端与网络工程师统一把 route 读作 /raʊt/，与 root 零碰撞物理隔离 |
-| sheet vs shit | /ʃiːt/ vs /ʃɪt/ | “Open the benchmark sheet” | 职场高危雷区：说表格 sheet 务必把长元音 /iː/ 拉足 |
-| sink vs think | /sɪŋk/ vs /θɪŋk/ | 流计算评审“downstream sink”与“I think” | 发 think 时舌尖轻触上下齿间，即可与 /s/ 彻底拉开 |
+| sheet vs shit | /ʃiːt/ vs /ʃɪt/ | “Open the benchmark sheet” | 职场高危雷区：说表格 sheet 时把长元音 /iː/ 拉足 |
+| sink vs think | /sɪŋk/ vs /θɪŋk/ | 流计算评审“downstream sink”与“I think” | 发 think 时舌尖轻触上下齿间，即可与 /s/ 清晰拉开 |
 | log vs lock | /lɑːɡ/ vs /lɑːk/ | “The log/lock is blocking writes” | 浊辅音 /ɡ/ 前的元音明显比清辅音 /k/ 前更长，尾音喉部微振 |
 | pull vs pool | /pʊl/ vs /puːl/ | “Image pull” vs “Connection pool” | pool 双唇收紧拉长，pull 短促松弛，避免拉镜像与连接池撞车 |
 
@@ -398,7 +409,7 @@ Arch F: "Oh, a deterministic scheduler architecture. Crystal clear, please conti
 ```
 
 碰撞复盘：英语大脑检索多音节词先按重音轮廓分桶。把 `AR-ki-tek-cher` 念成 `ar-CHI-tec-ture`（且 `ch` 念 `/tʃ/`），又连带把 `develop` 与 `deterministic` 的主重音全部前移，等于连续算错三次哈希桶，对方只能误以为音频丢包。
-当场纠偏脚本：被打断时切忌原速重念，立刻放慢 30%、拉高主重音并在聊天框同步敲字——`"Good catch, let me slow down: de-VEL-op / AR-ki-tek-cher / de-ter-mi-NIS-tic. I also dropped all three terms in the chat."`
+当场纠偏脚本：被打断时别按原速重念，顺势放慢 30%、拉高主重音并在聊天框同步敲字——`"Good catch, let me slow down: de-VEL-op / AR-ki-tek-cher / de-ter-mi-NIS-tic. I also dropped all three terms in the chat."`
 
 ### Case 4：第 1 天 vs 第 14 天 90 秒基准录音的完整对比复盘实录
 
@@ -435,9 +446,41 @@ across regions.
 | 平调无核重音 | 指标句直线平推，核心数字不显眼 | 划 `/` 气口，核重音主动抬高半阶并略放慢 | `FORTY percent` 与 `MORE than HALF` 波峰清晰 | 达标（语调项 54% → 79%） |
 | 虚词全重读 | `for/of/to/can` 全按强读念满 | 按弱读音团 `fə-raʊər / tə-wən / we kən` 整体跟读 | 虚词退入谷底，实词自动凸显，句拍自然 | 基本达标（紧张时偶回弹，下月保持） |
 | 多音节重音跑偏 | 5 个高频术语主重音全偏或平摊 | Cambridge 核音，捆绑 `-ic / -metry` 规则连跟 5 天 | `de-VEL-op / AR-ki-tek-cher / te-LEM-e-try` 等 5 词全中 | 达标（重音项 64% → 88%） |
-| `/θ, v/` 与换气 | `thread` 偏 `sread`、`version` 偏 `wersion`；28 词喘气 | 镜前固化咬舌/咬唇动作；强制每 4–5 词在 `/` 换气 | `/v/` 稳定可辨；`/θ/` 中速稳定、极快偶回弹；长句从容 | 达标（综合可懂度 62% → 82%） |
+| `/θ, v/` 与换气 | `thread` 偏 `sread`、`version` 偏 `wersion`；28 词喘气 | 镜前固化咬舌/咬唇动作；每 4–5 词在 `/` 处稳定换气 | `/v/` 稳定可辨；`/θ/` 中速稳定、极快偶回弹；长句从容 | 达标（综合可懂度 62% → 82%） |
 
 总投入不足 3 小时，收益集中在最关键的一跃：把输出从“同事需要分心猜词”推过“一次听懂、专注讨论技术方案”的工程及格线。第 14 天收尾后，只需把尚未完全固化的高速 `/θ/` 回弹与虚词紧张强读带入下一轮两周微循环即可。
+
+### Case 5：新加坡 / 马尼拉 / 旧金山三地发布评审会——五口音同屏听觉对照（示意）
+
+场景背景：周五 10:00 SGT（马尼拉同为 10:00、旧金山周四 18:00 PDT），三地工程师联合评审支付网关新版本灰度方案。参会人包括新加坡基础设施负责人 Wei（SSE 口音）、马尼拉值班负责人 Bea（菲律宾口音）与旧金山平台工程师 Sam（美式快语速）。
+
+```text
+[Wei - Singapore]
+"Morning all. Staging checks passed, so we can start the ten-percent canary in Singapore
+at two pm. If error rate stays flat, we'll proceed to Jakarta and Manila. Can?"
+
+[Bea - Manila]
+"On our side, the third-party bank webhook has a maintenance window around three thirty.
+If we shift the Manila rollout to four thirty, our on-call team can monitor the full version
+switch cleanly."
+
+[Sam - San Francisco]
+"Got it — gonna update the rollout doc right now so everybody's looking at the same
+timestamps. Let's make sure the rollback threshold's pinned at one percent."
+```
+
+同一场 45 秒的同步里，三种声学滤镜同时出现。下面这张对照表把最容易让人愣住的 6 处听感直接拆开：
+
+| 说话人（口音） | 原文词块 | 真实会议听感特征 | 快速解码锚点 |
+| --- | --- | --- | --- |
+| Wei（新加坡 SSE） | `Staging checks passed` | `Staging` 元音平直近 `ste-jing`；`checks passed` 尾辅音簇收得轻且短 | 盯主干动词 `passed`，不指望听到拖长爆破尾音 |
+| Wei（新加坡 SSE） | `...Manila. Can?` | 句尾干脆一句 `Can?`（上扬确认） | 等同美式 `Does that work for everyone?`，不是语气生硬 |
+| Bea（菲律宾 PH） | `third-party ... version` | 节拍均匀清晰；`third` 偶轻近 `tird`，`version` 唇齿音偶偏轻 | 靠前后词块 `bank webhook` / `switch` 秒级补全 |
+| Bea（菲律宾 PH） | `around three thirty` | 元音颗粒感很强、少吞音，数字非常清楚 | 菲律宾同事报时间与百分比通常比美式更好辨认 |
+| Sam（北美 US） | `gonna update ... right now` | `going to` 压成 `gonna`，`right now` 失爆成 `rai(t) now` | 按弱读音团整体识别，不逐词找 `to` |
+| Sam（北美 US） | `threshold's pinned at one` | `pinned at` 辅元连读成 `pin-dæt`，`at` 弱读近 `/ət/` | 盯核重音 `ONE per-CENT`，锁定阈值数字 |
+
+复盘感受：很多人之所以觉得“美音听得懂、一进亚太跨区会就发懵”，并不是词汇不够，而是大脑只装了一套美式弱读滤镜。把新加坡的“平直元音 + 短喉塞尾音 + 务实 `Can?`”和菲律宾的“等拍美式卷舌 + 清晰数字”补进听觉对照表，再配合实验室的 [五口音盲听台](./playground/index.html?tab=listen) 与 [新加坡点读课文](./playground/index.html?tab=reader&lesson=r13) 连听两遍，三地同屏切麦时耳朵会顺畅得多。
 
 ## 工程英语落地 Runbook
 
@@ -446,7 +489,7 @@ across regions.
 - [ ] **补齐五大音变声学直觉**：在 BBC Tim's Pronunciation Workshop 连看 5 节连读、失爆与 `/ə/` 弱读短视频并跟读短句。
 - [ ] **自测 12 个高危技术词**：对照 5.1 节在 Cambridge Dictionary 核听标准音，摘出念错的词连续三天出声纠偏。
 - [ ] **隔离最小对立对撞车词**：集中朗读 `cache/catch`、`live/leave`、`full/fool`、`log/lock`、`sink/think`、`sheet/shit`，并将 `route` 固定读为 `/raʊt/`。
-- [ ] **执行 15 分钟多口音适配**：在 YouGlish 切 `US`/`UK`/`AUS` 各听 5 条高频技术词真例，另听一段 10 分钟印式或欧陆技术演讲并记下 3 条音变规律。
+- [ ] **执行 15 分钟五口音适配**：打开实验室 [盲听五口音台](./playground/index.html?tab=listen)，挑 3 道题连续切换美/英/印/新加坡/菲律宾五种原声，再在 YouGlish 补听 5 个项目高频词，记下最让你意外的 3 条音变规律。
 - [ ] **运行两周每日 10 分钟循环**：连续 10 个工作日执行“5 分钟 YouGlish 跟读 + 3 分钟无稿技术独白录音 + 2 分钟回听纠偏”。
 - [ ] **会前斜杠标注意群停顿**：下次站会或评审前，给准备发言的 3 句话划出 `/` 气口并大写标出核重音，开麦前低声读两遍。
 - [ ] **完成第 14 天 AB 盲听验收**：复录同一 90 秒脚本存为 `day14-check`，与第 0 天交替回听验收清晰度，再切入下一轮 2 个薄弱音素。

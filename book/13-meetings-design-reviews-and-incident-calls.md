@@ -6,7 +6,7 @@
 
 - **同步语音会议是接口调度，而非即兴散文演讲**：把 30 分钟跨国会议拆成开场定调、讨论切入、澄清异议、收口落责四个标准接口，每个接口固化 2 到 3 条词块反射，就能在高压语音流里稳健接招。
 - **听不清时大方降级确认，比假装听懂更显专业**：微笑点头硬扛是跨国协作里最贵的隐性 Bug；用定点重述、聊天框文字兜底和复述确认（Paraphrase Check）三道护栏，可以把需求偏差当场归零。
-- **故障桥接会执行航空管制语法**：线上高压语音会禁用客套寒暄与模糊代词，强制采用“人名/角色 + 动词 + 量化数字 + 截止时间 + 复读确认（Read-back）”机制，确保关键操作零歧义。
+- **故障桥接会执行航空管制语法**：线上高压语音会里客套寒暄和模糊代词容易拖慢节奏，更实用的做法是用“人名/角色 + 动词 + 量化数字 + 截止时间 + 复读确认（Read-back）”机制，确保关键操作零歧义。
 - **发言权靠会前卡位和会末收口赢得**：会前在议程文档认领槽位、会中举手配合聊天框短预告排队、会末 20 秒主动复述结论并发 5 行书面 Recap，能以最低心理负荷建立稳定的技术可见度。
 
 ## 跨时区技术会议四段标准节拍与 15 条高频功能表达
@@ -141,7 +141,7 @@ Lin:  Got it, thanks for clarifying!
 
 ### 第一步：3 秒内判定失真源，拒绝微笑硬扛
 
-连续 3 秒没跟上时立即分流：漏单个槽位（数字、服务名、日期）就定点重述；懂七成但边界模糊就直接用自己的话复述核对。凡涉及上线窗口、迁移方向、权限与归属，绝不凭上下文盲猜。
+连续 3 秒没跟上时立即分流：漏单个槽位（数字、服务名、日期）就定点重述；懂七成但边界模糊就直接用自己的话复述核对。凡涉及上线窗口、迁移方向、权限与归属，不凭上下文盲猜。
 
 ### 第二步：定点请求重述（上限两轮）
 
@@ -154,7 +154,7 @@ Lin:  Got it, thanks for clarifying!
 
 ### 第三步：两遍仍未听清，立即切文字信道
 
-二次重述仍未听清时绝不死磕第三遍——UDP 语音持续丢包就切 TCP 文字信道：
+二次重述仍未听清时没必要在语音里硬磨第三遍——UDP 语音持续丢包就切 TCP 文字信道：
 
 - **请对方敲词**：`My audio is still fuzzy on that name — could you drop that term in the chat?`
 - **请对方贴链接**：`Could you paste the ticket ID or PR link in chat so I can follow along?`
@@ -166,7 +166,7 @@ Lin:  Got it, thanks for clarifying!
 
 - **核对范围**：`Just to make sure we're on the same page: v1 stays until July 1, and only new traffic moves to v2, right?`
 - **核对交付**：`So to confirm my action item: I'll add the circuit breaker by Wednesday, correct?`
-- **核对否定词**：`Let me double-check: we do NOT need to backfill historical rows before launch, right?`（弱读环境下 `can/can't`、`do/don't` 易混，高危动作务必重读 `NOT`。）
+- **核对否定词**：`Let me double-check: we do NOT need to backfill historical rows before launch, right?`（弱读环境下 `can/can't`、`do/don't` 易混，高危操作记得重读 `NOT`。）
 
 ## 高压故障桥接会指令流：航空管制式复读确认
 
@@ -504,7 +504,7 @@ partition; dashboards refresh by 14:00 UTC. Blocked only on upstream schema chec
 全英文会议最尴尬的时刻往往不在技术辩论，而在正式开讲前两分钟的冷场，以及评审会上把不同意见说得太冲。把下面三套轻巧的口语部件收进口袋，开场与交锋都会立刻松弛下来：
 
 1. **会前 2 分钟自然破冰（替代干巴巴的 `Hi, how are you?`）**：提前进房间发现同事已经在里面，笑一句 `Oh, you beat me to it! I thought I'd be the first one here.`；聊起本周很忙，用 `It's been a long week, and it's only Wednesday.` 或 `I've had back-to-back meetings all morning.`；顺手接住对方吐槽用 `Tell me about it!`（可不是嘛，太有同感）。轮到你第一位正式开场时，用 `Just to kick things off, let me walk through...` 替代生硬的 `I will start`。
-2. **用“感官动词 + 程度副词”给否定意见调低火药味**：评审中直接抛 `This design is wrong.` 极易触发防卫反应。改用感官系动词（`look` / `sound` / `seem` / `feel`）叠加弱程度副词（`a bit` / `a little` → `quite` / `pretty` → `really`），立刻把对抗翻译成客观观察：把 `is wrong` 换成 `looks a bit unclear`，把 `is good` 升级为 `sounds really promising`。唯一语法红线：感官系动词后接形容词，绝不接副词（`sounds good` 正确，`sounds well` 错误）。
+2. **用“感官动词 + 程度副词”给否定意见调低火药味**：评审中直接抛 `This design is wrong.` 极易触发防卫反应。改用感官系动词（`look` / `sound` / `seem` / `feel`）叠加弱程度副词（`a bit` / `a little` → `quite` / `pretty` → `really`），立刻把对抗翻译成客观观察：把 `is wrong` 换成 `looks a bit unclear`，把 `is good` 升级为 `sounds really promising`。唯一要留意的语法点：感官系动词后接形容词，不接副词（`sounds good` 正确，`sounds well` 错误）。
 3. **讨论方案利弊用 `may / might / could` 留出讨论空间**：事情尚未定案时少用一锤定音的 `will` 与 `definitely`。有依据的可能性用 `may`（`This rollout may affect legacy clients.`）；信息不全、试探性提醒用 `might`（`We might need to push the cutover by a day.`）；最适合架构评审拆解双面权衡的是 `could`（`Option A could cut storage costs, though it could also increase replication lag.`）——既讲透利弊，又给团队留出共同决策的呼吸感。
 4. **发言权交接与确认跟上思路**：接管或让出麦用 `have the floor` / `hand the floor to [Name]`，顺带插话补充用 `chime in`；没听清时礼貌请对方重过一遍用 `Sorry, could you run that by me again?`；复述对齐前用 `Just to make sure I'm following—you mean...?`（`following` 在这里指跟上了逻辑思路，而非照单执行）。
 
@@ -516,7 +516,7 @@ partition; dashboards refresh by 14:00 UTC. Blocked only on upstream schema chec
 - [ ] **会前 10 分钟写 3 条短提纲**：参加站会或评审前只写 3 条动词开头的英文短句（现状、风险、诉求），不写逐字稿。
 - [ ] **主场议题提前 2 小时占槽位**：涉及你负责的模块时，提前在议程文档写下 2 条英文要点并署名认领发言时段。
 - [ ] **预先校准实时字幕**：提前测好视频会议软件的英文 Live Captions 快捷键，同时坚持对数字和服务名做二次核实。
-- [ ] **连续 5 场守住“零假装听懂”红线**：上线窗口、接口契约或回滚边界没听清时，10 秒内触发定点重述、聊天框打字或 Paraphrase Check。
+- [ ] **连续 5 场养成“没听清就直接确认”的习惯**：上线窗口、接口契约或回滚边界没听清时，10 秒内触发定点重述、聊天框打字或 Paraphrase Check。
 - [ ] **完成 3 遍故障桥接 Read-back 录音**：照本文 90 秒故障脚本朗读回听 3 遍，把 `Quick status check`、`Blast radius`、`Hold off on config edits`、`Copy, I'm ... ETA ...` 练成反射。
 - [ ] **实战一次“举手 + 短预告”切入**：本周在快节奏跨团队讨论里用 `+1, want to flag ... after [Name]` 完成一次平滑借道发言。
 - [ ] **每周发 1 次 5 行书面 Recap**：主动承担 1 场英文会议结尾 20 秒口头收口，10 分钟内发出带 Decision、Owner、Due Date 的 5 行 Recap。

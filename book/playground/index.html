@@ -433,7 +433,7 @@
         <div class="brand-icon" aria-hidden="true">✏️</div>
         <div>
           <h1>程序员英语手绘交互实验室</h1>
-          <p>360 条真人感 Neural TTS（美/英/印三口音）· 单句点读与 1.2× 跟读停顿 · 锁屏耳机切句 · 9 大训练台</p>
+          <p>408 条真人感 Neural TTS（美/英/印/新/东南亚五口音）· 单句点读与 1.2× 跟读停顿 · 锁屏耳机切句 · 9 大训练台</p>
         </div>
       </div>
       <div class="top-actions">
@@ -446,7 +446,7 @@
     <div class="audio-bar" role="region" aria-label="全局语音播放控制条">
       <div class="audio-status">
         <span class="wave-dot" id="waveDot"></span>
-        <span id="audioLabel"><strong>Neural TTS 就绪</strong>：点击任意课文句子或 🔊 按钮即刻播放自然原声（360 条离线 MP3）</span>
+        <span id="audioLabel"><strong>Neural TTS 就绪</strong>：点击任意课文句子或 🔊 按钮即刻播放自然原声（408 条离线 MP3）</span>
       </div>
       <div class="audio-controls">
         <span class="muted">倍速</span>
@@ -468,29 +468,30 @@
 
     <!-- 9 Tabs -->
     <nav class="tabs" role="tablist" aria-label="训练台切换">
-      <button class="tab-btn active" data-tab="reader" type="button">📖 点读精读馆 (12)</button>
-      <button class="tab-btn" data-tab="listen" type="button">🎧 盲听多口音 (20)</button>
+      <button class="tab-btn active" data-tab="reader" type="button">📖 点读精读馆 (14)</button>
+      <button class="tab-btn" data-tab="listen" type="button">🎧 盲听五口音 (20)</button>
       <button class="tab-btn" data-tab="shadow" type="button">🎙️ 影子跟读 + 录音 (12)</button>
       <button class="tab-btn" data-tab="flash" type="button">🌊 画面闪卡 (50)</button>
-      <button class="tab-btn" data-tab="clinic" type="button">🩺 语气与时态诊所 (30)</button>
+      <button class="tab-btn" data-tab="clinic" type="button">🩺 语气与时态诊所 (34)</button>
       <button class="tab-btn" data-tab="shell" type="button">🪜 脱壳四法 (20)</button>
-      <button class="tab-btn" data-tab="chunks" type="button">⚡ 高频句块 (100)</button>
+      <button class="tab-btn" data-tab="chunks" type="button">⚡ 高频句块 (106)</button>
       <button class="tab-btn" data-tab="cefr" type="button">🎯 CEFR 自测 (16)</button>
       <button class="tab-btn" data-tab="roadmap" type="button">📅 双轨打卡表</button>
     </nav>
 
-    <!-- TAB 0 (DEFAULT): NCE-STYLE POINT-AND-READ & ESSAY READER (12) -->
+    <!-- TAB 0 (DEFAULT): NCE-STYLE POINT-AND-READ & ESSAY READER (14) -->
     <section class="panel active" id="panel-reader">
       <div class="card">
         <div class="row-between" style="margin-bottom:10px;">
           <div>
-            <h2 class="sec-title">📖 单句点读精读馆 · 散文与工程长文 <span class="pill green" id="readerStat">0 / 12 已精读</span></h2>
+            <h2 class="sec-title">📖 单句点读精读馆 · 散文与工程长文 <span class="pill green" id="readerStat">0 / 14 已精读</span></h2>
             <p class="sec-sub">点任意句子即刻单句点读；开启「跟读模式」后每句播完自动停顿 1.2× 本句时长供你开口复述；支持「模糊盲听 / 仅中文回译」与文末仿写练习本。</p>
           </div>
           <div class="row-gap" id="readerGroupBtns">
-            <button class="btn xs active" data-rg="all" type="button">全部 (12)</button>
+            <button class="btn xs active" data-rg="all" type="button">全部 (14)</button>
             <button class="btn xs" data-rg="经典散文体" type="button">经典散文体 (6)</button>
             <button class="btn xs" data-rg="工程实战课文" type="button">工程实战课文 (6)</button>
+            <button class="btn xs" data-rg="亚太跨区实战" type="button">亚太跨区实战 (2)</button>
           </div>
         </div>
 
@@ -506,8 +507,8 @@
       <div class="card">
         <div class="row-between">
           <div>
-            <h2 class="sec-title">🎧 盲听连读挖空 &amp; 三口音实战台 <span class="pill blue" id="listenStat">0 / 20 已攻克</span></h2>
-            <p class="sec-sub">先不看文字直接盲听（前 10 题支持 🇺🇸 美式 / 🇬🇧 英式 / 🇮🇳 印式实时切换对比），填出被连读弱读吞掉的关键词块，再核对声学拆解。</p>
+            <h2 class="sec-title">🎧 盲听连读挖空 &amp; 五口音实战台 <span class="pill blue" id="listenStat">0 / 20 已攻克</span></h2>
+            <p class="sec-sub">先不看文字直接盲听（前 10 题支持 🇺🇸 美式 / 🇬🇧 英式 / 🇮🇳 印式 / 🇸🇬 新加坡 / 🇵🇭 东南亚(菲) 五口音实时切换对比），填出被连读弱读吞掉的关键词块，再核对声学拆解。</p>
           </div>
           <div class="row-gap">
             <button class="btn sm" id="listenPrev" type="button">← 上一题</button>
@@ -564,8 +565,8 @@
       <div class="card">
         <div class="row-between">
           <div>
-            <h2 class="sec-title">🩺 工程英语语气与时态排雷诊所 <span class="pill amber" id="clinicStat">0 / 30 已答对</span></h2>
-            <p class="sec-sub">30 道真实踩坑改写题：工程四时态防误会、have done 排障推因与复盘、may/might/could、感官动词语气调音、Code Review 去攻击性与跨文化软拒绝。每题附高分原声朗读。</p>
+            <h2 class="sec-title">🩺 工程英语语气与时态排雷诊所 <span class="pill amber" id="clinicStat">0 / 34 已答对</span></h2>
+            <p class="sec-sub">34 道真实踩坑改写题：工程四时态防误会、have done 排障推因与复盘、may/might/could、感官动词语气调音、Code Review 去攻击性、新加坡/东南亚用词避坑与跨文化软拒绝。每题附高分原声朗读。</p>
           </div>
           <div class="row-gap">
             <button class="btn sm" id="clinicPrev" type="button">← 上一题</button>
@@ -601,8 +602,8 @@
       <div class="card">
         <div class="row-between">
           <div>
-            <h2 class="sec-title">⚡ 程序员 100 条高频实战句块库 <span class="pill blue" id="chunkCount">显示 100 / 100 条</span></h2>
-            <p class="sec-sub">覆盖 9 大真实工作场景（含催进度、求配合、忙闲边界、会议控场与 Small Talk），每条附「❌ 中式避坑对比 + 🔊 真人原声 + 📋 一键复制 + ⭐ 收藏」。</p>
+            <h2 class="sec-title">⚡ 程序员 106 条高频实战句块库 <span class="pill blue" id="chunkCount">显示 106 / 106 条</span></h2>
+            <p class="sec-sub">覆盖 10 大真实工作场景（含催进度、求配合、忙闲边界、新加坡/东南亚跨区协作、会议控场与 Small Talk），每条附「❌ 中式避坑对比 + 🔊 真人原声 + 📋 一键复制 + ⭐ 收藏」。</p>
           </div>
           <input type="text" id="chunkSearch" placeholder="按英文/中文/场景关键词过滤..." style="width: 240px;" />
         </div>
@@ -1279,12 +1280,14 @@
         }
       });
 
-      const accentLabels = { us: '🇺🇸 美式英语', uk: '🇬🇧 英式英语', in: '🇮🇳 印式英语' };
+      const accentLabels = { us: '🇺🇸 美式', uk: '🇬🇧 英式', in: '🇮🇳 印式', sg: '🇸🇬 新加坡', ph: '🇵🇭 东南亚(菲)' };
+      const availableAccents = it.multi ? Object.keys(it.audios || {}).filter(k => accentLabels[k]) : [];
+      if (it.multi && !availableAccents.includes(state.listenAccent)) state.listenAccent = availableAccents[0] || 'us';
       const multiControls = it.multi
         ? `<div class="row-gap">
-             ${['us', 'uk', 'in'].map(ac => `<button class="btn sm ${state.listenAccent === ac ? 'primary' : ''}" data-ac="${ac}" type="button">🔊 ${accentLabels[ac]}</button>`).join('')}
+             ${availableAccents.map(ac => `<button class="btn sm ${state.listenAccent === ac ? 'primary' : ''}" data-ac="${ac}" type="button">🔊 ${accentLabels[ac]}</button>`).join('')}
            </div>`
-        : `<button class="btn sm primary" id="listenPlaySingle" type="button">🔊 播放自然原声 (${esc(it.voice.includes('GB') ? '英式' : it.voice.includes('IN') ? '印式' : '美式')})</button>`;
+        : `<button class="btn sm primary" id="listenPlaySingle" type="button">🔊 播放自然原声 (${esc(it.voice.includes('GB') ? '英式' : it.voice.includes('IN') ? '印式' : it.voice.includes('SG') ? '新加坡' : it.voice.includes('PH') ? '东南亚' : '美式')})</button>`;
 
       document.getElementById('listenStage').innerHTML = `
         <div class="card-soft">
@@ -1292,7 +1295,7 @@
             <div class="row-gap">
               <span class="pill blue">第 ${idx + 1} / ${items.length} 题</span>
               <span class="pill">${esc(it.tag)}</span>
-              ${it.multi ? '<span class="pill purple">支持美/英/印三口音实时对比</span>' : ''}
+              ${it.multi ? '<span class="pill purple">支持美/英/印/新/东南亚五口音对比</span>' : ''}
               ${state.listenSolved[it.id] ? '<span class="pill green">✓ 已攻克</span>' : ''}
             </div>
             ${multiControls}

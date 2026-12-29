@@ -9,21 +9,21 @@
 - **PR 描述与 Issue 是跨时区上下文容器**：按 Why / What / How Tested / Risk & Rollback 四段交付 PR，Issue 给齐最小复现步骤与环境，把多轮跨夜问询压成一轮合入。
 - **工程英文以主动语态、短句与量化事实为标准**：砍掉名物化注水与被动官腔，每句聚焦单一事实且不超 25 词；评论来回超过 3 轮未收敛时，立即切 10 分钟语音对齐并回写结论。
 
-## Git Commit Message 祈使句铁律与 Conventional Commits 实战
+## Git Commit Message 祈使句惯例与 Conventional Commits 实战
 
 本地随手敲下 `fixed bug`、`update code`、`modify logic`、`for review` 省了五秒钟，却会在多人协作、线上回滚与 `git bisect` 定位回归时成倍讨回。面对凌晨三点的一串 `update logic`，维护者除了硬啃几百行 diff 别无选择。工程界对提交信息的共识沉淀为两套互补规范：Chris Beams 的 Git Commit 七条规范[[1]](https://cbea.ms/git-commit/)与 Conventional Commits 1.0.0 规范[[2]](https://www.conventionalcommits.org/en/v1.0.0/)。
 
-### 祈使句铁律与 50/72 字符纪律
+### 祈使句惯例与 50/72 字符格式
 
 中文母语者常按“汇报已完成工作”的直觉写过去时（`Fixed null pointer`），但 Git 自动生成的记录始终使用动词原型的祈使句（`Merge branch 'release/v2.4'`、`Revert "..."`）。因为每条 commit 代表一组可被 apply 或 cherry-pick 的补丁指令，应该读作对代码库下达的操作命令。套用 Chris Beams 的检验公式[[1]](https://cbea.ms/git-commit/)——把标题填入 `If applied, this commit will <subject>`，读通才算过关：`prevent token replay on retry` 通顺，而过去时 `fixed`、三单 `prevents`、分词 `fixing` 全都语法断裂。
 
-配套三条格式纪律[[1]](https://cbea.ms/git-commit/)：标题理想长度不超过 50 字符、硬上限 72 字符，防列表截断；标题末尾不加句号；标题与正文空一行，正文按 72 字符折行。
+配套三条常见格式习惯[[1]](https://cbea.ms/git-commit/)：标题理想长度不超过 50 字符、硬上限 72 字符，防列表截断；标题末尾不加句号；标题与正文空一行，正文按 72 字符折行。
 
 ### Conventional Commits 1.0.0 与版本联动
 
 祈使句前加上 `<type>[optional scope][!]: <description>` 即构成 Conventional Commits 1.0.0[[2]](https://www.conventionalcommits.org/en/v1.0.0/)：`feat` 新增对外能力（SemVer MINOR）；`fix` 修复缺陷（PATCH）；`refactor` 行为等价重构；`perf` 性能优化；`test` / `docs` / `ci` / `build` / `chore` 覆盖测试与基建；冒号前加 `!` 或页脚写 `BREAKING CHANGE:` 宣告破坏性变更（MAJOR）。
 
-![Commit Message 祈使句铁律：像给代码库下指令，而不是写过去时日记](assets/10-commits-prs-and-code-review/fig-01.svg)
+![Commit Message 的祈使句惯例：像给代码库下指令，而不是写过去时日记](assets/10-commits-prs-and-code-review/fig-01.svg)
 
 ### 八组低信息量反例与专业 Commit 对照
 
@@ -40,7 +40,7 @@
 | 依赖升级 | `update deps` | `build(deps): bump openssl from 3.2.1 to 3.2.4` | 用 `bump` 给出版本起止区间 |
 | 破坏兼容 | `for review` | `feat(api)!: return ISO-8601 timestamps in orders` | 加 `!` 预警不兼容契约改动 |
 
-### Body 解释 Why，绝不复述 Diff
+### Body 解释 Why，不必复述 Diff
 
 `git diff` 已经逐行展示了 What，Commit Body 必须回答代码本身说不清的三件事：旧实现出了什么问题、为什么放弃了其他备选方案、以及改动依赖什么约束。下面是一条完整多行范本：
 
@@ -71,16 +71,16 @@ Fixes #418
 
 Erin Meyer 在《The Culture Map》中对负向反馈直接度的拆解[[8]](https://erinmeyer.com/books/the-culture-map/)与 Edward T. Hall 的高低语境模型[[9]](https://en.wikipedia.org/wiki/High-context_and_low-context_cultures)均说明：跨文化协作中，既不能缺缓和词而显冒犯，也不能太含蓄而模糊边界。
 
-Google Engineering Practices 定下了行业底线：始终评论代码，绝不针对开发者个人（Comment on the code, not the developer）[[3]](https://google.github.io/eng-practices/review/reviewer/comments.html)。仿照 IETF RFC 2119 用 `MUST`、`SHOULD`、`MAY` 区分规范等级的思路[[10]](https://datatracker.ietf.org/doc/html/rfc2119)，在评论前显式加严重度前缀即可彻底消除“必不必须改”的猜测。
+Google Engineering Practices 定下了行业共识：只针对代码讨论，不对开发者个人下判断（Comment on the code, not the developer）[[3]](https://google.github.io/eng-practices/review/reviewer/comments.html)。仿照 IETF RFC 2119 用 `MUST`、`SHOULD`、`MAY` 区分规范等级的思路[[10]](https://datatracker.ietf.org/doc/html/rfc2119)，在评论前显式加严重度前缀即可彻底消除“必不必须改”的猜测。
 
 ![高情商 Code Review 改写对照：对代码不留情，对作者不攻击](assets/10-commits-prs-and-code-review/fig-02.svg)
 
 ### 四类评审意图与严重度前缀体系
 
 1. **命名与风格微调（`Nit:` / `Optional:`）**：`Nit` 源自 `nitpick`。加上前缀即明示“采纳更好，不改也完全不阻塞合入”。把命令式的 `Rename this variable, it's bad.` 改为 `Nit: consider renaming x to retryCount for clarity.`，既守住了可读性，又把最终决定权体面留给作者。
-2. **指出潜在 Bug 与安全隐患（`Blocking:` / `Bug:`）**：原则性缺陷绝不绕弯子，关键是把主语从 `You` 换成代码行为。把 `You forgot to handle nil here.` 改写成 `Blocking: what happens if resp is nil on timeout? This line looks like it would panic.`，用故障后果说话，作者会立刻聚焦修复而不是忙着辩解。
+2. **指出潜在 Bug 与安全隐患（`Blocking:` / `Bug:`）**：原则性缺陷不必绕弯子，关键是把主语从 `You` 换成代码行为。把 `You forgot to handle nil here.` 改写成 `Blocking: what happens if resp is nil on timeout? This line looks like it would panic.`，用故障后果说话，作者会立刻聚焦修复而不是忙着辩解。
 3. **建议更优实现路径（`Suggestion:`）**：用开放问句亮出工程收益，取代审讯式反问。把 `Why didn't you use a map?` 改写成 `Suggestion: would a map simplify lookup here and avoid O(n) scans on large batches?` 改动在三行以内时，直接附 GitHub 的 `suggestion` 代码块，让作者一键采纳。
-4. **未看懂意图或怀疑存在隐藏约束（`Question:`）**：古怪分支背后常藏着历史兼容或协议特例。切忌扔下一句 `This makes no sense.`，改用先问后判的 `Question: could you help clarify why we skip validation in this branch?` 若对方解释成立，再顺手补一句 `Makes sense — worth a brief inline comment so future readers don't remove it.`
+4. **未看懂意图或怀疑存在隐藏约束（`Question:`）**：古怪分支背后常藏着历史兼容或协议特例。尽量避免只扔下一句 `This makes no sense.`，改用先问后判的 `Question: could you help clarify why we skip validation in this branch?` 若对方解释成立，再顺手补一句 `Makes sense — worth a brief inline comment so future readers don't remove it.`
 
 ### 六个高频评审场景补充改写
 
@@ -95,7 +95,7 @@ Google Engineering Practices 定下了行业底线：始终评论代码，绝不
 
 Google Engineering Practices 同样强调正向反馈的价值[[3]](https://google.github.io/eng-practices/review/reviewer/comments.html)：看到清晰的抽象或扎实的边界测试时，留一句具体真诚的肯定，能持续降低后续评审的协作摩擦。
 
-记住三条句法降噪杠杆：第一，主语去人化（把 `You` / `Your` 换成 `This function`、`The retry loop` 或 `We`）；第二，用 `Could we...` / `Would it make sense to...` 软化语气，同时靠 `Blocking:` 守住质量红线；第三，每条批评都绑定具体失败后果或最小改法，绝不丢出空泛的 `This is messy`。
+记住三条句法降噪杠杆：第一，主语去人化（把 `You` / `Your` 换成 `This function`、`The retry loop` 或 `We`）；第二，用 `Could we...` / `Would it make sense to...` 软化语气，同时靠 `Blocking:` 守住代码质量边界；第三，每条批评都绑定具体失败后果或最小改法，避免只丢出一句空泛的 `This is messy`。
 
 ## 跨时区 PR 描述与 GitHub Issue 自包含写作
 
@@ -208,7 +208,7 @@ nil guard and regression test if the expected behavior above looks right.
 
 ## 发送前十秒情绪自检与评论升级防线
 
-赶版本或刚处理完线上告警时，手指往往比理智快半拍。按下 Comment 或 Request changes 前强迫自己停顿十秒过完三关，能挡掉九成跨文化误会。
+赶版本或刚处理完线上告警时，手指往往比理智快半拍。按下 Comment 或 Request changes 前给自己留十秒过一遍三件事，能挡掉九成跨文化误会。
 
 ![写完英文 Issue 或 PR 评论前十秒自检：防歧义、防情绪升级](assets/10-commits-prs-and-code-review/fig-05.svg)
 
@@ -546,12 +546,12 @@ Closes #608
 
 ## 工程英语落地 Runbook
 
-按顺序勾选以下 9 项动作，本周即可把规范化英文 Commit、PR、Issue 与评审接入日常工作流：
+下面几项适合结合最近要提的 PR 或 Issue 挑着试，边写边调就行：
 
 - [ ] **体检最近 10 条本地提交（10 分钟）**：跑 `git log -n 10 --oneline`，逐条套进 `If applied, this commit will <subject>` 清查过去时、`update`/`modify` 模糊词与超长标题，后续改用 Conventional Commits。
 - [ ] **配置 `.gitmessage` 固化 50/72 与 Why 习惯（5 分钟）**：写入 `<type>(<scope>): <subject>` 与 Why / Trade-offs 注释并通过 `git config commit.template` 启用。
 - [ ] **沉淀 PR 四段骨架模板（5 分钟）**：把 Why / What / How Tested / Risk & Rollback 存入快捷片段或 `.github/pull_request_template.md`，杜绝一句话空白 PR。
-- [ ] **贴出四前缀评审速查条（10 分钟）**：将 `Blocking:`、`Suggestion:`、`Question:`、`Nit:` / `Optional:` 贴在侧边栏，本周每次 Code Review 强制带前缀。
+- [ ] **贴出四前缀评审速查条（10 分钟）**：将 `Blocking:`、`Suggestion:`、`Question:`、`Nit:` / `Optional:` 贴在侧边栏，本周每次 Code Review 试着带上前缀。
 - [ ] **主语去人化改写 10 条旧评论（15 分钟）**：翻出近期 10 条英文评论，将 `You`、`Why didn't you`、`Just`、`Obviously` 全部改为代码行为主语与开放问句。
 - [ ] **给本周 PR 描述执行瘦身审计（10 分钟）**：删掉 `make an improvement to`、`in order to`、`due to the fact that` 等僵尸短语，拆分超 25 词长句，用量化数字替换主观形容词。
 - [ ] **连续 5 次评审每次留一条具体肯定（持续）**：找出设计清晰或边界测试扎实的细节，留一句具体正向评价（如 `Clean separation between parsing and validation`）。

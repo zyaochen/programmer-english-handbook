@@ -3,14 +3,14 @@
 写给程序员的工程化、手绘风、可执行英语习得全书：从二语习得模型、3000 核心词脱壳与 Root & Flow 画面记忆，到 RFC/PR/Code Review/技术会议实战与 12 周反内卷落地路线图。
 
 - 在线阅读：<https://zyaochen.github.io/programmer-english-handbook/>
-- 手绘交互实验室：<https://zyaochen.github.io/programmer-english-handbook/playground/>（9 大训练台：12 篇 NCE 风格单句点读精读馆含 1.2× 跟读停顿/模糊盲听/卡壳句本/锁屏耳机切句、20 题盲听逐词 Diff 与美/英/印三口音对比、12 段影子跟读与麦克风 A/B 对比、50 张 Root & Flow 闪卡、30 道语气与工程时态诊所、20 题脱壳演练与一键 AI 批改复制、100 条高频工程句块、CEFR 16 题自测与双轨打卡表，预生成 360 条真人感 Neural TTS 离线音频）
-- 正文入口：[`book/README.md`](book/README.md)（`ENG-00` 总览，含 16 篇约 50 万字精装正文、70 个工程与经典散文精读实战案例及 80 张 Excalidraw 风格纯原生 SVG 手绘图）
+- 手绘交互实验室：<https://zyaochen.github.io/programmer-english-handbook/playground/>（9 大训练台：14 篇 NCE 风格单句点读精读馆含新加坡/东南亚跨区课文与 1.2× 跟读停顿/模糊盲听/卡壳句本/锁屏耳机切句、20 题盲听逐词 Diff 与美/英/印/新加坡/东南亚五口音对比、12 段影子跟读与麦克风 A/B 对比、50 张 Root & Flow 闪卡、34 道语气/时态/亚太用词诊所、20 题脱壳演练与一键 AI 批改复制、106 条高频工程句块、CEFR 16 题自测与双轨打卡表，预生成 408 条真人感 Neural TTS 离线音频）
+- 正文入口：[`book/README.md`](book/README.md)（`ENG-00` 总览，含 16 篇约 51 万字精装正文、72 个工程与经典散文精读实战案例及 80 张 Excalidraw 风格纯原生 SVG 手绘图）
 
 ## 这本书能做什么
 
 全书按四个阶段、16 篇正文组织，把语言习得拆成一套工程师可直接调参、可量化验收的个人系统：
 
-1. **底层认知与定位（ENG-01 ~ ENG-04）**：破除哑巴英语与口音羞耻、二语习得（SLA）工程模型与 CEFR 十分钟自测、反内卷微习惯与社恐渐进暴露、语音连读弱读与多口音编解码。
+1. **底层认知与定位（ENG-01 ~ ENG-04）**：走出应试英语惯性与口音包袱、二语习得（SLA）工程模型与 CEFR 十分钟自测、反内卷微习惯与社恐渐进暴露、语音连读弱读与美/英/印/新加坡与东南亚五口音编解码。
 2. **输入引擎与词汇流动（ENG-05 ~ ENG-08）**：垃圾时间无脑循环泛听与三遍精听、影子跟读与词块反射、3000 核心词 + 小词活用 + 脱壳四法、Root & Flow 英文释义画面记忆与间隔复习调度。
 3. **程序员工程读写实战（ENG-09 ~ ENG-12）**：RFC / 技术文档 / 源码注释结构化快读、Commit / PR / Code Review 降噪写作、工程邮件与跨时区异步沟通、技术方案（ADR/RFC）与无指责故障复盘（Postmortem）。
 4. **口语输出与长效进化（ENG-13 ~ ENG-16）**：跨时区站会 / 技术评审 / 故障沟通即用句块、英文技术面试 / 系统设计与 3 分钟演示、跨文化语用学与开源社区协作礼仪、通用 AI 私教 Prompt 工作流与 12 周 / 6 个月（B1 → B2.2）双轨落地路线图。
@@ -22,7 +22,7 @@
 | `book/README.md` | ENG-00 总览与全书阅读路线 |
 | `book/NN-slug.md` | 第 NN 篇正文（ENG-01 ~ ENG-16），每篇含 5 张手绘风纯 SVG 与可勾选 Runbook |
 | `book/assets/NN-slug/fig-KK.svg` | 80 张手绘风原生 SVG 配图（零外链、深浅色通吃，已提交可离线阅读） |
-| `book/playground/` | 纯静态手绘风英语交互实验室（`index.html` + `data.js` + `audio/` 360 条 Neural TTS MP3，含 NCE 风格单句点读、1.2× 跟读停顿与 URL 深链直达，零后端、`localStorage` 本地保存） |
+| `book/playground/` | 纯静态手绘风英语交互实验室（`index.html` + `data.js` + `audio/` 408 条 Neural TTS 五口音 MP3，含 NCE 风格单句点读、1.2× 跟读停顿与 URL 深链直达，零后端、`localStorage` 本地保存） |
 | `figures/NN-slug/KK.json` | 配图结构化 spec，由手绘引擎确定性生成并经过防重叠几何校验 |
 | `tools/check_book.py` | 全书质量门禁：标题格式、引用一一对应、配图标题对账、Runbook、篇幅与禁用词检查 |
 | `tools/build_figures.py` | 从 spec 批量重建 SVG 并用 `--check` 校验已提交 SVG 一致性 |

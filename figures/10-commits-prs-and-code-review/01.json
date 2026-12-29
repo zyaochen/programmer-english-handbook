@@ -1,6 +1,6 @@
 {
   "type": "log_tape",
-  "title": "Commit Message 祈使句铁律：像给代码库下指令，而不是写过去时日记",
+  "title": "Commit Message 的祈使句惯例：像给代码库下指令，而不是写过去时日记",
   "subtitle": "对齐 Git 官方与 Conventional Commits 规范，一句话说清改动目的与边界",
   "badge": "提交规范带",
   "panels": [

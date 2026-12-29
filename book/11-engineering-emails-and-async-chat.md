@@ -7,7 +7,7 @@
 - **工程邮件按 BLUF（Bottom Line Up Front）五段骨架组织，前两行就让收件人看清动作**：具体且带标签的主题行、匹配熟络度的称呼、首句直亮目的、3 条要点附 Owner 与带时区 Deadline、显式附件提醒与礼貌收尾，是提升跨团队回复率的最短路径。
 - **礼貌梯度靠情态动词与边界缓冲建立，直译中文祈使句最容易显得生硬**：请求协助用 `Could you...` / `I would appreciate it if you could...` 替换 `I want you to...`，催办给台阶下，风险预警必带新 ETA 与缓解动作，拒绝加塞时给优先级置换方案。
 - **跨时区聊天严守“反 No-Hello”法则，一条消息打包完整上下文**：问候、背景目标、已排查项与单一明确问题一次发出，把 32 小时的多轮拉锯压缩成隔夜一轮解决。
-- **写作升级靠“自己直写英文初稿 → Grammarly 纠错 → 对比改写吸收 1 条词块 → 沉淀模板”流水线**：绝不整段中文机翻，输入外部工具前严格脱敏；同时按介质选择树分流沟通，并用会后 5 行英文 Recap 锁定共识。
+- **写作升级靠“自己直写英文初稿 → Grammarly 纠错 → 对比改写吸收 1 条词块 → 沉淀模板”流水线**：避免整段中文机翻，输入外部工具前严格脱敏；同时按介质选择树分流沟通，并用会后 5 行英文 Recap 锁定共识。
 
 ## 高回复率工程邮件的 BLUF 五段骨架
 
@@ -48,11 +48,11 @@
 
 ### 4. 三条要点 + Owner + 带时区的 Deadline
 
-大段落文字在移动端极难扫读。用不超过 3–5 条短要点交代核心事实，多用主动语态[[2]](https://developers.google.com/tech-writing) 绑定明确 Owner。跨时区严禁只写模糊的 `by EOD`、`soon` 或 `ASAP`——旧金山的 EOD 已是亚洲次日清晨。统一标明 UTC（如 `by Thu 16:00 UTC`），或双标双方时区。
+大段落文字在移动端极难扫读。用不超过 3–5 条短要点交代核心事实，多用主动语态[[2]](https://developers.google.com/tech-writing) 绑定明确 Owner。跨时区尽量避免只写模糊的 `by EOD`、`soon` 或 `ASAP`——旧金山的 EOD 已是亚洲次日清晨。统一标明 UTC（如 `by Thu 16:00 UTC`），或双标双方时区。
 
 ### 5. 显式附件提醒与礼貌收尾
 
-挂了附件务必在正文显式写明，既防收件人漏看，也在发送前提醒自己核对附件已上传：正式邮件用 `Please find attached the rollout checklist (v2).`，轻量邮件用 `I've attached the error trace for reference.`。收尾补一句清晰预期与得体落款：`I look forward to your reply.` / `Please let me know if you have any questions.` + `Best regards,`（正式）或 `Best,` / `Thanks,`（日常）。
+挂了附件顺手在正文提一句，既防收件人漏看，也在发送前提醒自己核对附件已上传：正式邮件用 `Please find attached the rollout checklist (v2).`，轻量邮件用 `I've attached the error trace for reference.`。收尾补一句清晰预期与得体落款：`I look forward to your reply.` / `Please let me know if you have any questions.` + `Best regards,`（正式）或 `Best,` / `Thanks,`（日常）。
 
 ```text
 [低效写法]
@@ -201,7 +201,7 @@ Best,
 Alex
 ```
 
-## 跨时区异步“反 No-Hello”法则与一条消息说清公式
+## 跨时区异步沟通：少发纯 Hello，一条消息带全上下文
 
 即时通讯里最具破坏力的反模式，就是只发一句孤零零的 `Hi` 或 `Hi, are you there?`，然后停下等对方回 `Hey, what's up?` 才抛出真正的问题。No Hello 指南[[4]](https://nohello.net/) 把它比作拨通电话只说“喂”就陷入沉默。在 8–12 小时时差的团队里，等待耗时遵循极简乘法公式：
 
@@ -237,9 +237,9 @@ Thanks.
 
 ![写完即升级：用 Grammarly 与 DeepL 回译搭建英文写作自检流水线](assets/11-engineering-emails-and-async-chat/fig-04.svg)
 
-1. **自己直写英文初稿**：哪怕只用基础 3000 词写出 5 句简单主谓宾，也必须先用英文搭出 BLUF 骨架；遇卡壳词先用中文括号占坑，通篇写完再查英英词典补齐。
+1. **自己直写英文初稿**：哪怕只用基础 3000 词写出 5 句简单主谓宾，也最好先用英文搭出 BLUF 骨架；遇卡壳词先用中文括号占坑，通篇写完再查英英词典补齐。
 2. **Grammarly 语法与语气快检**：集中清除四类高频硬伤——漏冠词（`a/an/the`）、介词错配（`align on` / `look into` / `depend on`）、冗长被动语态[[2]](https://developers.google.com/tech-writing)，以及 Tone 面板标红的生硬命令语气。
-3. **DeepL / LLM 对比改写并吸收 1 条新词块**：把英文初稿交给工具，要求保留技术事实并输出改动对照表；不要全盘照抄即发，强迫自己每封邮件挑出 1 条高频自然词块（如 `circle back`、`at capacity`、`flag early`）记入笔记。若担心语义跑偏，用 DeepL 把英文终稿反向回译成中文核对边界，绝不反过来中文代写。
+3. **DeepL / LLM 对比改写并吸收 1 条新词块**：把英文初稿交给工具，要求保留技术事实并输出改动对照表；不要全盘照抄即发，每封邮件顺手挑出 1 条高频自然词块（如 `circle back`、`at capacity`、`flag early`）记入笔记。若担心语义跑偏，用 DeepL 把英文终稿反向回译成中文核对边界，避免反过来中文代写。
 4. **发送并沉淀个人模板库**：把跑顺的 6–8 类高频邮件脱敏存成 Snippet，三个月后起稿速度与地道度会同步跃升。
 
 ```text
@@ -249,7 +249,7 @@ Keep all facts, numbers, and UTC deadlines unchanged.
 Then list the top 3 edits as: [My phrasing] -> [Improved] -> [Why].
 ```
 
-**两条硬护栏**：一是始终先写英文再改错，绝不跳过自主造句；二是粘贴到任何外部工具前严格脱敏，密钥、Token、客户真实信息、生产 IP 与未公开指标一律替换为 `<ServiceX>` / `<CustomerA>` 等占位符，回粘贴进受控邮件客户端后再还原。
+**两条硬护栏**：一是始终先写英文再改错，别跳过自主造句；二是粘贴到任何外部工具前严格脱敏，密钥、Token、客户真实信息、生产 IP 与未公开指标一律替换为 `<ServiceX>` / `<CustomerA>` 等占位符，回粘贴进受控邮件客户端后再还原。
 
 ## 沟通介质选择树与高杠杆会后 5 行英文 Recap
 
@@ -260,7 +260,7 @@ Then list the top 3 edits as: [My phrasing] -> [Improved] -> [Why].
 - **长期可审计决策、跨多团队正式对齐或发外部伙伴 → 正式邮件或文档 + 链接**：范围变更、上线审批、SLA 与责任边界必须落进带清晰 Subject、CC 责任人与 Deadline 的邮件或文档。
 - **日常单点协作与排查 → 公开频道发一条 BLUF 异步消息**：让上下文对全队透明，减少重复解答；私聊仅留给敏感人事或一对一反馈。
 - **文字来回拉扯超过 3 轮仍未收敛 → 约 15 分钟短会同步**：语音快速消除语气误解与隐含前提（`Mind if we grab 15 mins at 15:00 UTC to align? I'll share a brief recap.`），会后立即书面封口。
-- **避开反模式**：切忌深夜连发十条散碎私聊并加 `@here` 催回复，这会同时破坏异步边界并导致真正紧急的线上告警失敏。
+- **避开反模式**：尽量避免深夜连发十条散碎私聊并加 `@here` 催回复，这会同时破坏异步边界并导致真正紧急的线上告警失敏。
 
 ### 会后 5 行英文 Recap：非母语工程师的最高杠杆动作
 
@@ -315,7 +315,7 @@ Regards,
 Alex
 ```
 
-#### 为何石沉大海：四个致命盲区
+#### 为何石沉大海：四个常见盲区
 
 - **无法触发 P1 自动路由**：主题行没有工单号、严重级别与精确区域名（Europe 涵盖多个物理区域），值班调度系统无法把邮件直接关联到 `#849201` 与 `eu-west-1` 值班组。
 - **缺少量化爆炸半径**：`a lot of money` 与 `completely broken` 属于主观描述，无法满足云厂商 Severity-1 准入门槛（通常要求明确受影响比例、失败速率与开始时间戳）。
@@ -565,7 +565,7 @@ Thanks,
 Claire
 ```
 
-工程师第二轮回复（守住生产红线，避免说教，把“要什么”转化为“愿意拿什么置换”的公开决策）：
+工程师第二轮回复（守住生产安全边界，不带居高临下语气，把“要什么”转化为“愿意拿什么置换”的公开决策）：
 
 ```text
 Subject: Re: Urgent: Need bulk-cancel API in this Friday's v4.0 release
@@ -716,7 +716,7 @@ Alex
 | 客气请求配合 | `I'd appreciate if you can help.` | `I'd really appreciate it if you could...` | `appreciate it if` 里的形式宾语 `it` 不可省略，且从句用 `could` 比 `can` 更委婉 |
 | 致谢快速交付 | `You are so fast to finish it.` | `Thanks for the quick turnaround.` | 名词 `turnaround` 指处理与交付速度；动词分开写作 `turn sth around` |
 | 感谢他人搭手 | `I appreciate you help me.` | `I really appreciate your help on this.` | `appreciate` 后接事情或名词成分，不直接接人称宾语 |
-| 划清值班与在线边界 | `I'm on call until 6 for questions.` | `Not on call tonight; I'll stay available until 6.` | `be on call` 是正式值班待命职责，`stay available` 只是时段内可联系，绝不混用 |
+| 划清值班与在线边界 | `I'm on call until 6 for questions.` | `Not on call tonight; I'll stay available until 6.` | `be on call` 是正式值班待命职责，`stay available` 只是时段内可联系，避免混用 |
 | 客观表达饱和与排期紧 | `I'm very busy, no time.` | `I have too much on my plate / on a tight schedule.` | 用任务盘子饱和与日程紧凑陈述事实，比生硬说没时间更容易获得理解 |
 | 精准播报提前或延期 | `The backfill is late two days.` | `Behind schedule by two days / ahead of schedule.` | 自带对照原计划推进的工程视角，加上 `by + 时长` 让对方一秒评估影响 |
 
@@ -724,14 +724,14 @@ Alex
 
 ## 工程英语落地 Runbook
 
-按顺序执行以下 8 项清单，把本篇规范接入日常跨时区书面协作：
+下面 8 条清单适合放在写跨时区邮件或发异步消息前对照参考：
 
 - [ ] **启用动作标签主题行（立即生效）**：所有跨团队与外部邮件主题行以 `[Action Required]`、`[Decision Needed]`、`[Review Requested]`、`[Blocker]` 或 `[FYI]` 开头，停用 `Question` / `Update` 等模糊标题。
 - [ ] **归档 6 封个人高频英文邮件模板（20 分钟）**：将本篇的请求评审、二轮催办、风险预警、排期拒绝、附件交接与周度汇报模板存入本地 Snippet 库，替换为自身项目的常用术语。
-- [ ] **强制显式标注 UTC 或双时区截止时间（5 分钟）**：在系统或日历开启 UTC 时钟，邮件与消息中不再单独使用 `EOD` 或 `tomorrow morning`。
+- [ ] **显式标注 UTC 或双时区截止时间（5 分钟）**：在系统或日历开启 UTC 时钟，邮件与消息中不再单独使用 `EOD` 或 `tomorrow morning`。
 - [ ] **执行一周“零 No-Hello”异步提问打卡（5 个工作日）**：发消息前用 `Shift + Enter` 写齐“问候 + 背景目标 + 已排查项 + 明确单一问题”再一次发出，杜绝单独发 `Hi` 试探在线。
 - [ ] **把本周 3 条非敏感私聊迁至公开频道（本周完成）**：将排查、配置或权限咨询改发项目公开频道并开 Thread 讨论，减少重复答疑并沉淀可检索记录。
-- [ ] **搭建 Grammarly + DeepL Write 写作自检流（15 分钟）**：装好 Grammarly 语法与语气检测并收藏 DeepL Write，坚持自己直写英文初稿后再纠错润色，绝不整段中文机翻。
+- [ ] **搭建 Grammarly + DeepL Write 写作自检流（15 分钟）**：装好 Grammarly 语法与语气检测并收藏 DeepL Write，坚持自己直写英文初稿后再纠错润色，避免整段中文机翻。
 - [ ] **维护“每封吸收 1 条新词块”笔记与脱敏检查（持续执行）**：每次润色 Diff 后挑 1 条高频地道表达入库复用；输入外部工具前必将密钥、客户名与未公开数据替换为占位符。
 - [ ] **在本周跨团队会议后主动发出一份 5 行英文 Recap（本周完成）**：散会后 15 分钟内发出包含 Decisions、Action Items（Owner + UTC）与 Open Questions 的英文纪要，并以 `Please reply if I missed or misstated anything.` 收尾。
 
