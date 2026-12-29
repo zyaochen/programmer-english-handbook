@@ -530,6 +530,32 @@ predictable operations.
 
 写完一份重要英文 RFC 或团队备忘录后，不要立刻点分享。把前两段轻声念一遍：凡是念到一半需要换气的长句，劈成两半；凡是找不到具体行动者的被动句，补回主语。这几分钟的朗读自检，比背两百个高级连接词更能让文字立住。
 
+### Case 6：别把排障猜测说成铁案——时态与情态动词的工程精度矩阵
+
+写复盘报告、排障进展和架构方案时，中文习惯靠上下文猜时间和确定度，英文却把这两件事直接焊在动词时态和情态动词里。一个时态用歪，同事就会误以为“已上线”“还在测”或“你在指责某人”。
+
+先对齐四类高频工程时态的真实边界：
+
+- **一般现在时（固定职责与常态）**：`I handle weekly release checks.`（这是长期固定职责，而非这周临时接手。）
+- **现在进行时（当前阶段临时推进、尚未收尾）**：`I'm testing the canary dashboard this week.`（听众立刻明白这是本周阶段性任务。）
+- **一般过去时（明确落在过去的动作）**：`We migrated the ledger table last quarter.`（状态已翻篇。）
+- **现在完成时（过去做过且结果/经验影响当下）**：`We have mitigated the timeout spike.` 或 `I've worked on similar migrations before.`（前者强调此刻已止血，后者强调当前能派上用场的过往经验。）
+
+表达未来排期同样按“确定度”分三档，计划越定死越贴近事实：未敲定细节的意图用 `be going to`（`We are going to revisit the TTL next quarter.`）；日历与参与方均已约死的安排用现在进行时（`We're meeting the storage team on Friday afternoon.`）；不可随个人意志更改的公共时刻表才用一般现在时（`The code freeze starts on Wednesday at 00:00 UTC.`）。
+
+进入故障排障与无指责复盘，情态动词加 `have done` 六连招能把“推测、排除、反思”切得干干净净：
+
+| 工程动作 | 精准结构 | 实战例句 | 避坑提醒 |
+|---|---|---|---|
+| 强证据推测根因 | `must have done` | `The connection leak must have exhausted the pool.` | 仍是高把握推测，查实前不写为已确认根因 |
+| 弱推测、保留余地 | `might have done` | `The latest deploy might have caused the spike.` | 排障初期最安全，避免把初步猜想说死 |
+| 拿时间线排除嫌疑 | `can't have done` | `This morning's patch can't have caused it, because errors started yesterday.` | 排除法务必跟 `because` 证据，不用 `mustn't have done` |
+| 无指责复盘漏项 | `We should have done` | `We should have gated the rollout on a load test.` | 用 `We` 替 `You`，把“本来应该”落到流程护栏而非个人追责 |
+| 回顾备选方案 | `We could have done` | `We could have shipped a feature flag first.` | 客观呈现当时存在另一条更稳路径，不带指责情绪 |
+| 反事实条件复盘 | `would have done if...` | `The circuit breaker would have tripped if the threshold had been set to 5%.` | 用于定量验证改进护栏的有效性 |
+
+配套即时练习：直达 [语气与时态排雷诊所（时态与情态专题）](./playground/index.html?tab=clinic&cat=%E6%97%B6%E6%80%81%E4%B8%8E%E6%83%85%E6%80%81) 与 [点读精读馆：生产 P1 故障桥接](./playground/index.html?tab=reader&lesson=r08) 做逐句点读与纠偏。
+
 ## 工程英语落地 Runbook
 
 按顺序执行以下 8 项练习，在两周内把 RFC、无指责复盘与 ADR 英文写作固化为日常交付习惯：

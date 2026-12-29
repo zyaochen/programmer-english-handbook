@@ -3,8 +3,8 @@
 写给程序员的工程化、手绘风、可执行英语习得全书：从二语习得模型、3000 核心词脱壳与 Root & Flow 画面记忆，到 RFC/PR/Code Review/技术会议实战与 12 周反内卷落地路线图。
 
 - 在线阅读：<https://zyaochen.github.io/programmer-english-handbook/>
-- 手绘交互实验室：<https://zyaochen.github.io/programmer-english-handbook/playground/>（9 大训练台：12 篇 NCE 风格单句点读精读馆含 1.2× 跟读停顿与模糊盲听、20 题盲听与美/英/印三口音对比、12 段影子跟读与麦克风 A/B 录音对比、50 张 Root & Flow 画面闪卡、20 道语气排雷诊所、20 题脱壳四法演练、80 条高频工程句块、CEFR 16 题自测与双轨打卡表，预生成 330 条真人感 Neural TTS 离线音频）
-- 正文入口：[`book/README.md`](book/README.md)（`ENG-00` 总览，含 16 篇约 50 万字精装正文、67 个工程与经典散文精读实战案例及 80 张 Excalidraw 风格纯原生 SVG 手绘图）
+- 手绘交互实验室：<https://zyaochen.github.io/programmer-english-handbook/playground/>（9 大训练台：12 篇 NCE 风格单句点读精读馆含 1.2× 跟读停顿/模糊盲听/卡壳句本/锁屏耳机切句、20 题盲听逐词 Diff 与美/英/印三口音对比、12 段影子跟读与麦克风 A/B 对比、50 张 Root & Flow 闪卡、30 道语气与工程时态诊所、20 题脱壳演练与一键 AI 批改复制、100 条高频工程句块、CEFR 16 题自测与双轨打卡表，预生成 360 条真人感 Neural TTS 离线音频）
+- 正文入口：[`book/README.md`](book/README.md)（`ENG-00` 总览，含 16 篇约 50 万字精装正文、70 个工程与经典散文精读实战案例及 80 张 Excalidraw 风格纯原生 SVG 手绘图）
 
 ## 这本书能做什么
 
@@ -22,7 +22,7 @@
 | `book/README.md` | ENG-00 总览与全书阅读路线 |
 | `book/NN-slug.md` | 第 NN 篇正文（ENG-01 ~ ENG-16），每篇含 5 张手绘风纯 SVG 与可勾选 Runbook |
 | `book/assets/NN-slug/fig-KK.svg` | 80 张手绘风原生 SVG 配图（零外链、深浅色通吃，已提交可离线阅读） |
-| `book/playground/` | 纯静态手绘风英语交互实验室（`index.html` + `data.js` + `audio/` 330 条 Neural TTS MP3，含 NCE 风格单句点读与 1.2× 跟读停顿，零后端、`localStorage` 本地保存） |
+| `book/playground/` | 纯静态手绘风英语交互实验室（`index.html` + `data.js` + `audio/` 360 条 Neural TTS MP3，含 NCE 风格单句点读、1.2× 跟读停顿与 URL 深链直达，零后端、`localStorage` 本地保存） |
 | `figures/NN-slug/KK.json` | 配图结构化 spec，由手绘引擎确定性生成并经过防重叠几何校验 |
 | `tools/check_book.py` | 全书质量门禁：标题格式、引用一一对应、配图标题对账、Runbook、篇幅与禁用词检查 |
 | `tools/build_figures.py` | 从 spec 批量重建 SVG 并用 `--check` 校验已提交 SVG 一致性 |

@@ -244,10 +244,19 @@
     .lyric-list { display: flex; flex-direction: column; gap: 8px; }
     .lyric-line {
       position: relative;
-      padding: 13px 16px 13px 44px;
+      padding: 13px 46px 13px 44px;
       background: var(--card); border: 1.6px solid var(--border-soft);
       border-radius: 13px; cursor: pointer; transition: all 0.16s ease;
     }
+    .lyric-star {
+      position: absolute; right: 11px; top: 12px;
+      width: 28px; height: 28px; border-radius: 8px;
+      border: 1.4px solid var(--border-soft); background: var(--card-soft);
+      color: var(--muted); font-size: 0.88rem; cursor: pointer; display: grid; place-items: center;
+    }
+    .lyric-star.on { border-color: var(--amber); background: var(--amber-soft); color: var(--amber); }
+    .diff-ok { background: var(--green-soft); color: var(--green); padding: 1px 5px; border-radius: 5px; font-weight: 700; margin: 0 2px; }
+    .diff-miss { background: var(--red-soft); color: var(--red); border: 1px dashed var(--red); padding: 1px 5px; border-radius: 5px; font-weight: 700; margin: 0 2px; }
     .lyric-line:hover { border-color: var(--blue); background: var(--blue-soft); }
     .lyric-line.active {
       border: 2px solid var(--border);
@@ -424,7 +433,7 @@
         <div class="brand-icon" aria-hidden="true">✏️</div>
         <div>
           <h1>程序员英语手绘交互实验室</h1>
-          <p>330 条真人感 Neural TTS（美/英/印三口音）· 单句点读与 1.2× 跟读停顿 · 9 大训练台 · 纯静态本地存档</p>
+          <p>360 条真人感 Neural TTS（美/英/印三口音）· 单句点读与 1.2× 跟读停顿 · 锁屏耳机切句 · 9 大训练台</p>
         </div>
       </div>
       <div class="top-actions">
@@ -437,7 +446,7 @@
     <div class="audio-bar" role="region" aria-label="全局语音播放控制条">
       <div class="audio-status">
         <span class="wave-dot" id="waveDot"></span>
-        <span id="audioLabel"><strong>Neural TTS 就绪</strong>：点击任意课文句子或 🔊 按钮即刻播放自然原声（330 条离线 MP3）</span>
+        <span id="audioLabel"><strong>Neural TTS 就绪</strong>：点击任意课文句子或 🔊 按钮即刻播放自然原声（360 条离线 MP3）</span>
       </div>
       <div class="audio-controls">
         <span class="muted">倍速</span>
@@ -463,9 +472,9 @@
       <button class="tab-btn" data-tab="listen" type="button">🎧 盲听多口音 (20)</button>
       <button class="tab-btn" data-tab="shadow" type="button">🎙️ 影子跟读 + 录音 (12)</button>
       <button class="tab-btn" data-tab="flash" type="button">🌊 画面闪卡 (50)</button>
-      <button class="tab-btn" data-tab="clinic" type="button">🩺 语气诊所 (20)</button>
+      <button class="tab-btn" data-tab="clinic" type="button">🩺 语气与时态诊所 (30)</button>
       <button class="tab-btn" data-tab="shell" type="button">🪜 脱壳四法 (20)</button>
-      <button class="tab-btn" data-tab="chunks" type="button">⚡ 高频句块 (80)</button>
+      <button class="tab-btn" data-tab="chunks" type="button">⚡ 高频句块 (100)</button>
       <button class="tab-btn" data-tab="cefr" type="button">🎯 CEFR 自测 (16)</button>
       <button class="tab-btn" data-tab="roadmap" type="button">📅 双轨打卡表</button>
     </nav>
@@ -555,8 +564,8 @@
       <div class="card">
         <div class="row-between">
           <div>
-            <h2 class="sec-title">🩺 工程英语语气排雷诊所 <span class="pill amber" id="clinicStat">0 / 20 已答对</span></h2>
-            <p class="sec-sub">20 道真实踩坑改写题：Code Review 去攻击性、跨文化礼貌软拒绝解码、BLUF 邮件、无指责故障复盘与开源维护者礼仪。每题附高分原声朗读。</p>
+            <h2 class="sec-title">🩺 工程英语语气与时态排雷诊所 <span class="pill amber" id="clinicStat">0 / 30 已答对</span></h2>
+            <p class="sec-sub">30 道真实踩坑改写题：工程四时态防误会、have done 排障推因与复盘、may/might/could、感官动词语气调音、Code Review 去攻击性与跨文化软拒绝。每题附高分原声朗读。</p>
           </div>
           <div class="row-gap">
             <button class="btn sm" id="clinicPrev" type="button">← 上一题</button>
@@ -592,8 +601,8 @@
       <div class="card">
         <div class="row-between">
           <div>
-            <h2 class="sec-title">⚡ 程序员 80 条高频实战句块库 <span class="pill blue" id="chunkCount">显示 80 / 80 条</span></h2>
-            <p class="sec-sub">覆盖 9 大真实工作场景，每条都附「❌ 中式避坑对比 + 🔊 真人神经原声 + 📋 一键复制 + ⭐ 收藏」。</p>
+            <h2 class="sec-title">⚡ 程序员 100 条高频实战句块库 <span class="pill blue" id="chunkCount">显示 100 / 100 条</span></h2>
+            <p class="sec-sub">覆盖 9 大真实工作场景（含催进度、求配合、忙闲边界、会议控场与 Small Talk），每条附「❌ 中式避坑对比 + 🔊 真人原声 + 📋 一键复制 + ⭐ 收藏」。</p>
           </div>
           <input type="text" id="chunkSearch" placeholder="按英文/中文/场景关键词过滤..." style="width: 240px;" />
         </div>
@@ -666,6 +675,8 @@
       readerShowNotes: false,
       readerDone: {},
       readerImitate: {},
+      readerStuck: {},
+      readerStuckOnly: false,
       cefr: {},
       listenIdx: 0,
       listenAccent: 'us',
@@ -820,12 +831,12 @@
       if (readerPlaying && state.tab === 'reader') {
         const lesson = getCurrentLesson();
         if (!lesson) return;
-        const nextIdx = readerActiveLine + 1;
-        if (nextIdx >= lesson.lines.length) {
+        const nextIdx = getNextReaderIdx(lesson, readerActiveLine);
+        if (nextIdx === -1) {
           readerPlaying = false;
           updateReaderPlayBtn();
-          audioLabel.innerHTML = `<strong>全篇朗读完成</strong>：${esc(lesson.title)}`;
-          toast('本篇朗读完毕，可在文末完成仿写打卡');
+          audioLabel.innerHTML = `<strong>朗读完成</strong>：${esc(lesson.title)}`;
+          toast('本轮朗读完毕，可在文末完成仿写或复制给 AI 批改');
           return;
         }
         if (state.readerFollow) {
@@ -965,12 +976,48 @@
       });
     }
 
+    function getNextReaderIdx(lesson, cur) {
+      if (!state.readerStuckOnly) {
+        return cur + 1 < lesson.lines.length ? cur + 1 : -1;
+      }
+      const stuckIdxs = lesson.lines.map((_, i) => i).filter(i => state.readerStuck[lesson.id + ':' + i]);
+      if (!stuckIdxs.length) return -1;
+      const pos = stuckIdxs.indexOf(cur);
+      return pos >= 0 ? stuckIdxs[(pos + 1) % stuckIdxs.length] : stuckIdxs[0];
+    }
+
+    function updateMediaSession(lesson, idx) {
+      if (!('mediaSession' in navigator) || !lesson) return;
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: `第 ${idx + 1}/${lesson.lines.length} 句 · ${lesson.title.split('（')[0]}`,
+          artist: lesson.accent || '程序员英语点读精读馆',
+          album: '程序员的英语实战手册'
+        });
+        navigator.mediaSession.setActionHandler('play', () => {
+          if (audioEl.paused) playReaderLine(readerActiveLine >= 0 ? readerActiveLine : 0, true);
+        });
+        navigator.mediaSession.setActionHandler('pause', () => {
+          clearFollowTimer(); readerPlaying = false; audioEl.pause(); updateReaderPlayBtn();
+        });
+        navigator.mediaSession.setActionHandler('previoustrack', () => {
+          const prev = Math.max(0, (readerActiveLine <= 0 ? 0 : readerActiveLine - 1));
+          playReaderLine(prev, true);
+        });
+        navigator.mediaSession.setActionHandler('nexttrack', () => {
+          const next = getNextReaderIdx(lesson, readerActiveLine);
+          if (next >= 0) playReaderLine(next, true);
+        });
+      } catch (_) {}
+    }
+
     function playReaderLine(idx, autoContinue) {
       const lesson = getCurrentLesson();
       if (!lesson || idx < 0 || idx >= lesson.lines.length) return;
       readerPlaying = !!autoContinue;
       updateReaderPlayBtn();
       highlightReaderLine(idx, true);
+      updateMediaSession(lesson, idx);
       const line = lesson.lines[idx];
       playClip(line.audio, `${lesson.title.split('（')[0]} · 第 ${idx + 1}/${lesson.lines.length} 句`, line.en, true);
     }
@@ -1011,6 +1058,7 @@
       const modeMap = { bi: '中英双语', en: '纯英文', zh: '仅中文(回译)', blur: '模糊盲听(Blur)' };
       const modeCls = state.readerMode === 'en' ? 'mode-en' : state.readerMode === 'zh' ? 'mode-zh' : state.readerMode === 'blur' ? 'mode-blur' : '';
       const myImitate = state.readerImitate[lesson.id] || '';
+      const stuckCnt = lesson.lines.filter((_, i) => state.readerStuck[lesson.id + ':' + i]).length;
 
       document.getElementById('readerStage').innerHTML = `
         <div class="card-soft" style="margin-bottom:12px;">
@@ -1035,6 +1083,7 @@
               <option value="1.2" ${state.readerFollowFactor === 1.2 ? 'selected' : ''}>停顿 1.2× (NCE 推荐)</option>
               <option value="1.5" ${state.readerFollowFactor === 1.5 ? 'selected' : ''}>停顿 1.5×</option>
             </select>
+            <button class="btn sm ${state.readerStuckOnly ? 'amber' : ''}" id="readerStuckOnlyBtn" type="button" title="仅循环播放你标星的卡壳句">⭐ 只播卡壳句 (${stuckCnt})</button>
             <button class="btn sm ${state.readerShowNotes ? 'purple' : ''}" id="readerNotesBtn" type="button">${state.readerShowNotes ? '💡 全部批注：开' : '💡 仅当前句批注'}</button>
           </div>
           <div class="row-gap" id="readerModeBtns">
@@ -1049,14 +1098,18 @@
         </div>
 
         <div class="lyric-list ${modeCls} ${state.readerShowNotes ? 'show-notes' : ''}" id="readerLines">
-          ${lesson.lines.map((line, i) => `
+          ${lesson.lines.map((line, i) => {
+            const sk = lesson.id + ':' + i;
+            const isStuck = !!state.readerStuck[sk];
+            return `
             <div class="lyric-line ${i === readerActiveLine ? 'active' : ''}" data-li="${i}" tabindex="0" role="button" aria-label="点读第 ${i + 1} 句">
               <span class="lyric-idx">${i + 1}</span>
+              <button class="lyric-star ${isStuck ? 'on' : ''}" data-star="${i}" type="button" title="加入/移出我的卡壳句本">${isStuck ? '★' : '☆'}</button>
               <div class="lyric-en">${esc(line.en)}</div>
               <div class="lyric-zh">${esc(line.zh)}</div>
               ${line.note ? `<div class="lyric-note">💡 ${esc(line.note)}</div>` : ''}
-            </div>
-          `).join('')}
+            </div>`;
+          }).join('')}
         </div>
 
         <div class="kbd-hint">
@@ -1064,11 +1117,15 @@
           <span><kbd>↑</kbd>/<kbd>↓</kbd> 上/下一句</span>
           <span><kbd>R</kbd> 重播当前句</span>
           <span><kbd>F</kbd> 开关跟读停顿</span>
+          <span>🎧 支持手机锁屏与耳机按键切句</span>
           ${state.readerMode === 'blur' ? '<span style="color:var(--amber);font-weight:700;">提示：模糊盲听模式下，鼠标悬停或点击句子即可清晰显影</span>' : ''}
         </div>
 
         <div class="card-soft" style="margin-top:16px;">
-          <h4 style="margin:0 0 8px;font-size:0.94rem;">✍️ 修辞拆解与仿写练习本（《50 Essays》精读法）</h4>
+          <div class="row-between" style="margin-bottom:8px;">
+            <h4 style="margin:0;font-size:0.94rem;">✍️ 修辞拆解与仿写练习本（《50 Essays》精读法）</h4>
+            <button class="btn xs purple" id="copyReaderAiBtn" type="button">📋 一键复制给 AI 批改</button>
+          </div>
           <ul style="margin:0 0 10px;padding-left:18px;font-size:0.86rem;">
             ${(lesson.prompts || []).map(p => `<li style="margin-bottom:4px;">${esc(p)}</li>`).join('')}
           </ul>
@@ -1085,9 +1142,47 @@
           audioEl.pause();
           updateReaderPlayBtn();
         } else {
-          const startIdx = readerActiveLine >= 0 && readerActiveLine < lesson.lines.length ? readerActiveLine : 0;
-          playReaderLine(startIdx, true);
+          if (state.readerStuckOnly) {
+            const firstStuck = lesson.lines.findIndex((_, i) => state.readerStuck[lesson.id + ':' + i]);
+            if (firstStuck < 0) {
+              toast('本篇还没有标星卡壳句，请先点句子右上角 ☆ 标星');
+              return;
+            }
+            playReaderLine(firstStuck, true);
+          } else {
+            const startIdx = readerActiveLine >= 0 && readerActiveLine < lesson.lines.length ? readerActiveLine : 0;
+            playReaderLine(startIdx, true);
+          }
         }
+      });
+
+      document.getElementById('readerStuckOnlyBtn').addEventListener('click', () => {
+        state.readerStuckOnly = !state.readerStuckOnly;
+        save();
+        renderReader();
+        toast(state.readerStuckOnly ? '已切为「只循环播放卡壳句」模式' : '已恢复全篇顺序连播');
+      });
+
+      document.querySelectorAll('#readerLines .lyric-star').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          const sk = lesson.id + ':' + btn.dataset.star;
+          if (state.readerStuck[sk]) delete state.readerStuck[sk];
+          else state.readerStuck[sk] = true;
+          save();
+          renderReader();
+        });
+      });
+
+      document.getElementById('copyReaderAiBtn').addEventListener('click', () => {
+        const draft = (state.readerImitate[lesson.id] || '').trim();
+        if (!draft) {
+          toast('请先在下方输入框写下你的 2–3 句英文仿写');
+          return;
+        }
+        const promptTxt = `Act as a senior staff engineer and plain-English writing editor (E.B. White / Google Technical Writing style).\n\nLesson: ${lesson.title}\nWriting prompts:\n- ${(lesson.prompts || []).join('\n- ')}\n\nMy English draft:\n"""\n${draft}\n"""\n\nPlease:\n1. Point out any Chinglish, passive-voice fog, or tense/modal inaccuracies.\n2. Give a tighter, plain-English rewrite (cut >=20% wordiness while keeping exact meaning).\n3. Highlight 2 reusable chunks I can keep in my personal phrasebook.`;
+        if (navigator.clipboard) navigator.clipboard.writeText(promptTxt).then(() => toast('已复制 AI 批改 Prompt，直接粘贴给任意大模型即可'));
+        else toast('当前浏览器不支持自动复制');
       });
 
       document.getElementById('readerFollowBtn').addEventListener('click', () => {
@@ -1263,8 +1358,17 @@
           const curDot = document.querySelector(`#listenGrid .num-dot[data-i="${idx}"]`);
           if (curDot) curDot.classList.add('ok');
         } else {
+          const diffs = inputs.map((inp, i) => {
+            const targetWords = normAns(it.blanks[i]).split(' ').filter(Boolean);
+            const userWords = new Set(normAns(inp.value).split(' ').filter(Boolean));
+            const html = targetWords.map(w => userWords.has(w)
+              ? `<span class="diff-ok">${esc(w)}</span>`
+              : `<span class="diff-miss">${esc(w[0] + '…')}</span>`
+            ).join(' ');
+            return `空${i + 1} 逐词对照：${html}`;
+          }).join('<br/>');
           document.getElementById('listenFeedback').innerHTML =
-            `<div class="kv-block" style="background:var(--red-soft);border-left:4px solid var(--red);">还有未完全匹配的词块，可放慢到 0.75x 再听一遍，或点「揭晓全文」对照。（目标词数：${it.blanks.map(b => b.split(' ').length + '词').join(' / ')}）</div>`;
+            `<div class="kv-block" style="background:var(--red-soft);border-left:4px solid var(--red);"><strong>逐词听辨诊断（绿=已听出，红虚线=被弱读/连读吞掉的词）：</strong><div style="margin-top:6px;line-height:2;">${diffs}</div><div class="muted" style="margin-top:4px;">建议切 0.75x 再听一遍，或点「揭晓全文」看完整声学拆解。</div></div>`;
         }
       });
 
@@ -1706,6 +1810,7 @@
           <textarea id="shellInput" rows="3" style="width:100%;" placeholder="先不要查词典！试着用初高中 3000 词写出你的脱壳表达（例如不用 ${esc(it.term.split('（')[0])} 怎么把意思讲清楚）...">${esc(myNote)}</textarea>
           <div class="row-gap" style="margin-top:10px;">
             <button class="btn primary sm" id="shellToggle" type="button">${shellRevealed ? '收起四法参考答案' : '👁 揭晓脱壳四法参考答案'}</button>
+            <button class="btn sm purple" id="shellAiCopy" type="button">📋 一键复制给 AI 批改</button>
             <button class="btn sm ${state.shellDone[it.id] ? 'green' : ''}" id="shellMark" type="button">${state.shellDone[it.id] ? '✓ 已练过' : '○ 标记已掌握'}</button>
           </div>
           ${shellRevealed ? `
@@ -1731,6 +1836,13 @@
         if (state.shellDone[it.id]) delete state.shellDone[it.id]; else state.shellDone[it.id] = true; save(); renderShell();
       });
       document.getElementById('shellAudioBtn').addEventListener('click', () => playClip(it.audio, `脱壳推荐句 · ${it.term}`, it.r2));
+      document.getElementById('shellAiCopy').addEventListener('click', () => {
+        const draft = (state.shellNotes[it.id] || '').trim();
+        if (!draft) { toast('请先在上方输入框写下你的脱壳英文句子'); return; }
+        const p = `Act as an English communication coach for software engineers.\n\nScenario: Explain the idea of "${it.term}" WITHOUT using the jargon word itself, using only plain Oxford 3000 English.\nContext: ${it.scene}\n\nMy plain-English workaround:\n"""\n${draft}\n"""\n\nPlease rate clarity (1-5), point out any awkward phrasing, and give one even shorter spoken version I can say smoothly in a live meeting.`;
+        if (navigator.clipboard) navigator.clipboard.writeText(p).then(() => toast('已复制脱壳 AI 批改 Prompt'));
+        else toast('当前浏览器不支持自动复制');
+      });
     }
 
     document.getElementById('shellPrev').addEventListener('click', () => {
@@ -1969,7 +2081,34 @@
       reader.readAsText(f);
     });
 
+    function applyUrlDeepLink() {
+      try {
+        const sp = new URLSearchParams(window.location.search);
+        const tab = sp.get('tab');
+        if (tab && ['reader', 'listen', 'shadow', 'flash', 'clinic', 'shell', 'chunks', 'cefr', 'roadmap'].includes(tab)) {
+          state.tab = tab;
+        }
+        const lesson = sp.get('lesson');
+        if (lesson && (D.READER_LESSONS || []).some(x => x.id === lesson)) {
+          state.readerGroup = 'all';
+          state.readerId = lesson;
+        }
+        const cat = sp.get('cat');
+        if (cat) {
+          if (state.tab === 'clinic') { state.clinicCat = cat; state.clinicIdx = 0; }
+          if (state.tab === 'chunks') { state.chunkCat = cat; }
+        }
+        const item = parseInt(sp.get('item') || '', 10);
+        if (Number.isFinite(item) && item >= 1) {
+          if (state.tab === 'listen') state.listenIdx = Math.min(D.LISTEN_ITEMS.length - 1, item - 1);
+          if (state.tab === 'shadow') state.shadowIdx = Math.min(D.SHADOW_ITEMS.length - 1, item - 1);
+          if (state.tab === 'shell') state.shellIdx = Math.min(D.SHELL_ITEMS.length - 1, item - 1);
+        }
+      } catch (_) {}
+    }
+
     function initAll() {
+      applyUrlDeepLink();
       applyTheme();
       applyAudioSettings();
       setTab(state.tab || 'reader');

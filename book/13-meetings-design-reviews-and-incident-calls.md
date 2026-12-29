@@ -499,6 +499,17 @@ partition; dashboards refresh by 14:00 UTC. Blocked only on upstream schema chec
 | `passing my shift to` | `handing over` / `passing to` | `Handing over on-call to David.` |
 | `gradually deploying` | `rolling out` | `Rolling out the 25% canary.` |
 
+### Case 5：会前 2 分钟破冰与评审语气调音台——感官动词、程度副词与 `may / might / could`
+
+全英文会议最尴尬的时刻往往不在技术辩论，而在正式开讲前两分钟的冷场，以及评审会上把不同意见说得太冲。把下面三套轻巧的口语部件收进口袋，开场与交锋都会立刻松弛下来：
+
+1. **会前 2 分钟自然破冰（替代干巴巴的 `Hi, how are you?`）**：提前进房间发现同事已经在里面，笑一句 `Oh, you beat me to it! I thought I'd be the first one here.`；聊起本周很忙，用 `It's been a long week, and it's only Wednesday.` 或 `I've had back-to-back meetings all morning.`；顺手接住对方吐槽用 `Tell me about it!`（可不是嘛，太有同感）。轮到你第一位正式开场时，用 `Just to kick things off, let me walk through...` 替代生硬的 `I will start`。
+2. **用“感官动词 + 程度副词”给否定意见调低火药味**：评审中直接抛 `This design is wrong.` 极易触发防卫反应。改用感官系动词（`look` / `sound` / `seem` / `feel`）叠加弱程度副词（`a bit` / `a little` → `quite` / `pretty` → `really`），立刻把对抗翻译成客观观察：把 `is wrong` 换成 `looks a bit unclear`，把 `is good` 升级为 `sounds really promising`。唯一语法红线：感官系动词后接形容词，绝不接副词（`sounds good` 正确，`sounds well` 错误）。
+3. **讨论方案利弊用 `may / might / could` 留出讨论空间**：事情尚未定案时少用一锤定音的 `will` 与 `definitely`。有依据的可能性用 `may`（`This rollout may affect legacy clients.`）；信息不全、试探性提醒用 `might`（`We might need to push the cutover by a day.`）；最适合架构评审拆解双面权衡的是 `could`（`Option A could cut storage costs, though it could also increase replication lag.`）——既讲透利弊，又给团队留出共同决策的呼吸感。
+4. **发言权交接与确认跟上思路**：接管或让出麦用 `have the floor` / `hand the floor to [Name]`，顺带插话补充用 `chime in`；没听清时礼貌请对方重过一遍用 `Sorry, could you run that by me again?`；复述对齐前用 `Just to make sure I'm following—you mean...?`（`following` 在这里指跟上了逻辑思路，而非照单执行）。
+
+配套即时练习：进入 [点读精读馆：架构评审礼貌反驳](./playground/index.html?tab=reader&lesson=r09)（开启 1.2× 跟读停顿）与 [高频句块库（技术评审）](./playground/index.html?tab=chunks&cat=%E6%8A%80%E6%9C%AF%E8%AF%84%E5%AE%A1) 直接跟读演练。
+
 ## 工程英语落地 Runbook
 
 - [ ] **制作一屏侧边速查卡**：把本文 15 条会议功能表达与四大研发会议 16 句合并为便签，英文视频会期间固定贴在摄像头下方屏幕边缘。

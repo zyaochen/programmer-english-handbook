@@ -705,6 +705,23 @@ Alex
 - **显式默认生效条款（Opt-Out Anchor）**：无论是 Recap 还是催办，都标明 UTC 截止时间与无异议时的安全默认动作，避免跨时区团队陷入无限期等待。
 - **范围隔离栏（Parking Lot）**：把会上发散出的远期架构设想正式记录并移出当前迭代，既尊重提出者的思考，又保护主线交付不被稀释。
 
+### Case 5：催进度、求配合、忙闲边界与感谢的 8 处职场微差排雷
+
+跨国书面沟通里，真正拉低专业感的往往不是拼写错误，而是看起来极小的介词、虚词和状态边界误差。把下面八组高频协作场景里的细微差别刻进肌肉记忆，邮件和异步聊天立刻少掉一半歧义：
+
+| 协作场景 | 常见中式踩坑 | 地道精准写法 | 关键微差说明 |
+|---|---|---|---|
+| 礼貌催进度 | `When will it be done?` | `Any updates on the cert renewal?` | `updates` 问有没有新消息，`progress` 侧重推进度，比直问何时完工缓和得多 |
+| 跟进事项 vs 跟进人 | `I follow up with the RFC.` | `Just following up on the RFC...` | `follow up on + 事情`，`follow up with + 人`；句首 `Just` 顺手柔化催促语气 |
+| 客气请求配合 | `I'd appreciate if you can help.` | `I'd really appreciate it if you could...` | `appreciate it if` 里的形式宾语 `it` 不可省略，且从句用 `could` 比 `can` 更委婉 |
+| 致谢快速交付 | `You are so fast to finish it.` | `Thanks for the quick turnaround.` | 名词 `turnaround` 指处理与交付速度；动词分开写作 `turn sth around` |
+| 感谢他人搭手 | `I appreciate you help me.` | `I really appreciate your help on this.` | `appreciate` 后接事情或名词成分，不直接接人称宾语 |
+| 划清值班与在线边界 | `I'm on call until 6 for questions.` | `Not on call tonight; I'll stay available until 6.` | `be on call` 是正式值班待命职责，`stay available` 只是时段内可联系，绝不混用 |
+| 客观表达饱和与排期紧 | `I'm very busy, no time.` | `I have too much on my plate / on a tight schedule.` | 用任务盘子饱和与日程紧凑陈述事实，比生硬说没时间更容易获得理解 |
+| 精准播报提前或延期 | `The backfill is late two days.` | `Behind schedule by two days / ahead of schedule.` | 自带对照原计划推进的工程视角，加上 `by + 时长` 让对方一秒评估影响 |
+
+配套即时练习：进入 [语气与时态诊所（邮件沟通）](./playground/index.html?tab=clinic&cat=%E9%82%AE%E4%BB%B6%E6%B2%9F%E9%80%9A) 与 [高频句块库（邮件与异步）](./playground/index.html?tab=chunks&cat=%E9%82%AE%E4%BB%B6%E4%B8%8E%E5%BC%82%E6%AD%A5) 听自然原声并做改写排雷。
+
 ## 工程英语落地 Runbook
 
 按顺序执行以下 8 项清单，把本篇规范接入日常跨时区书面协作：
