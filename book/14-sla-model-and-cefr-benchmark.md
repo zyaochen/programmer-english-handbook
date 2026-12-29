@@ -1,4 +1,4 @@
-# ENG-02｜底层认知与定位｜二语习得工程模型与 CEFR 十分钟精准自测
+# ENG-14｜起点诊断与长期执行｜二语习得原理与 CEFR 十分钟自测
 
 > 语言流利度很少取决于某种神秘的天赋，它更像一条遵循二语习得规律、参数可测、瓶颈可定位的认知流水线。一旦把“靠意志力硬扛”替换为“控制输入带宽、降低情感阻力、引入互动纠偏、用标准标尺定期观测”，成年软件工程师完全可以在有限时间里跑出稳定收敛的英语增长曲线。
 
@@ -43,7 +43,7 @@
 
 把这六条线索整合起来，一条能长期稳态运行的个人语言流水线需要五个咬合模块同时在线：沉浸环境负责拉高接触频次、降低切换成本；大量可理解输入负责喂饱隐性模式识别器；高频互动输出负责暴露盲区并触发意义协商；情境化学习负责让词块绑定真实画面与工程任务；间隔记忆与主动提取负责把新表达写进长时记忆，对抗遗忘规律[[6]](https://en.wikipedia.org/wiki/Spaced_repetition)[[7]](https://en.wikipedia.org/wiki/Testing_effect)。
 
-![二语习得四大支柱交集：输入、互动、记忆与低焦虑缺一不可](assets/02-sla-model-and-cefr-benchmark/fig-01.svg)
+![二语习得四大支柱交集：输入、互动、记忆与低焦虑缺一不可](assets/14-sla-model-and-cefr-benchmark/fig-01.svg)
 
 图 1 展示了这四个核心支柱如何交汇在中央的“真实习得区”（对应 Vygotsky 的最近发展区[[4]](https://en.wikipedia.org/wiki/Zone_of_proximal_development)）。左侧“输入与内化环”由可理解输入与间隔重复构成，负责把外界语音文字持续压缩为脑内表征；右侧“输出与反馈环”由高频互动输出与低情感过滤构成，负责把半熟表征拉出来跑真流量、暴露缺陷并打补丁。
 
@@ -61,7 +61,7 @@ Krashen 用 $`i+1`$ 描述有效输入：假设学习者当前已内化的语言
 
 大脑解码英文语音或文本时，工作记忆只有极窄的并发槽位。当输入材料落在三个不同难度区间时，解码器表现截然不同：
 
-![Krashen i+1 黄金带宽：听懂七八成才是最快习得区间](assets/02-sla-model-and-cefr-benchmark/fig-02.svg)
+![Krashen i+1 黄金带宽：听懂七八成才是最快习得区间](assets/14-sla-model-and-cefr-benchmark/fig-02.svg)
 
 观察图 2 中的三条纸带，就能明白为何“越努力啃难题，往往进步越慢”：
 
@@ -91,7 +91,7 @@ Krashen 用 $`i+1`$ 描述有效输入：假设学习者当前已内化的语言
 
 Michael Long 的互动假说指出，真实双向交流中的“沟通受阻”是高信噪比的习得触发器[[3]](https://en.wikipedia.org/wiki/Interaction_hypothesis)。当你带着真实技术意图去表达却卡壳，或听清字面却不确定具体指代时，双方会启动“意义协商（Negotiation of Meaning）”——通过确认检查、澄清请求与自然重述（Recast），把模糊输入瞬间转化为精准贴合当下缺口的语言补丁。
 
-![互动假说如何修补语言盲区：一次意义协商顶十遍机械跟读](assets/02-sla-model-and-cefr-benchmark/fig-05.svg)
+![互动假说如何修补语言盲区：一次意义协商顶十遍机械跟读](assets/14-sla-model-and-cefr-benchmark/fig-05.svg)
 
 图 5 完整还原了一次高价值的工程意义协商四步过程：
 
@@ -131,7 +131,7 @@ Michael Long 的互动假说指出，真实双向交流中的“沟通受阻”�
 
 动态中介语本应持续吸收新证据、逼近目标语；但一旦外部环境停止提供有效纠偏信号，系统就会滑入顽固稳态——化石化（Fossilization）[[5]](https://en.wikipedia.org/wiki/Interlanguage)。
 
-![中介语演化与化石化防线：缺反馈就会永久停在 B1 平台期](assets/02-sla-model-and-cefr-benchmark/fig-03.svg)
+![中介语演化与化石化防线：缺反馈就会永久停在 B1 平台期](assets/14-sla-model-and-cefr-benchmark/fig-03.svg)
 
 图 3 揭示了 B1 平台期的真实成因：当你跨过 A2、进入“语法有瑕疵但靠架构图和同事脑补居然能把活干完”的 B1 阶段后，职场协作的首要目标是推进项目，同事出于礼貌与效率几乎不会当众纠正你的冠词、介词或生硬搭配。大脑收到的是持续正反馈：“大家听懂了、事情办成了，说明这条表达路由合法。”每一次无纠偏的重复都在加厚旧权重，梯度归零，状态机被锁死在红色“化石化平台期”。
 
@@ -153,7 +153,7 @@ Michael Long 的互动假说指出，真实双向交流中的“沟通受阻”�
 
 相比应试分数，它是纯粹的任务导向“Can-Do”能力模型——只关心你在真实工作场景里能听懂多复杂的讨论、能流畅讲清多深的方案、能多快读透文档、能写出多清晰的异步消息。
 
-![CEFR A1 到 C2 工程能力标尺：十分钟锁定你的真实水位](assets/02-sla-model-and-cefr-benchmark/fig-04.svg)
+![CEFR A1 到 C2 工程能力标尺：十分钟锁定你的真实水位](assets/14-sla-model-and-cefr-benchmark/fig-04.svg)
 
 结合 CEFR 官方总表、自评网格以及 TOEFL iBT、IELTS 与 Cambridge English 的公开对齐标准[[8]](https://www.coe.int/en/web/common-european-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale)[[9]](https://www.coe.int/en/web/common-european-framework-reference-languages/table-2-cefr-3.3-common-reference-levels-self-assessment-grid)[[10]](https://www.ets.org/toefl/test-takers/ibt/about/content.html)[[11]](https://ielts.org/organisations/ielts-for-organisations/compare-ielts/ielts-and-the-cefr)[[12]](https://www.cambridgeenglish.org/exams-and-tests/cefr/)，下表将 A1–C2 翻译为程序员的真实工程能力表现（词汇量为业界教学参考区间，定级仍以任务达成为准）：
 
@@ -223,7 +223,7 @@ Michael Long 的互动假说指出，真实双向交流中的“沟通受阻”�
 2. **明确两段式里程碑**：当前听口在 A2–B1 的读者，前 12 周只盯一个目标——稳稳冲进 B2.1（常规工作无阻），靠每日 20–30 分钟 $`i+1`$ 输入、语音连读解码与核心词脱壳打通听口收口；当前听口已达 B2.1 的读者，则把 3–6 个月目标定在 B2.2（技术主导与深度评审），重心转向工程词块、高频意义协商与每周防化石化录音自检。
 3. **每 4 周复用同一套 10 分钟协议复测**：把第 1 周与第 12 周的两份 90 秒原始口语录音先后叠听。语言增长是非线性的，按天感知微弱，跨月回听同一标尺下的真实样本，才能让曲线变化清晰可见。
 
-拿齐二语习得的底层模型与个人四维坐标后，下一步要解决的是在职工程师最现实的工程约束——如何在高强度排期与碎片时间里让这条流水线不断电。我们将在 [ENG-03 反内卷微习惯、碎片调度与社恐渐进暴露架构](./03-anti-burnout-micro-habits.md) 中继续展开。
+拿齐二语习得的底层模型与个人四维坐标后，下一步要解决的是在职工程师最现实的工程约束——如何在高强度排期与碎片时间里让这条流水线不断电。我们将在 [ENG-15 反内卷微习惯、碎片调度与社恐渐进暴露架构](./15-anti-burnout-micro-habits.md) 中继续展开。
 
 ---
 
@@ -440,4 +440,4 @@ Turn 12 [Coach] (延时复盘): Solid flow. Save 5 upgrades: stale read / read-y
 
 ---
 
-[上一篇：ENG-01 走出应试英语惯性](./01-break-the-exam-curse.md) · [目录](./README.md) · [下一篇：ENG-03 反内卷微习惯、碎片调度与社恐渐进暴露架构](./03-anti-burnout-micro-habits.md)
+[上一篇：ENG-13 走出应试惯性与口音包袱](./13-break-the-exam-curse.md) · [目录](./README.md) · [下一篇：ENG-15 碎片时间节奏、休息日与渐进开口](./15-anti-burnout-micro-habits.md)

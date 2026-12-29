@@ -1,4 +1,4 @@
-# ENG-15｜口语输出与长效进化｜跨文化工程沟通语用学与开源社区协作礼仪
+# ENG-07｜会议、面试与跨区协作｜跨文化协作（含新加坡/东南亚）与开源礼仪
 
 > 不少程序员在跨国项目里会撞上一道隐形天花板：词表够用、语法全对、发音清晰，却仍屡屡误判评审人的真实态度，或把善意的技术提醒说得像挑衅。症结在语法之外的隐形协议层——语用学（Pragmatics）与文化默认协议（Cultural Defaults）。代码靠接口契约对接，跨国协作靠语用协议对齐；摸清字面背后的规则，英语才能从“看懂词句”升级为“赢得协作信任”。
 
@@ -13,7 +13,7 @@
 
 中文技术评审里觉得方案有硬伤，同事多半直接指出“这里并发扛不住”。但在英国、澳大利亚及不少北美科技职场，当众直接否定同行方案易伤和气，因此演化出一套降调表达（Understatement）与缓和语（Hedging）系统：字面温和，实际已经亮黄灯[[7]](https://www.bbc.co.uk/learningenglish/english/features/english-at-work)。只按字面理解，很容易散会后以为顺利通过，直到上线前才发现评审人迟迟不肯签字。
 
-![英美职场“礼貌软拒绝”解码表：字面笑嘻嘻，实际亮黄灯](assets/15-cross-cultural-and-open-source-collab/fig-01.svg)
+![英美职场“礼貌软拒绝”解码表：字面笑嘻嘻，实际亮黄灯](assets/07-cross-cultural-and-open-source-collab/fig-01.svg)
 
 对照上图，逐句破译跨国工程协作里最高频的六类礼貌包装及应对探针。
 
@@ -71,7 +71,7 @@ Code Review 或架构评审中，`It's worth considering a circuit breaker here`
 
 跨文化学者 Erin Meyer 在《文化地图》（The Culture Map）里进一步把“信息语境厚度”与“负面反馈直接度”拆成两条独立坐标轴[[1]](https://erinmeyer.com/books/the-culture-map/)。这一拆解解开了许多工程师的困惑——北美职场在交代任务时极度低语境，但在给负面批评时却习惯绕弯缓震。
 
-![全球工程文化坐标图：直接度、语境厚度与反馈习惯差异](assets/15-cross-cultural-and-open-source-collab/fig-02.svg)
+![全球工程文化坐标图：直接度、语境厚度与反馈习惯差异](assets/07-cross-cultural-and-open-source-collab/fig-02.svg)
 
 对照上图梳理全球软件团队最常见的四大默认沟通协议：
 
@@ -127,7 +127,7 @@ Code Review 或架构评审中，`It's worth considering a circuit breaker here`
 
 参照 GitHub 官方开源贡献与维护指南[[3]](https://opensource.guide/how-to-contribute/)[[4]](https://opensource.guide/best-practices/)，按三步走即可迅速赢得全球维护者的尊重。
 
-![开源社区贡献英文礼仪三步曲：从首次提 Issue 到优雅维护 PR](assets/15-cross-cultural-and-open-source-collab/fig-03.svg)
+![开源社区贡献英文礼仪三步曲：从首次提 Issue 到优雅维护 PR](assets/07-cross-cultural-and-open-source-collab/fig-03.svg)
 
 ### 第 1 步：提 Issue 先搜后问，给最小可复现案例（MRE）
 
@@ -196,7 +196,7 @@ I'm closing this PR for now, though we genuinely appreciate the effort. Feel fre
 
 不少工程师对英文会议开场前的两分钟寒暄（Small Talk）感到别扭，对方热心问一句 `How was your weekend?`，紧张之下只回一个 `Good.`，空气瞬间凝固。其实，远程跨国协作平时只见头像与工单，会前 90 秒寒暄相当于人类协作的“三次握手”——确认彼此语气温和、状态在线，降低防御感，让后面的技术评审更顺滑[[8]](https://www.businessenglishpod.com/)。不需要强装话痨，备好三句自然模板就够用。
 
-![会前 90 秒 Small Talk 破冰安全区：聊天气、周末与小兴趣，不冷场不越界](assets/15-cross-cultural-and-open-source-collab/fig-04.svg)
+![会前 90 秒 Small Talk 破冰安全区：聊天气、周末与小兴趣，不冷场不越界](assets/07-cross-cultural-and-open-source-collab/fig-04.svg)
 
 ### 万能“三拍接话公式”
 
@@ -227,7 +227,7 @@ I'm closing this PR for now, though we genuinely appreciate the effort. Feel fre
 
 跨国团队里最容易点燃情绪的正是纯文本。缺少表情、停顿与语调缓冲，再加上直率文化、非母语直译或赶死线时的仓促措辞，读者大脑很容易给一封普通邮件套上“最具攻击性的语音滤镜”，两三轮来回就演变成针锋相对的拉锯战。
 
-![跨国团队出现书面火药味？三步降温把对抗拉回技术事实](assets/15-cross-cultural-and-open-source-collab/fig-05.svg)
+![跨国团队出现书面火药味？三步降温把对抗拉回技术事实](assets/07-cross-cultural-and-open-source-collab/fig-05.svg)
 
 读到一封措辞很冲的英文邮件或 PR 评论、手指刚想敲字反击时，立刻执行以下三步降温机制。
 
@@ -644,4 +644,4 @@ after the call."
 
 ---
 
-[上一篇：ENG-14 英文技术面试、系统设计白板与三分钟项目演示](./14-tech-interviews-and-demos.md) · [目录](./README.md) · [下一篇：ENG-16 AI 私教 Prompt 工作流与 12 周到 6 个月双轨路线图](./16-ai-coach-and-12week-to-6month-roadmap.md)
+[上一篇：ENG-06 英文技术面试、系统设计与演示](./06-tech-interviews-and-demos.md) · [目录](./README.md) · [下一篇：ENG-08 连读、弱读与五种常见工程口音](./08-phonetics-and-connected-speech.md)

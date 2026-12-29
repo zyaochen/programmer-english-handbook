@@ -1,4 +1,4 @@
-# ENG-09｜程序员工程读写实战｜RFC、技术文档、论文与源码注释的结构化快读
+# ENG-01｜日常读写实战｜RFC、技术文档与源码注释快读
 
 > 许多程序员打开一份 IETF RFC、云服务 API 文档或开源项目设计稿时，明明认识九成单词，读完两段却仍不知所云。拖慢速度的根源在于沿用了阅读中文散文的习惯：从头到尾线性逐词扫描，遇到定语从句和介词短语就在脑内倒序翻译成中文，边查词典边忘记前文主语，工作记忆瞬间溢出。英文技术文本结构高度规整，把它当作带显式语法标记的工程规格书，用主干剥离、契约关键字辨析和三遍扫描替代逐词倒译，阅读速度与理解精度都会成倍提升。
 
@@ -22,7 +22,7 @@
 
 撞见一句 35 词的嵌套长句时，若强行把后半截 20 个修饰词搬到主语前面重组，短期记忆槽位很快会被塞满。读到句尾时开头主语已被挤出缓存，只能回退重读。解决办法是直接按英语原语序做两遍分层解析。
 
-![长难句主干剥离法：先抓主谓宾骨架，再按层挂载修饰从句](assets/09-reading-rfcs-docs-and-source-comments/fig-01.svg)
+![长难句主干剥离法：先抓主谓宾骨架，再按层挂载修饰从句](assets/01-reading-rfcs-docs-and-source-comments/fig-01.svg)
 
 ### 35 词协议长句的两遍 AST 实拆
 
@@ -86,7 +86,7 @@ if resp.status == 503 and "Retry-After" in resp.headers and req.is_idempotent:
 
 IETF 在 RFC 2119 中统一了协议需求关键字[[1]](https://datatracker.ietf.org/doc/html/rfc2119)，又在 RFC 8174 中明确了大小写歧义规则[[2]](https://datatracker.ietf.org/doc/html/rfc8174)。读懂这两份短规范，就掌握了全网所有网络与云协议的通用契约语法。
 
-![RFC 2119 模态动词契约表：一字之差决定实现是否合规](assets/09-reading-rfcs-docs-and-source-comments/fig-02.svg)
+![RFC 2119 模态动词契约表：一字之差决定实现是否合规](assets/01-reading-rfcs-docs-and-source-comments/fig-02.svg)
 
 对照上图，五档关键字在实现与评审时各有硬边界：
 
@@ -136,7 +136,7 @@ remaining = int(raw) if raw and raw.isdigit() else None
 
 读英文工程博客、设计文档或百页 RFC 时，最大的效率黑洞在于“从第一行逐字精读”。英文技术写作的段落极其规律：Google Technical Writing 强调每段首句给出主题句（Topic Sentence），PlainLanguage.gov 倡导先亮结论再铺依据[[3]](https://developers.google.com/tech-writing)[[4]](https://www.plainlanguage.gov/guidelines/)。顺着这套版式规律，用三遍漏斗扫描即可用两成时间拿走八成关键信息。
 
-![英文技术文档三遍扫描策略：用两成精读时间拿走八成关键信息](assets/09-reading-rfcs-docs-and-source-comments/fig-03.svg)
+![英文技术文档三遍扫描策略：用两成精读时间拿走八成关键信息](assets/01-reading-rfcs-docs-and-source-comments/fig-03.svg)
 
 ### 三遍时间盒与执行动作
 
@@ -168,7 +168,7 @@ remaining = int(raw) if raw and raw.isdigit() else None
 
 官方文档常滞后于演进，真正决定系统会不会凌晨报警的边界，往往藏在源码注释和英文报错里。母语维护者措辞克制，常用约定俗成的信号词发出分级警报，顺手删掉一段“多余”兼容代码就可能复现并发或内核 Bug。
 
-![源码注释与报错信息高频信号词：一眼看穿作者的隐藏警告](assets/09-reading-rfcs-docs-and-source-comments/fig-04.svg)
+![源码注释与报错信息高频信号词：一眼看穿作者的隐藏警告](assets/01-reading-rfcs-docs-and-source-comments/fig-04.svg)
 
 ### 开源源码注释的十一个高频信号词
 
@@ -229,14 +229,14 @@ Caused by: javax.net.ssl.SSLHandshakeException: PKIX path validation failed
 
 ### 查词决策树：把“阅读流”与“收词流”解耦
 
-![日常英文阅读流怎么选料与查词？别让查词典毁掉阅读心流](assets/09-reading-rfcs-docs-and-source-comments/fig-05.svg)
+![日常英文阅读流怎么选料与查词？别让查词典毁掉阅读心流](assets/01-reading-rfcs-docs-and-source-comments/fig-05.svg)
 
 遇到生词时，按上图严格走两步决策：
 
 - **第一问：它是否挡住了当前段落的核心结论？** 许多陌生形容词或副词（如 `ephemeral glitch`、`ubiquitous pattern`）并不影响抓取主谓宾动作。只要主线未断，直接跳过靠上下文往前推；整段读完仍模糊再回头补查。
 - **第二问：这个阻塞词在本文或近期文档里是否已出现两次以上？**
   - **偶现一次**：划词看一眼简明英英释义（推荐剑桥学习词典 Cambridge Dictionary[[6]](https://dictionary.cambridge.org/)）理解句意即可，不必入库，避免低频词污染复习队列。
-  - **复现两次及以上**：说明它正落在你的真实工作高频区。查清英英释义与物理根画面（衔接 ENG-08 的 Root & Flow 方法），把词块连同原句收进间隔复习系统——可用开源 Anki[[7]](https://apps.ankiweb.net/) 自建活卡，也可用 LingQ[[8]](https://www.lingq.com/) 或 ReadLang[[9]](https://readlang.com/) 在网页上点词查询并自动生成带上下文的闪卡。
+  - **复现两次及以上**：说明它正落在你的真实工作高频区。查清英英释义与物理根画面（衔接 ENG-12 的 Root & Flow 方法），把词块连同原句收进间隔复习系统——可用开源 Anki[[7]](https://apps.ankiweb.net/) 自建活卡，也可用 LingQ[[8]](https://www.lingq.com/) 或 ReadLang[[9]](https://readlang.com/) 在网页上点词查询并自动生成带上下文的闪卡。
 
 ### 避开“整页复制给翻译器”的退化反模式
 
@@ -619,4 +619,4 @@ strictly on protecting fleet stability under sudden overload.
 
 ---
 
-[上一篇：ENG-08 语言是流动的：用英文释义、画面直觉与间隔复习重构词库](./08-root-and-flow-vocabulary.md) · [目录](./README.md) · [下一篇：ENG-10 Commit、PR 描述、Issue 与高情商 Code Review 英文写作](./10-commits-prs-and-code-review.md)
+[目录](./README.md) · [下一篇：ENG-02 Commit、PR 与 Code Review 英文写作](./02-commits-prs-and-code-review.md)

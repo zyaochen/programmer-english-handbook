@@ -1,4 +1,4 @@
-# ENG-14｜口语输出与长效进化｜英文技术面试、系统设计白板与三分钟项目演示
+# ENG-06｜会议、面试与跨区协作｜英文技术面试、系统设计与演示
 
 > 英文技术面试、系统设计白板与项目路演，考察的并非背诵标准答案，而是你能否在时间高压与追问下，把脑中复杂的系统推演与项目价值实时用清晰结构口头外化出来。当评委顺着你的节拍看清边界、推理路径与代价，语言就会从门槛转化为工程成熟度的放大器。
 
@@ -15,7 +15,7 @@
 
 把一轮约 28 分钟的算法编码拆为四个固定节拍，就能让每个阶段都有清晰的英文输出锚点。
 
-![英文 Coding 面试“边写边想”节拍：沉默敲代码是最容易丢分的黑盒](assets/14-tech-interviews-and-demos/fig-01.svg)
+![英文 Coding 面试“边写边想”节拍：沉默敲代码是最容易丢分的黑盒](assets/06-tech-interviews-and-demos/fig-01.svg)
 
 ### 四段节奏拆解与 15 秒防沉默协议
 
@@ -61,7 +61,7 @@ Time is O(n log n), auxiliary space is O(n). Anything you'd like me to refine?"
 
 45 分钟的英文系统设计白板是一场开放式架构对话。CEFR 对 B2–C1 级别口语交互的核心刻画，正是能否自主组织长段论述、引导议题切换并清晰权衡方案利弊[[3]](https://www.coe.int/en/web/common-european-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale)。白板面试最常失分于两种失控：一上来埋头狂画十个组件变成单口相声，或过早掉进索引与序列化细节泥潭导致超时没画完主链路。采用自顶向下的四阶段时间盒，才能始终稳控节奏。
 
-![英文系统设计面试四段展开：自顶向下控制话语权，不陷入细节泥潭](assets/14-tech-interviews-and-demos/fig-02.svg)
+![英文系统设计面试四段展开：自顶向下控制话语权，不陷入细节泥潭](assets/06-tech-interviews-and-demos/fig-02.svg)
 
 ### 四阶段推进重点
 
@@ -93,7 +93,7 @@ Time is O(n log n), auxiliary space is O(n). Anything you'd like me to refine?"
 
 技术面全部过关却倒在英文 Behavioral（行为面试），通常卡在两个隐蔽雷区：一是铺垫背景占掉一分钟，轮到自己做了什么匆匆带过；二是习惯中式谦虚全程说 `We`，让面试官找不到评估个人级别的事实依据。MIT 职业发展中心（MIT CAPD）推荐的 STAR 框架将案例拆为情境（Situation）、任务（Task）、行动（Action）与结果（Result）四步[[1]](https://capd.mit.edu/resources/the-star-method-for-behavioral-interviews/)，实战中成败取决于 90 秒黄金配比与人称切换。
 
-![Behavioral 面试英文 STAR 结构：九十秒讲出一个有数据、有冲突的好故事](assets/14-tech-interviews-and-demos/fig-03.svg)
+![Behavioral 面试英文 STAR 结构：九十秒讲出一个有数据、有冲突的好故事](assets/06-tech-interviews-and-demos/fig-03.svg)
 
 ### 90 秒黄金配比与 `We` / `I` 职责切分
 
@@ -156,7 +156,7 @@ far faster than debating opinions."
 
 向上汇报、迭代 Demo 日与开源闪电演讲往往只有三到五分钟。PlainLanguage.gov 把结论前置（BLUF）列为实用沟通首要原则[[6]](https://www.plainlanguage.gov/guidelines/)，Business English Pod 与大量高分技术 TED 演讲[[7]](https://www.businessenglishpod.com/)[[8]](https://www.ted.com/topics/technology)也呈现一致规律：听众在前 30 秒内就决定是专注跟进还是走神。无论 3 分钟电梯演讲还是 5 分钟现场演示，均可套用同一套四段骨架。
 
-![3 分钟 Elevator Pitch 与 5 分钟技术 Demo 英文脚本骨架](assets/14-tech-interviews-and-demos/fig-04.svg)
+![3 分钟 Elevator Pitch 与 5 分钟技术 Demo 英文脚本骨架](assets/06-tech-interviews-and-demos/fig-04.svg)
 
 ### 四段演示脚本与备录视频降级协议
 
@@ -177,7 +177,7 @@ far faster than debating opinions."
 
 高阶技术面试与项目评审 Q&A 常会顺着你的方案一路向下追问，直到触碰你的知识边界。评委真正在观察的，是你站在未知边缘时的逻辑透明度与协作姿态。
 
-![技术面试与 Q&A 被问住怎么办？四条体面加分应答路径](assets/14-tech-interviews-and-demos/fig-05.svg)
+![技术面试与 Q&A 被问住怎么办？四条体面加分应答路径](assets/06-tech-interviews-and-demos/fig-05.svg)
 
 面对突然发难，两秒内按决策树分流到四条路径：
 
@@ -507,4 +507,4 @@ Speaker:  "Honestly, I don't know offhand — our canary only verified glibc on
 
 ---
 
-[上一篇：ENG-13 跨时区站会、技术评审与故障桥接会的即用句块](./13-meetings-design-reviews-and-incident-calls.md) · [目录](./README.md) · [下一篇：ENG-15 跨文化工程沟通语用学与开源社区协作礼仪](./15-cross-cultural-and-open-source-collab.md)
+[上一篇：ENG-05 跨时区站会、评审与故障桥接会](./05-meetings-design-reviews-and-incident-calls.md) · [目录](./README.md) · [下一篇：ENG-07 跨文化协作（含新加坡/东南亚）与开源礼仪](./07-cross-cultural-and-open-source-collab.md)

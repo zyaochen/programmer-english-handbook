@@ -1,4 +1,4 @@
-# ENG-12｜程序员工程读写实战｜技术方案、ADR 与无指责故障复盘英文写作
+# ENG-04｜日常读写实战｜技术方案、ADR 与故障复盘写作
 
 > 跨国工程团队里，高级工程师与初级开发在英文写作上的分水岭，在于能否把高风险的架构权衡与复杂的故障因果写得客观、透明、可扫读、可拍板。优秀的英文技术长文无需华丽辞藻，却能让跨时区评委在三分钟内看清边界、代价与回滚路径，让复盘跳过追责扯皮、直接沉淀为自动化护栏。
 
@@ -15,7 +15,7 @@
 
 国际工程团队通行的 RFC 结构，本质上是英文议论文逻辑（Problem → Scope → Proposal & Counter-arguments → Risk Mitigation → Decision）的工程化落地。按下面五段骨架组织全文，评委三分钟就能抓住核心权衡。
 
-![英文技术方案（RFC/Design Doc）五段骨架：先对齐问题边界，再谈方案取舍](assets/12-design-docs-adrs-and-postmortems/fig-01.svg)
+![英文技术方案（RFC/Design Doc）五段骨架：先对齐问题边界，再谈方案取舍](assets/04-design-docs-adrs-and-postmortems/fig-01.svg)
 
 ### 第 1–2 段：Context、Goals 与 Non-Goals 锁死讨论半径
 
@@ -77,7 +77,7 @@ Google SRE Book 确立了现代运维复盘的基石原则：假设每位参与�
 
 落实到英文写作，无指责是一套精准的四大模块改写规范：
 
-![无指责故障复盘（Blameless Postmortem）英文措辞改写表](assets/12-design-docs-adrs-and-postmortems/fig-02.svg)
+![无指责故障复盘（Blameless Postmortem）英文措辞改写表](assets/04-design-docs-adrs-and-postmortems/fig-02.svg)
 
 1. **Trigger（触发事件：去人化陈述事实）**：禁用 `Bob carelessly pushed a bad config.`，改写为 `A malformed config change was deployed without schema validation.`。尽管 Google Technical Writing 总体提倡主动语态[[1]](https://developers.google.com/tech-writing)，但在复盘 Trigger 里把变更产物或系统状态作主语（甚至适度使用被动语态），是一种有意识的去人化保护，引导读者聚焦缺失的校验门禁。高频动词：`triggered`、`surfaced`、`exposed`、`introduced`。
 2. **Contributing Factors（根因分析：多因视角，禁用人错论）**：禁用单因归罪的 `Human error caused the outage.`。分布式故障几乎都是多重防线同时失守的结果，推荐用复数 `Contributing factors` 还原链条：`Two contributing factors: (1) missing CI dry-run gate, and (2) silent fallback to an empty allowlist.` 高频动词：`compounded`、`allowed`、`lacked`、`masked`。
@@ -98,7 +98,7 @@ Google SRE Book 确立了现代运维复盘的基石原则：假设每位参与�
 
 长篇 RFC 归档后，常因后续迭代与代码脱节；半年后新人发问“当初为何不用 X”，团队又要重新开会踩一遍坑。Michael Nygard 提出的 ADR（Architecture Decision Record）[[6]](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) 及社区标准 MADR（Markdown Architectural Decision Records）[[7]](https://adr.github.io/madr/) 给出了极简解法：每次重要拍板后，用不到 300 词的一页 Markdown 存进代码仓 `docs/adr/` 随源码演进。若未来推翻旧方案，不在原地删改旧文档，而是新建 `ADR-0029` 并将旧件状态改标为 `Superseded by ADR-0029`。
 
-![轻量 ADR（架构决策记录）四格模板：一页纸封存为什么这样选](assets/12-design-docs-adrs-and-postmortems/fig-03.svg)
+![轻量 ADR（架构决策记录）四格模板：一页纸封存为什么这样选](assets/04-design-docs-adrs-and-postmortems/fig-03.svg)
 
 ADR 头部只需编号、日期与状态（`Proposed` / `Accepted` / `Deprecated` / `Superseded by ...`），正文严格锁定四格：
 
@@ -147,7 +147,7 @@ emits them to Kafka with idempotent keys, and marks them published.
 
 跨时区复盘会上，混乱的时间线往往耗掉半小时核对细节：本地时区混用、模糊词满天飞、时态乱跳，甚至把排障时的错误猜测当成事实写进日志。守住下面四条规范，任何时区的审阅者都能五分钟无歧义还原全局。
 
-![故障复盘时间线写作规范：统一 UTC、动词精准、事实与推论分离](assets/12-design-docs-adrs-and-postmortems/fig-04.svg)
+![故障复盘时间线写作规范：统一 UTC、动词精准、事实与推论分离](assets/04-design-docs-adrs-and-postmortems/fig-04.svg)
 
 1. **统一 24 小时制 UTC，清零模糊副词**：全篇一律写 `2026-05-10 04:12 UTC`（同日内简写 `04:12 UTC`），彻底禁用 `soon`、`later`、`shortly after`。缺乏精确日志时诚实注明 `~04:15 UTC (estimated from chat)`。
 2. **通篇一般过去时 + 精准状态动词**：尽量避免现在时、进行时、完成时来回混跳。监测触发用 `deployed` / `spiked` / `crossed` / `fired` / `paged`；响应定位用 `acknowledged` / `isolated` / `ruled out` / `identified`；止血收敛用 `initiated` / `rolled back` / `drained` / `stabilized` / `mitigated` / `resolved`。
@@ -178,7 +178,7 @@ $$
 
 掌握了四类文体骨架后，写英文长文最容易卡在第一段。PlainLanguage.gov 将结论前置（BLUF，Bottom Line Up Front）列为实用文档第一原则[[2]](https://www.plainlanguage.gov/guidelines/)；Google Technical Writing 同样强调，工程读者从不把技术文档当小说逐字精读，而是像扫日志一样高速检索答案[[1]](https://developers.google.com/tech-writing)。
 
-![写长篇英文技术文档卡在起笔？按受众决定开篇第一段写什么](assets/12-design-docs-adrs-and-postmortems/fig-05.svg)
+![写长篇英文技术文档卡在起笔？按受众决定开篇第一段写什么](assets/04-design-docs-adrs-and-postmortems/fig-05.svg)
 
 ### 按文档目标决定第一屏写什么
 
@@ -586,4 +586,4 @@ predictable operations.
 
 ---
 
-[上一篇：ENG-11 工程邮件、异步消息与跨时区书面沟通指南](./11-engineering-emails-and-async-chat.md) · [目录](./README.md) · [下一篇：ENG-13 跨时区站会、技术评审与故障桥接会的即用句块](./13-meetings-design-reviews-and-incident-calls.md)
+[上一篇：ENG-03 工程邮件与跨时区异步沟通](./03-engineering-emails-and-async-chat.md) · [目录](./README.md) · [下一篇：ENG-05 跨时区站会、评审与故障桥接会](./05-meetings-design-reviews-and-incident-calls.md)

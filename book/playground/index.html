@@ -1947,11 +1947,11 @@
         });
         const sum = Object.values(dimScores).reduce((a, b) => a + b, 0);
         const weakest = dims.slice().sort((a, b) => dimScores[a] - dimScores[b])[0];
-        let band = 'A2+ 起步期', advice = '优先从 ENG-01 ~ ENG-05 重建语音通道与 15 分钟微习惯，选择 12 周反内卷轨。';
-        if (sum >= 54) { band = 'B2.2 ~ C1 跨国骨干级'; advice = '重点精进 ENG-12 / ENG-14 / ENG-15，并启用「每周一篇经典散文诵读仿写」打磨文风与说服力。'; }
-        else if (sum >= 44) { band = 'B2.1 独立工程协作级'; advice = '主攻点读精读馆 1.2× 跟读提速、ENG-10/11 书面降噪与 ENG-13 会议控场，配合 6 个月轨冲刺 B2.2。'; }
-        else if (sum >= 32) { band = 'B1.2 读写强、听说弱典型程序员画像'; advice = '直奔 ENG-04 连读解码 + ENG-05 通勤循环泛听 + ENG-07 脱壳四法，把被动阅读词库激活为听说反射。'; }
-        else if (sum >= 24) { band = 'B1.1 断续重启期'; advice = '用 ENG-03 锁定每日 15 分钟最小启动量 + 每周 1 天法定摆烂日，先把 1000–3000 高频词块听熟。'; }
+        let band = 'A2+ 起步期', advice = '优先从 ENG-13/15 与 ENG-08/09 重建语音通道和 15 分钟日常节奏，选 12 周轨。';
+        if (sum >= 54) { band = 'B2.2 ~ C1 跨国骨干级'; advice = '重点精进 ENG-04 / ENG-06 / ENG-07，并启用「每周一篇经典散文诵读仿写」打磨文风与说服力。'; }
+        else if (sum >= 44) { band = 'B2.1 独立工程协作级'; advice = '主攻点读精读馆 1.2× 跟读提速、ENG-02/03 书面降噪与 ENG-05 会议控场，配合 6 个月轨冲刺 B2.2。'; }
+        else if (sum >= 32) { band = 'B1.2 读写强、听说弱典型程序员画像'; advice = '直奔 ENG-08 连读解码 + ENG-09 通勤循环泛听 + ENG-11 脱壳四法，把被动阅读词库激活为听说反射。'; }
+        else if (sum >= 24) { band = 'B1.1 断续重启期'; advice = '用 ENG-15 锁定每日 15 分钟最小启动量 + 每周 1 天法定摆烂日，先把 1000–3000 高频词块听熟。'; }
 
         resBox.innerHTML = `
           <div class="card-soft" style="border-color:var(--green);background:var(--green-soft);">

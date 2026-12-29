@@ -76,10 +76,10 @@ extra:
   katex: true
   repo_prefix: "book"
   nav_stages:
-    程序员工程读写实战: 一、日常读写实战（文档、PR、邮件与方案）
-    口语输出与长效进化: 二、会议、面试与跨区协作
-    输入引擎与词汇流动: 三、听口与词汇日常训练
-    底层认知与定位: 四、起点自测、节奏与语音基础
+    日常读写实战: 一、日常读写实战
+    会议、面试与跨区协作: 二、会议、面试与跨区协作
+    听口与词汇日常训练: 三、听口与词汇日常训练
+    起点诊断与长期执行: 四、起点诊断与长期执行
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/zyaochen

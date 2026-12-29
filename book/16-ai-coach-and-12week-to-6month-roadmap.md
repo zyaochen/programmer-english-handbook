@@ -1,4 +1,4 @@
-# ENG-16｜口语输出与长效进化｜AI 私教 Prompt 工作流与 12 周到 6 个月双轨路线图
+# ENG-16｜起点诊断与长期执行｜AI 陪练 Prompt 与 12 周 / 6 个月计划
 
 > 前 15 篇已经把程序员学英语的底层认知、语音编解码、循环泛听、3000 核心词脱壳、Root & Flow 画面记忆与工程读写听说逐一拆透。收官篇不再叠新理论，而是把整套方法论组装成一条零组织绑定、今天下班就能启动的个人英语工程流水线：用全球公开的 AI 与开源工具搭出 24 小时私教栈，用 4 套带护栏的 Prompt 模板逼出严师级反馈，再按自身精力选定 12 周反内卷突击轨或 6 个月 B2.2 跃迁轨，配合月度可观测性仪表盘稳定跑满半年不弃坑。
 
@@ -515,4 +515,4 @@ Last Tuesday we hit a 400 ms p99 spike on Service-B after a config rollout. Trac
 
 ---
 
-[上一篇：ENG-15 跨文化工程沟通语用学与开源社区协作礼仪](./15-cross-cultural-and-open-source-collab.md) · [目录](./README.md) · [进入手绘交互实验室](./playground/index.html)
+[上一篇：ENG-15 碎片时间节奏、休息日与渐进开口](./15-anti-burnout-micro-habits.md) · [目录](./README.md)

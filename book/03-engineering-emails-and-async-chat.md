@@ -1,4 +1,4 @@
-# ENG-11｜程序员工程读写实战｜工程邮件、异步消息与跨时区书面沟通指南
+# ENG-03｜日常读写实战｜工程邮件与跨时区异步沟通
 
 > 在跨时区远程协作里，一封把结论埋在第三段末尾的英文邮件，或一句孤零零的“Hi, are you there?”，足以把 5 分钟就能拍板的技术问题白白拖成 24–48 小时的等待延迟。书面异步沟通的胜负手不在生僻词，而在结构清晰与语用得体：用极低的阅读成本替对方省下猜测时间，回复速度与协作信任度就会立刻拉开差距。
 
@@ -13,7 +13,7 @@
 
 多数工程师写英文邮件习惯顺着排查时间线叙事，先铺陈两段背景，直到末尾才写出诉求。放进日均上百封邮件的工程收件箱里，这种写法极易被划走搁置。美国联邦简明语言指南（PlainLanguage.gov）[[1]](https://www.plainlanguage.gov/guidelines/) 与 Google 技术写作课程[[2]](https://developers.google.com/tech-writing) 均主张 BLUF（Bottom Line Up Front，结论前置）：收件人在手机预览栏扫完主题行和首句，就该知道这封信是否需要自己处理、何时截止。
 
-![一封高回复率工程邮件的五段骨架：主题带动作、首句亮结论](assets/11-engineering-emails-and-async-chat/fig-01.svg)
+![一封高回复率工程邮件的五段骨架：主题带动作、首句亮结论](assets/03-engineering-emails-and-async-chat/fig-01.svg)
 
 按上图拆解高回复率工程邮件的五个关键部位，逐一避开五大高频坑。
 
@@ -84,7 +84,7 @@ Alex
 
 跨文化研究《文化地图》[[7]](https://erinmeyer.com/books/the-culture-map/) 与高低语境理论[[8]](https://en.wikipedia.org/wiki/High-context_and_low-context_cultures) 均指出，英语职场普遍用情态动词（`could` / `would`）与缓和词给对方留出自主空间；Google 工程实践规范也强调书面沟通应聚焦事实与阻塞点，而非向个人施压[[3]](https://google.github.io/eng-practices/review/reviewer/comments.html)。
 
-![礼貌梯度与场景句型对照：从同组闲聊到跨团队正式邮件](assets/11-engineering-emails-and-async-chat/fig-02.svg)
+![礼貌梯度与场景句型对照：从同组闲聊到跨团队正式邮件](assets/03-engineering-emails-and-async-chat/fig-02.svg)
 
 对照上图掌握四个高频场景的语用机制：
 
@@ -209,7 +209,7 @@ $`T_{\text{total}} = N_{\text{rounds}} \times \Delta t_{\text{tz}}`$
 
 当单次跨时区响应间隔 $`\Delta t_{\text{tz}} \approx 8\text{–}12`$ 小时时，拆成 3–4 轮寒暄与追问的对话会把 5 分钟问题拖成 32 小时以上：T+0 小时你发 `Hi, are you there?`；T+8 小时对方醒来回 `What's up?` 时你已入睡；T+20 小时你补发一句没带日志的提问；T+28 小时对方反问错误日志与环境；到 T+32 小时问题依然原地踏步。
 
-![异步协作“反 No-Hello”法则：一条完整消息胜过十条碎片寒暄](assets/11-engineering-emails-and-async-chat/fig-03.svg)
+![异步协作“反 No-Hello”法则：一条完整消息胜过十条碎片寒暄](assets/03-engineering-emails-and-async-chat/fig-03.svg)
 
 ### 一条消息说清的四要素提问公式
 
@@ -235,7 +235,7 @@ Thanks.
 
 直接写中文丢给翻译软件整段机翻，短期省了 3 分钟，却让大脑跳过了主动造句与提取过程，长期依然写不出通顺英文，且翻译腔极易把简洁需求绕成臃肿长句。正确用法是把 Grammarly[[5]](https://www.grammarly.com/) 与 DeepL Write[[6]](https://www.deepl.com/) / LLM 接入四步写作升级流，把工具变成“语法 Linter + 高级 Reviewer”。
 
-![写完即升级：用 Grammarly 与 DeepL 回译搭建英文写作自检流水线](assets/11-engineering-emails-and-async-chat/fig-04.svg)
+![写完即升级：用 Grammarly 与 DeepL 回译搭建英文写作自检流水线](assets/03-engineering-emails-and-async-chat/fig-04.svg)
 
 1. **自己直写英文初稿**：哪怕只用基础 3000 词写出 5 句简单主谓宾，也最好先用英文搭出 BLUF 骨架；遇卡壳词先用中文括号占坑，通篇写完再查英英词典补齐。
 2. **Grammarly 语法与语气快检**：集中清除四类高频硬伤——漏冠词（`a/an/the`）、介词错配（`align on` / `look into` / `depend on`）、冗长被动语态[[2]](https://developers.google.com/tech-writing)，以及 Tone 面板标红的生硬命令语气。
@@ -255,7 +255,7 @@ Then list the top 3 edits as: [My phrasing] -> [Improved] -> [Why].
 
 跨国团队的书面沟通卡顿，常源于渠道错配：正式拍板埋在聊天流里无从审计，或者情绪化分歧在文字里拉锯十几轮。动笔前按下面这棵介质选择树做 10 秒分流。
 
-![发群消息、发邮件还是拉短会？跨团队沟通介质选择树](assets/11-engineering-emails-and-async-chat/fig-05.svg)
+![发群消息、发邮件还是拉短会？跨团队沟通介质选择树](assets/03-engineering-emails-and-async-chat/fig-05.svg)
 
 - **长期可审计决策、跨多团队正式对齐或发外部伙伴 → 正式邮件或文档 + 链接**：范围变更、上线审批、SLA 与责任边界必须落进带清晰 Subject、CC 责任人与 Deadline 的邮件或文档。
 - **日常单点协作与排查 → 公开频道发一条 BLUF 异步消息**：让上下文对全队透明，减少重复解答；私聊仅留给敏感人事或一对一反馈。
@@ -750,4 +750,4 @@ Alex
 
 ---
 
-[上一篇：ENG-10 Commit、PR 描述、Issue 与高情商 Code Review 英文写作](./10-commits-prs-and-code-review.md) · [目录](./README.md) · [下一篇：ENG-12 技术方案、ADR 与无指责故障复盘英文写作](./12-design-docs-adrs-and-postmortems.md)
+[上一篇：ENG-02 Commit、PR 与 Code Review 英文写作](./02-commits-prs-and-code-review.md) · [目录](./README.md) · [下一篇：ENG-04 技术方案、ADR 与故障复盘写作](./04-design-docs-adrs-and-postmortems.md)

@@ -1,4 +1,4 @@
-# ENG-10｜程序员工程读写实战｜Commit、PR 描述、Issue 与高情商 Code Review 英文写作
+# ENG-02｜日常读写实战｜Commit、PR 与 Code Review 英文写作
 
 > 代码仓库里的每一条英文 Commit、PR 描述、Issue 与 Code Review 评论，本质上都是在跨时区纯文本环境里运行的人际与工程协议。剥离了表情、语调与即时追问，一条敷衍的提交会让半年后的故障排查陷入盲猜，一段缺漏背景的 PR 描述会在 12 小时时差下平白多拖两天，而一句生硬的 `You forgot to...` 足以把善意指正放大成三倍敌意。把仓库里的短英文写得精准、克制且自包含，是程序员回报率最高的工程沟通基本功。
 
@@ -23,7 +23,7 @@
 
 祈使句前加上 `<type>[optional scope][!]: <description>` 即构成 Conventional Commits 1.0.0[[2]](https://www.conventionalcommits.org/en/v1.0.0/)：`feat` 新增对外能力（SemVer MINOR）；`fix` 修复缺陷（PATCH）；`refactor` 行为等价重构；`perf` 性能优化；`test` / `docs` / `ci` / `build` / `chore` 覆盖测试与基建；冒号前加 `!` 或页脚写 `BREAKING CHANGE:` 宣告破坏性变更（MAJOR）。
 
-![Commit Message 的祈使句惯例：像给代码库下指令，而不是写过去时日记](assets/10-commits-prs-and-code-review/fig-01.svg)
+![Commit Message 的祈使句惯例：像给代码库下指令，而不是写过去时日记](assets/02-commits-prs-and-code-review/fig-01.svg)
 
 ### 八组低信息量反例与专业 Commit 对照
 
@@ -73,7 +73,7 @@ Erin Meyer 在《The Culture Map》中对负向反馈直接度的拆解[[8]](htt
 
 Google Engineering Practices 定下了行业共识：只针对代码讨论，不对开发者个人下判断（Comment on the code, not the developer）[[3]](https://google.github.io/eng-practices/review/reviewer/comments.html)。仿照 IETF RFC 2119 用 `MUST`、`SHOULD`、`MAY` 区分规范等级的思路[[10]](https://datatracker.ietf.org/doc/html/rfc2119)，在评论前显式加严重度前缀即可彻底消除“必不必须改”的猜测。
 
-![高情商 Code Review 改写对照：对代码不留情，对作者不攻击](assets/10-commits-prs-and-code-review/fig-02.svg)
+![高情商 Code Review 改写对照：对代码不留情，对作者不攻击](assets/02-commits-prs-and-code-review/fig-02.svg)
 
 ### 四类评审意图与严重度前缀体系
 
@@ -103,7 +103,7 @@ Google Engineering Practices 同样强调正向反馈的价值[[3]](https://goog
 
 GitHub 开源协作指南与维护者最佳实践反复指出：把上下文一次性写进 PR 描述与 Issue，是分布式工程团队跑快异步节奏的基石[[6]](https://opensource.guide/how-to-contribute/)[[7]](https://opensource.guide/best-practices/)。
 
-![跨时区 PR 评审异步收敛：把上下文写进描述，省掉三轮来回问询](assets/10-commits-prs-and-code-review/fig-03.svg)
+![跨时区 PR 评审异步收敛：把上下文写进描述，省掉三轮来回问询](assets/02-commits-prs-and-code-review/fig-03.svg)
 
 ### PR 描述四段结构与可直接套用的英文样板
 
@@ -181,7 +181,7 @@ nil guard and regression test if the expected behavior above looks right.
 
 非母语开发者写 PR 与 Issue 时，常受应试作文惯性拖累：长从句绕弯、滥用被动语态、把动词名物化成臃肿短语。Google Technical Writing 课程[[4]](https://developers.google.com/tech-writing)与美国联邦简明语言指南（PlainLanguage.gov）[[5]](https://www.plainlanguage.gov/guidelines/)给出了统一标尺：短句、主动语态与量化事实才是最高效的工程文风。
 
-![英文技术写作瘦身术：砍掉冗余官腔，用主动语态短句直达语义](assets/10-commits-prs-and-code-review/fig-04.svg)
+![英文技术写作瘦身术：砍掉冗余官腔，用主动语态短句直达语义](assets/02-commits-prs-and-code-review/fig-04.svg)
 
 ### 砍掉“僵尸名词”与注水外壳
 
@@ -210,7 +210,7 @@ nil guard and regression test if the expected behavior above looks right.
 
 赶版本或刚处理完线上告警时，手指往往比理智快半拍。按下 Comment 或 Request changes 前给自己留十秒过一遍三件事，能挡掉九成跨文化误会。
 
-![写完英文 Issue 或 PR 评论前十秒自检：防歧义、防情绪升级](assets/10-commits-prs-and-code-review/fig-05.svg)
+![写完英文 Issue 或 PR 评论前十秒自检：防歧义、防情绪升级](assets/02-commits-prs-and-code-review/fig-05.svg)
 
 - **第一关（3 秒）排查情绪雷区词**：快速扫描草稿中是否混入连续的 `You` / `Why didn't you`，以及暗含居高临下意味的 `Obviously` / `Simply` / `Just` / `Trivial`。去掉 `Just use a mutex here` 里的 `Just`，改成 `Using a mutex here would prevent concurrent map writes`，立刻回归事实层。
 - **第二关（4 秒）显式标明角色预期**：评审者核对每条意见是否挂了 `Blocking:` / `Nit:` / `Follow-up:` 并附具体改法；若只剩非阻塞小建议，直接 Approve 并注明 `LGTM with two minor nits — feel free to merge as-is`，省掉一整天复审等待。作者则逐条回应（`Done`、`Good catch`、`Trade-off`），不在分歧线程里单方面点 Resolve conversation。
@@ -575,4 +575,4 @@ Closes #608
 
 ---
 
-[上一篇：ENG-09 RFC、技术文档、论文与源码注释的结构化快读](./09-reading-rfcs-docs-and-source-comments.md) · [目录](./README.md) · [下一篇：ENG-11 工程邮件、异步消息与跨时区书面沟通指南](./11-engineering-emails-and-async-chat.md)
+[上一篇：ENG-01 RFC、技术文档与源码注释快读](./01-reading-rfcs-docs-and-source-comments.md) · [目录](./README.md) · [下一篇：ENG-03 工程邮件与跨时区异步沟通](./03-engineering-emails-and-async-chat.md)

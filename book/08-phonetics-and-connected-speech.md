@@ -1,4 +1,4 @@
-# ENG-04｜底层认知与定位｜语音编解码：连读、弱读、重音与多口音鲁棒性
+# ENG-08｜听口与词汇日常训练｜连读、弱读与五种常见工程口音
 
 > 打开英文技术会议的字幕，每个词都认识；关掉字幕，耳机里立刻变成一团糊在一起的声音。用编解码器（Codec）的视角看，书面文本相当于未压缩的明文协议，空格清晰、边界分明；自然语速的口语则是有损压缩的流式传输，发送端为了降低口腔能耗，会持续合并边界、裁切冗余元音、吞掉高频辅音。听不懂常速英语，根源通常在于大脑解码器里只存了一份“逐词重读的词典明文表”，缺少把连续声学流还原回词边界的解包模块。
 
@@ -28,7 +28,7 @@
 
 书面文本用四个空格隔开五个词；自然语流把前词尾辅音全部向后漂移，挂到后词元音开头重新分节。`check` 的 `/k/` 粘向 `it`，`it` 的 `/t/` 夹在元音间弹成闪音去抱 `out`，`at` 坍缩成轻飘的 `/ə/`，`out` 的 `/t/` 再粘到 `all` 头上变成 `tall`。
 
-![为什么看得懂字幕却听不见词：自然语流把五个词压缩成一个音团](assets/04-phonetics-and-connected-speech/fig-01.svg)
+![为什么看得懂字幕却听不见词：自然语流把五个词压缩成一个音团](assets/08-phonetics-and-connected-speech/fig-01.svg)
 
 这套机制类似网络传输的变长编码：高频语法词（`to`, `for`, `of`, `at`, `can`, `and`）分配最短码字，核心实词（`latency`, `rollback`, `quorum`, `timeout`）保留完整载荷。这也解释了为何把听不懂的播客降速到 0.75 倍速，某些片段依然认不出字幕——降速只拉长了时间轴，没有把 `/ə/` 还原成饱满元音，也没有把重组音节拆回空格。要让耳朵听懂，得把连读音团直接存进听觉词典。
 
@@ -95,7 +95,7 @@
 - 重音落 `cache`（`It is not a CACHE bug`）：引出组件对比，暗示问题出在数据库、网关或下游服务，缓存这边没问题。
 - 重音落 `bug`（`It is not a cache BUG`）：排除代码缺陷，暗示缓存按预期淘汰热键，根因属于容量规划或配置问题。
 
-![五大语音压缩现象速查表：听懂自然语速的解码密码](assets/04-phonetics-and-connected-speech/fig-02.svg)
+![五大语音压缩现象速查表：听懂自然语速的解码密码](assets/08-phonetics-and-connected-speech/fig-02.svg)
 
 这五类音变都源自同一套省力机制：词间省去重新起音产生连读与失爆，词内省去完全阻断产生闪音，句中压缩非核心词产生弱读，省下来的发声能量最终全部汇聚到核重音上。
 
@@ -105,7 +105,7 @@
 
 高效泛化的思路，是把主流口音当作确定性声学滤镜来建映射表，抓住每类变体 3–4 条最稳定的音变规律即可快速适应。
 
-![跨国研发团队多口音适配：五大高频英语变体的听觉锚点](assets/04-phonetics-and-connected-speech/fig-03.svg)
+![跨国研发团队多口音适配：五大高频英语变体的听觉锚点](assets/08-phonetics-and-connected-speech/fig-03.svg)
 
 ### 3.1 五大高频工程口音的声学映射规律
 
@@ -145,7 +145,7 @@
 
 这套两周校准流程每天只需 10–15 分钟，两周跑完一轮即可听见明确改善。
 
-![两周语音校准闭环：用基准录音、音素测评与真实语例定向纠偏](assets/04-phonetics-and-connected-speech/fig-04.svg)
+![两周语音校准闭环：用基准录音、音素测评与真实语例定向纠偏](assets/08-phonetics-and-connected-speech/fig-04.svg)
 
 ### 4.1 第 0 天：录制 90 秒工程基准短文
 
@@ -183,7 +183,7 @@ the route to an asynchronous queue so the main thread stays responsive.
 
 每天用 10 分钟跑完三段固定微循环：
 
-- **5 分钟 YouGlish 真人语境跟读**：把目标音素与 3 个高频技术词输进 YouGlish[[4]](https://youglish.com/)，每词听 5–8 条真实例句，滞后半拍做短句影子跟读（Speech Shadowing）[[7]](https://en.wikipedia.org/wiki/Speech_shadowing)，重点复现连读与重音起伏（长段进阶见 ENG-06）。
+- **5 分钟 YouGlish 真人语境跟读**：把目标音素与 3 个高频技术词输进 YouGlish[[4]](https://youglish.com/)，每词听 5–8 条真实例句，滞后半拍做短句影子跟读（Speech Shadowing）[[7]](https://en.wikipedia.org/wiki/Speech_shadowing)，重点复现连读与重音起伏（长段进阶见 ENG-10）。
 - **3 分钟无稿技术独白**：合上稿件，用手机录 3 分钟当日工作复述（刚修的 Bug、接口变更或文档要点），专注落实本周锁定的 2–3 个发音目标。
 - **2 分钟回听纠偏**：仅回听前 1 分钟，挑出 1–2 个念歪的词，用 Cambridge Dictionary 听标准音出声纠正三遍即止[[6]](https://dictionary.cambridge.org/)。
 
@@ -197,7 +197,7 @@ the route to an asynchronous queue so the main thread stays responsive.
 
 跨国工程协作里的可懂度优先级从高到低依次为：单词主重音位置 > 意群停顿与句重音 > 易撞车的最小对立对 > 地区口音润色。前三层过关后，清晰、稳定、有节奏的中式英语完全胜任高阶架构评审；反过来，哪怕卷舌再地道，把 `telemetry`、`asynchronous` 或 `architecture` 的主重音念歪，听者大脑的词典检索依然会直接失配。
 
-![易混淆高频技术词发音排雷：先修影响语义的音，不扣花哨腔调](assets/04-phonetics-and-connected-speech/fig-05.svg)
+![易混淆高频技术词发音排雷：先修影响语义的音，不扣花哨腔调](assets/08-phonetics-and-connected-speech/fig-05.svg)
 
 ### 5.1 高危重音错位与拼写陷阱技术词表
 
@@ -251,7 +251,7 @@ because the WORKER pool / ran OUT of connections.
 
 每个意群控制在 3–5 个词：意群内部自然走连读与虚词弱读（`ran OUT of` 轻滑为 `ra-NAU-dəv`），单斜杠 `/` 留半拍换气，双斜杠 `//` 标出因果转折。这既给听者自动打上了声学标点，也为你自己每说四五个词争取到半秒的合法组织时间，显著减少紧张时的 `uh... um...` 填充词。
 
-建立这套声学编解码底座后，耳朵能拆开真实语流、嘴巴能守住可懂度底线，接下来进入 ENG-05 搭建泛听与精听双引擎时，每一次输入才能真正沉淀为可用的语感。
+建立这套声学编解码底座后，耳朵能拆开真实语流、嘴巴能守住可懂度底线，接下来进入 ENG-09 搭建泛听与精听双引擎时，每一次输入才能真正沉淀为可用的语感。
 
 ## 深度工程实战 Case Study
 
@@ -509,4 +509,4 @@ timestamps. Let's make sure the rollback threshold's pinned at one percent."
 
 ---
 
-[上一篇：ENG-03 反内卷微习惯、碎片调度与社恐渐进暴露架构](./03-anti-burnout-micro-habits.md) · [目录](./README.md) · [下一篇：ENG-05 垃圾时间无脑循环泛听与精听复述双引擎](./05-mindless-loop-listening.md)
+[上一篇：ENG-07 跨文化协作（含新加坡/东南亚）与开源礼仪](./07-cross-cultural-and-open-source-collab.md) · [目录](./README.md) · [下一篇：ENG-09 通勤循环泛听与午间精听复述](./09-mindless-loop-listening.md)

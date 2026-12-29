@@ -1,4 +1,4 @@
-# ENG-13｜口语输出与长效进化｜跨时区站会、技术评审与故障桥接会的即用句块
+# ENG-05｜会议、面试与跨区协作｜跨时区站会、评审与故障桥接会
 
 > 全英文同步会议里，让工程师卡壳的通常并非技术深度本身，而是在毫秒级轮转的语音流里抢不到发言气口、听漏关键信息时碍于面子不敢叫停，以及散会前没能把模糊讨论收口为可追踪的责任与时间点。
 
@@ -15,7 +15,7 @@
 
 CEFR 对 B2 到 C1 级专业口语互动的核心区分同样落在控场上：能否在多方快速讨论中平滑切入、请求澄清、礼貌反对并归纳结论[[10]](https://www.coe.int/en/web/common-european-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale)。把一场 30 分钟跨时区技术会议按时间轴拆成四个固定接口，就能把自由对话收束为可预判的状态流转。
 
-![跨时区技术会议完整节拍：开场定调、礼貌切入与收尾对齐](assets/13-meetings-design-reviews-and-incident-calls/fig-01.svg)
+![跨时区技术会议完整节拍：开场定调、礼貌切入与收尾对齐](assets/05-meetings-design-reviews-and-incident-calls/fig-01.svg)
 
 ### 阶段一：开场定议程（0–3 分钟）
 
@@ -56,7 +56,7 @@ BBC 职场英语实务强调，最后四分钟决定整场会议的落地率，�
 
 通用商务英语很少覆盖研发团队的真实语境：站会要求 30 秒报清进度与卡点，设计评审围绕权衡与失效模式展开，故障桥接会讲究秒级止血，跨口音音频失真则是高频底噪。把程序员九成以上的同步语音场景归为四类，每类固定四句反射句块，临场造句负荷会骤降。
 
-![四大研发会议即用句块表：站会、设计评审、故障桥接与听不清救场](assets/13-meetings-design-reviews-and-incident-calls/fig-02.svg)
+![四大研发会议即用句块表：站会、设计评审、故障桥接与听不清救场](assets/05-meetings-design-reviews-and-incident-calls/fig-02.svg)
 
 ### 场景一：每日站会（Daily Standup）
 
@@ -79,7 +79,7 @@ Priya: Happy to pair right after this, Lin.
 
 ### 场景二：技术设计评审（Design Review）
 
-ENG-12 已把背景和备选写进 RFC，口头评审直奔未决分歧与失效模式：
+ENG-04 已把背景和备选写进 RFC，口头评审直奔未决分歧与失效模式：
 
 - **开场同步**：`Let me walk you through the two options and highlight the open decision.`
 - **澄清追问**：`Could you clarify the failure mode here if the queue lags by 10 minutes?`
@@ -137,7 +137,7 @@ Lin:  Got it, thanks for clarifying!
 
 二语习得中由 Michael Long 提出的互动假说（Interaction Hypothesis）指出，真实对话里的意义协商（Negotiation of Meaning）——即请求澄清、核对理解与改述确认——既能消除当下误解，也是推动成年人听力与口语持续进步的核心引擎[[1]](https://en.wikipedia.org/wiki/Interaction_hypothesis)。语音层面，自然英语充满连读、省音与弱读（如 `Did you get it?` 连读成 `D'ja get it?`），叠加上跨地区元音差异和编解码丢包，母语者在跨团队讨论里也常听漏专有名词与数字[[3]](https://en.wikipedia.org/wiki/Connected_speech)。把听漏视为普通的网络丢包事件，按四步容错协议处理即可。
 
-![会议没听懂时的体面降级协议：别假装点头微笑，四步安全确认](assets/13-meetings-design-reviews-and-incident-calls/fig-03.svg)
+![会议没听懂时的体面降级协议：别假装点头微笑，四步安全确认](assets/05-meetings-design-reviews-and-incident-calls/fig-03.svg)
 
 ### 第一步：3 秒内判定失真源，拒绝微笑硬扛
 
@@ -174,7 +174,7 @@ Lin:  Got it, thanks for clarifying!
 
 `人名/角色 + 动作动词 + 量化指标/对象 + ETA + Read-back 复读`
 
-![高压故障桥接会指令流：短句、明确主语、闭环复读（Read-back）](assets/13-meetings-design-reviews-and-incident-calls/fig-04.svg)
+![高压故障桥接会指令流：短句、明确主语、闭环复读（Read-back）](assets/05-meetings-design-reviews-and-incident-calls/fig-04.svg)
 
 ### 清除四类高危模糊杂音
 
@@ -227,7 +227,7 @@ IC (Alex): Verified on my dashboard. Sam, post "mitigated". We'll monitor 15 min
 
 与其在临场抢麦上跟母语者硬拼手速，不如用“会前卡位、会中借道、会末收口”三步策略提前设计自己的发言入口。
 
-![跨国会议总插不上话？三步找回技术发言权](assets/13-meetings-design-reviews-and-incident-calls/fig-05.svg)
+![跨国会议总插不上话？三步找回技术发言权](assets/05-meetings-design-reviews-and-incident-calls/fig-05.svg)
 
 ### 第一步：会前在议程文档预埋 2 条英文要点并认领槽位
 
@@ -264,7 +264,7 @@ Before we drop, let me quickly recap what I heard to make sure I didn't miss any
 Did I capture that accurately?
 ```
 
-散会后 10 分钟内，把口头确认发成一条 5 行书面 Recap 到项目频道（衔接 ENG-11 的异步沟通习惯）：
+散会后 10 分钟内，把口头确认发成一条 5 行书面 Recap 到项目频道（衔接 ENG-03 的异步沟通习惯）：
 
 ```text
 **Recap — Cache Migration Sync (May 12)**
@@ -537,4 +537,4 @@ partition; dashboards refresh by 14:00 UTC. Blocked only on upstream schema chec
 
 ---
 
-[上一篇：ENG-12 技术方案、ADR 与无指责故障复盘英文写作](./12-design-docs-adrs-and-postmortems.md) · [目录](./README.md) · [下一篇：ENG-14 英文技术面试、系统设计白板与三分钟项目演示](./14-tech-interviews-and-demos.md)
+[上一篇：ENG-04 技术方案、ADR 与故障复盘写作](./04-design-docs-adrs-and-postmortems.md) · [目录](./README.md) · [下一篇：ENG-06 英文技术面试、系统设计与演示](./06-tech-interviews-and-demos.md)
