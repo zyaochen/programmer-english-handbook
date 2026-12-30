@@ -1,6 +1,8 @@
 # ENG-00｜索引｜程序员的英语实战手册
 
-这是一本写给在职软件工程师的英文工作手册，配一个纯静态的听口练习台。
+这是一本写给在职软件工程师的英文工作手册，配一个纯静态的听口与改写练习台。
+
+> 直达工具：[打开在线练习台（听口 + 5 口音离线音频）](./playground/index.html) · [PR / 邮件 / 复盘 Redline 改写对比](./playground/index.html?tab=redline) · [工作场景句型速查](./playground/index.html?tab=chunks)
 
 ## 给谁看，不给谁看
 
@@ -14,13 +16,13 @@
 因此这里分成互补的两块，不需要从第一页按顺序读完：
 
 1. **上场前顺手查（本手册）**：把读写和开会高频场景排在最前面，每篇给真实改写对照、对话逐字稿和现成模板，用到哪篇翻哪篇。
-2. **平时碎片练（[在线练习台](./playground/index.html)）**：零后端纯静态页面，打开直接放离线真人原声。支持单句点读与跟读停顿、美/英/印/新加坡/菲律宾五口音听写、影子跟读录音对比、场景句型速查和易错表达排雷。
+2. **平时碎片练（[在线练习台](./playground/index.html)）**：零后端纯静态页面，打开直接放离线真人原声。支持单句点读与跟读停顿、美/英/印/新加坡/菲律宾五口音听写、影子跟读录音对比、[PR / 邮件 / 复盘 Redline 改写对比](./playground/index.html?tab=redline)、场景句型速查和易错表达排雷。
 
 ## 按当下场景直接进
 
 | 你现在遇到的问题 | 先看这里 | 配合练这里 |
 |---|---|---|
-| 马上要写英文 PR、Code Review、邮件或异步消息 | [ENG-02 PR 与评审](./02-commits-prs-and-code-review.md) · [ENG-03 邮件与异步沟通](./03-engineering-emails-and-async-chat.md) | [在线练习台 · 表达排雷与句型速查](./playground/index.html?tab=chunks) |
+| 马上要写英文 PR、Code Review、邮件或异步消息 | [ENG-02 PR 与评审](./02-commits-prs-and-code-review.md) · [ENG-03 邮件与异步沟通](./03-engineering-emails-and-async-chat.md) | [Redline 改写对比](./playground/index.html?tab=redline) · [句型速查](./playground/index.html?tab=chunks) |
 | 要写英文 RFC、ADR、技术方案或故障复盘 | [ENG-04 方案与复盘](./04-design-docs-adrs-and-postmortems.md) · [ENG-01 快读文档与 RFC](./01-reading-rfcs-docs-and-source-comments.md) | [在线练习台 · 工程实战点读课文](./playground/index.html?tab=reader) |
 | 下周要开跨国站会、评审会、故障会或英文面试 | [ENG-05 研发会议](./05-meetings-design-reviews-and-incident-calls.md) · [ENG-06 面试与演示](./06-tech-interviews-and-demos.md) · [ENG-07 跨区与开源协作](./07-cross-cultural-and-open-source-collab.md) | [在线练习台 · 亚太跨区点读](./playground/index.html?tab=reader&lesson=r13) |
 | 听真实语流一团糊、跟多口音同事开会吃力 | [ENG-08 连读与五口音](./08-phonetics-and-connected-speech.md) · [ENG-09 循环泛听与精听](./09-mindless-loop-listening.md) · [ENG-10 影子跟读](./10-shadowing-and-chunk-reflex.md) | [在线练习台 · 五口音盲听与跟读](./playground/index.html?tab=listen) |

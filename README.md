@@ -3,7 +3,8 @@
 面向在职软件工程师的英文工作手册与听口练习台：写 PR、发邮件、写方案、开跨国会议时顺手查，平时通勤或午休打开练耳和跟读。
 
 - 在线阅读：<https://zyaochen.github.io/programmer-english-handbook/>
-- 在线练习台：<https://zyaochen.github.io/programmer-english-handbook/playground/>（纯静态、免登录：课文单句点读与跟读停顿、美/英/印/新加坡/菲律宾五口音听写、影子跟读与录音对比、场景句型速查、表达排雷与水平自测）
+- 在线练习台：<https://zyaochen.github.io/programmer-english-handbook/playground/>（纯静态、免登录：课文单句点读与跟读停顿、美/英/印/新加坡/菲律宾五口音听写、影子跟读与录音对比、PR/邮件/复盘 Redline 改写对比、场景句型速查、表达排雷与水平自测）
+- Redline 改写对比直达：<https://zyaochen.github.io/programmer-english-handbook/playground/?tab=redline>
 - 完整目录：[`book/README.md`](book/README.md)
 
 ## 适合谁
@@ -24,7 +25,7 @@
 | `book/README.md` | 首页与按场景索引 |
 | `book/NN-slug.md` | 16 篇正文（每篇含对照案例、SVG 配图与可勾选清单） |
 | `book/assets/NN-slug/fig-KK.svg` | 80 张原生 SVG 配图（零外链，已提交） |
-| `book/playground/` | 静态听口练习台（`index.html`、`data.js`、`audio/` 离线 MP3，进度存本地 `localStorage`） |
+| `book/playground/` | 静态听口与改写练习台（`index.html`、`data.js`、`redline-data.js`、`audio/` 离线 MP3，进度存本地 `localStorage`） |
 | `figures/NN-slug/KK.json` | 配图结构化定义 |
 | `tools/check_book.py`、`tools/build_figures.py` | 文档门禁与配图构建校验脚本 |
 | `mkdocs.yml`、`docs-site/` | MkDocs Material 在线站配置与构建钩子 |
